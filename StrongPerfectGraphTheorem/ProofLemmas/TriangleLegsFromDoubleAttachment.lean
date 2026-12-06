@@ -51,10 +51,10 @@ private theorem isPathFrom_take {V : Type*} {G : SimpleGraph V} {p : List V}
     IsPathFrom G (p.take (k + 1)) (p[0]'(by omega)) (p[k]'hk) := by
   refine ⟨PathBasics.isPathList_take hp (Nat.succ_pos k), ?_, ?_⟩
   · rw [List.head?_take]
-    simp only [Nat.succ_ne_zero, if_false]
+    simp only [Nat.succ_ne_zero, ite_false]
     rw [List.head?_eq_getElem?, List.getElem?_eq_getElem (by omega)]
   · rw [List.getLast?_take]
-    simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
+    simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel]
     rw [List.getElem?_eq_getElem hk]
     rfl
 
@@ -64,7 +64,7 @@ private theorem isPathFrom_drop {V : Type*} {G : SimpleGraph V} {p : List V}
   refine ⟨PathBasics.isPathList_drop hp hk, ?_, ?_⟩
   · rw [List.head?_drop, List.getElem?_eq_getElem hk]
   · rw [List.getLast?_drop]
-    simp only [Nat.not_le.mpr hk, if_false]
+    simp only [Nat.not_le.mpr hk, ite_false]
     rw [List.getLast?_eq_getElem?, List.getElem?_eq_getElem (by omega)]
 
 private theorem connectedSet_take {V : Type*} {G : SimpleGraph V} {p : List V}
@@ -133,7 +133,7 @@ private theorem uniq_of_connected_diff {V : Type*} {G : SimpleGraph V} {F : Set 
     · subst j
       exact ⟨w, ⟨hwF, hne⟩, hwN⟩
     · exact ⟨v j, ⟨hvF j, hpair j i hji⟩, hvN j⟩
-  have heq := hminEq (F \ {v i}) Set.diff_subset hconn hmeet
+  have heq := hminEq (F \ {v i}) Set.sdiff_subset hconn hmeet
   have hmem : v i ∈ F \ {v i} := by
     rw [heq]
     exact hvF i
@@ -233,7 +233,7 @@ theorem triangleLegsFromDoubleAttachment
   have hFeq : {w : V | w ∈ Q} ∪ {w : V | w ∈ T} = F := by
     rw [hcover]
     ext w
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     constructor
     · rintro (hwQ | hwT)
       · exact Or.inl hwQ
@@ -275,7 +275,7 @@ theorem triangleLegsFromDoubleAttachment
     have hset : F \ {v 0} = {w : V | w ∈ Q.drop 1} ∪ {w : V | w ∈ T} := by
       rw [← hFeq]
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hwQ | hwT, hwne⟩
         · refine Or.inl ?_
@@ -302,7 +302,7 @@ theorem triangleLegsFromDoubleAttachment
     have hset : F \ {v 1} = {w : V | w ∈ Q.take (Q.length - 1)} ∪ {w : V | w ∈ T} := by
       rw [← hFeq]
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hwQ | hwT, hwne⟩
         · refine Or.inl ?_
@@ -329,7 +329,7 @@ theorem triangleLegsFromDoubleAttachment
     have hset : F \ {v 2} = {w : V | w ∈ Q} ∪ {w : V | w ∈ T.drop 1} := by
       rw [← hFeq]
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hwQ | hwT, hwne⟩
         · exact Or.inl hwQ

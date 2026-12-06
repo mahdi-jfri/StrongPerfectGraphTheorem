@@ -89,9 +89,9 @@ theorem firstTargetInducedPathInConnectedSet
         have hi_lt : i + 1 < P.length := by omega
         have hpre : IsPathFrom G (P.take (i + 1)) v w := by
           refine ⟨isPathList_take hP.1 (by omega), ?_, ?_⟩
-          · rw [List.head?_take, if_neg (by omega)]
+          · rw [List.head?_take, ite_eq_right (by omega)]
             exact hP.2.1
-          · rw [List.getLast?_take, if_neg (by omega)]
+          · rw [List.getLast?_take, ite_eq_right (by omega)]
             simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hi, hwi,
               Option.some_or]
         have hpremem : ∀ z ∈ P.take (i + 1), z ∈ A ∪ {v} := by

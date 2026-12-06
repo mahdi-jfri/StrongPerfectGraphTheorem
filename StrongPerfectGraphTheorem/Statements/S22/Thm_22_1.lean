@@ -281,11 +281,11 @@ theorem thm_22_1 (G : SimpleGraph V) (hG : InF8 G)
     intro j hj
     rw [hf']
     show (if j ≤ t then f j else P[1]'hP1lt) = f j
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   have hf'top : f' (t + 1) = P[1]'hP1lt := by
     rw [hf']
     show (if t + 1 ≤ t then f (t + 1) else P[1]'hP1lt) = P[1]'hP1lt
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   have hXcongr : ∀ i ≤ t, wheelSystemX f' i = wheelSystemX f i := by
     intro i hi
     exact KiteTailBasics.wheelSystemX_congr (fun j hj => hf'le j (by omega))

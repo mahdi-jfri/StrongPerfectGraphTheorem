@@ -79,13 +79,13 @@ theorem pair_not_local {G : SimpleGraph V} {J : SimpleGraph U} {S : U → U → 
     have hyw : y ∈ N w := hw (by simp)
     have hwab : w = a ∨ w = b := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have h0 : x ∈ S a b ∩ N w := ⟨hx, hxw⟩
       rw [StripSystemBasics.strip_inter_N_eq_empty hSN hab hc.1 hc.2] at h0
       exact h0
     have hwcd : w = c ∨ w = d := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have h0 : y ∈ S c d ∩ N w := ⟨hy, hyw⟩
       rw [StripSystemBasics.strip_inter_N_eq_empty hSN hcd hc.1 hc.2] at h0
       exact h0
@@ -100,7 +100,7 @@ theorem exists_adj_ne₂ [Fintype U] {J : SimpleGraph U} (hJ : IsKConnected J 3)
   have h3 : 3 ≤ (J.neighborSet a).ncard :=
     SubdivisionCounting.three_le_degree_of_three_connected J hJ a
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : J.neighborSet a ⊆ ({b, c} : Set U) := by
     intro w hw
     by_cases hb : w = b
@@ -153,7 +153,7 @@ theorem claim4 [Fintype V] [DecidableEq V] [Fintype U]
   have hphiK : H.lineGraph ≃g G.induce K := phi
   have hmemK : ∀ (a b : U), J.Adj a b → ∀ z : V, z ∈ R a b → z ∈ K := by
     intro a b hab z hz
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨a, b, hab, hz⟩
   have hx1K : x1 ∈ K := hmemK e1 e2 hE1 x1 hx1R
   have hx2K : x2 ∈ K := hmemK e3 e4 hE2 x2 hx2R
@@ -431,13 +431,13 @@ theorem claim4 [Fintype V] [DecidableEq V] [Fintype U]
         have hzc : z ∈ N c := hc (by simp)
         have hciw : c = i ∨ c = w := by
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           have h0 : s1 ∈ S i w ∩ N c := ⟨hs1S, hs1c⟩
           rw [StripSystemBasics.strip_inter_N_eq_empty hSN hiw hcon.1 hcon.2] at h0
           exact h0
         have hcij : c = i ∨ c = j := by
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           have h0 : z ∈ S i j ∩ N c := ⟨hzS, hzc⟩
           rw [StripSystemBasics.strip_inter_N_eq_empty hSN hij hcon.1 hcon.2] at h0
           exact h0
@@ -470,7 +470,7 @@ theorem claim4 [Fintype V] [DecidableEq V] [Fintype U]
           · exact Or.inr (StripSystemBasics.rung_subset_strip (hRfam i j hij) y h2)
       rcases hcase with h | h
       · by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         have h0 : y ∈ S a b ∩ N i := ⟨hyS, h⟩
         rw [StripSystemBasics.strip_inter_N_eq_empty hSN hab hcon.1 hcon.2] at h0
         exact h0

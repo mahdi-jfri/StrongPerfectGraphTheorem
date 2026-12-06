@@ -53,7 +53,7 @@ theorem chain_engine
   set idx : V → ℕ := fun v => if h : ∃ i, i < M ∧ v = x i then h.choose else 0 with hidxdef
   have hidxspec : ∀ v : V, (∃ i, i < M ∧ v = x i) → (idx v < M ∧ v = x (idx v)) := by
     intro v h
-    simp only [hidxdef, dif_pos h]
+    simp only [hidxdef, dite_eq_left h]
     exact h.choose_spec
   have hidxx : ∀ i, i < M → idx (x i) = i := by
     intro i hi
@@ -513,7 +513,7 @@ theorem evenAux
     refine ⟨fun i => if h : i < M then ⟨P[i]'h, hmemP i h⟩ else ⟨P[0]'hplen, hmemP 0 hplen⟩, ?_⟩
     intro i hi
     dsimp only
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
   set T' : Set ↥Y := {v : ↥Y | (v : W) ∈ T} with hT'def
   set AA : Set ↥Y := {v : ↥Y | (v : W) ∈ A ∩ T} with hAAdef
   set BB : Set ↥Y := {v : ↥Y | (v : W) ∈ B ∩ T} with hBBdef
@@ -605,8 +605,8 @@ theorem evenAux
   obtain ⟨f, hfeq⟩ : ∃ f : ℕ → ℕ, ∀ i,
       f i = (if i = M - 1 then n - b else if i % 2 = 0 then n - a else a) :=
     ⟨_, fun _ => rfl⟩
-  have hf0 : f 0 = n - a := by rw [hfeq, if_neg (by omega), if_pos (by norm_num)]
-  have hflast : f (M - 1) = n - b := by rw [hfeq, if_pos rfl]
+  have hf0 : f 0 = n - a := by rw [hfeq, ite_eq_right (by omega), ite_eq_left (by norm_num)]
+  have hflast : f (M - 1) = n - b := by rw [hfeq, ite_eq_left rfl]
   have hfle : ∀ i, i < M → f i ≤ n := by
     intro i _
     rw [hfeq]
@@ -614,9 +614,9 @@ theorem evenAux
     · omega
     · split <;> omega
   have hfeven : ∀ i, i ≠ M - 1 → i % 2 = 0 → f i = n - a := by
-    intro i h1 h2; rw [hfeq, if_neg h1, if_pos h2]
+    intro i h1 h2; rw [hfeq, ite_eq_right h1, ite_eq_left h2]
   have hfodd : ∀ i, i ≠ M - 1 → i % 2 ≠ 0 → f i = a := by
-    intro i h1 h2; rw [hfeq, if_neg h1, if_neg h2]
+    intro i h1 h2; rw [hfeq, ite_eq_right h1, ite_eq_right h2]
   have hfpairEq : ∀ i, i + 1 ≤ M - 2 → f i + f (i + 1) = n := by
     intro i hi
     have h1 : i ≠ M - 1 := by omega

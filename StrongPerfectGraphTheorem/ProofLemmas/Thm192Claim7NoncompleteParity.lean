@@ -173,7 +173,7 @@ theorem exists_complete_after {G : SimpleGraph V} (hG : InF7 G)
       simp
   have hsucc : WheelParity.cycCount G (Y \ {y}) (z :: P) (P.length + 1)
       = WheelParity.cycCount G (Y \ {y}) (z :: P) P.length + 1 := by
-    rw [WheelParity.cycCount_succ, if_pos hcelast]
+    rw [WheelParity.cycCount_succ, ite_eq_left hcelast]
   obtain ⟨r, hr⟩ := heven
   have hodd : WheelParity.cycCount G (Y \ {y}) (z :: P) P.length % 2 = 1 := by omega
   have hmono := WheelParity.cycCount_mono (G := G) (Y := Y \ {y}) (C := z :: P)

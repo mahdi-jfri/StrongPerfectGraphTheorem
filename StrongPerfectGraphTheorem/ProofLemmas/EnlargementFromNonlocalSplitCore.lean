@@ -933,7 +933,7 @@ theorem tracks_cover (w : W) : (∃ y, w = D.emb ι y) ∨
   · exact Or.inl ⟨Sum.inl i, rfl⟩
   · by_cases hns : ∀ t, s(i, j) ≠ s(D.fst t, D.snd t)
     · exact Or.inr ⟨Sum.inl i, Sum.inl j, ⟨hij, hns⟩, hw⟩
-    · push_neg at hns
+    · push Not at hns
       obtain ⟨t, ht⟩ := hns
       have hw' : w ∈ trackInterior (D.line t) := split_edge_interior hS D ht hw
       obtain ⟨m, hm, h1, h2, hmw⟩ := (mem_line_interior_iff D t).mp hw'
@@ -957,7 +957,7 @@ theorem tracks_edgeSet : H.edgeSet =
     obtain ⟨i, j, hij, hme⟩ := he
     by_cases hns : ∀ t, s(i, j) ≠ s(D.fst t, D.snd t)
     · exact ⟨Sum.inl i, Sum.inl j, ⟨hij, hns⟩, hme⟩
-    · push_neg at hns
+    · push Not at hns
       obtain ⟨t, ht⟩ := hns
       rcases trackEdges_line_subset D t (split_edge_edges hS D ht hme) with hh | hh
       · exact ⟨Sum.inl (D.fst t), Sum.inr t, Or.inl rfl,

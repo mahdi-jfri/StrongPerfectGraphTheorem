@@ -81,11 +81,11 @@ theorem transport {A V : Type*} (D : SimpleGraph A) (G : SimpleGraph V)
     refine ⟨q, hq, ht, ?_⟩
     rw [← himage, ← hset]
     ext v
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
   · obtain ⟨q, hq, ht, hset⟩ := hB₂
     refine ⟨q, hq, ht, ?_⟩
     rw [← himage, ← hset]
     ext v
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
 
 end StrongPerfectGraphTheorem.ProofLemmas.Thm93KnotTransport

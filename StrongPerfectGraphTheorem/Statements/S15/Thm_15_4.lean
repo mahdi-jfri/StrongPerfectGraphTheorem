@@ -183,10 +183,10 @@ theorem thm_15_4 (G : SimpleGraph V) (hG : InF6 G)
   · exfalso
     obtain ⟨X, hXmem⟩ : ∃ X : Set V, ∀ w : V,
         (w ∈ X ↔ ∃ k : ℕ, ∃ h : k < P.length, s + 1 ≤ k ∧ k ≤ m - 1 ∧ w = P[k]'h) :=
-      ⟨_, fun w => Iff.rfl⟩
+      ⟨{w : V | ∃ k : ℕ, ∃ h : k < P.length, s + 1 ≤ k ∧ k ≤ m - 1 ∧ w = P[k]'h}, fun _ => Iff.rfl⟩
     obtain ⟨Y, hYmem⟩ : ∃ Y : Set V, ∀ w : V,
         (w ∈ Y ↔ ∃ k : ℕ, ∃ h : k < P.length, 0 ≤ k ∧ k ≤ s - 2 ∧ w = P[k]'h) :=
-      ⟨_, fun w => Iff.rfl⟩
+      ⟨{w : V | ∃ k : ℕ, ∃ h : k < P.length, 0 ≤ k ∧ k ≤ s - 2 ∧ w = P[k]'h}, fun _ => Iff.rfl⟩
     have hXY : Disjoint X Y := by
       rw [Set.disjoint_left]
       intro w hwX hwY

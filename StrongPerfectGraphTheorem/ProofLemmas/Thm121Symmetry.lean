@@ -22,7 +22,7 @@ open StrongPerfectGraphTheorem.Types.Staircases StrongPerfectGraphTheorem.Types.
 theorem thm121SwapVertices {V : Type*} (A C B : Set V) (R₀ : List V) :
     staircaseVertices B C A R₀.reverse = staircaseVertices A C B R₀ := by
   ext x
-  simp only [staircaseVertices, Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+  simp only [staircaseVertices, Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
   tauto
 
 section Helpers

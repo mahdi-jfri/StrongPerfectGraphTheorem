@@ -171,7 +171,7 @@ theorem cube_finish [Fintype V] [DecidableEq V] {A B C D F Y : Set V}
   have hYdef' : Y = {v : V | MajorForCube G B A D C v} := by
     rw [hYdef]
     ext v
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact ⟨fun h => CubeClaimThree.majorForCube_swap h,
       fun h => CubeClaimThree.majorForCube_swap h⟩
   have hnotB : ¬ Complete G Y₁ B := by

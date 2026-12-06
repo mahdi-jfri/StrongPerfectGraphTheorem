@@ -98,7 +98,7 @@ theorem thm_2_9 (G : SimpleGraph V) (hG : Berge G) (X Y : Set V)
         ∃ Q R : List V,
           (IsAntipathFrom G Q c pn ∧ ∀ w ∈ SPGT.interior Q, w ∈ X) ∧
           (IsAntipathFrom G R p₁ c ∧ ∀ w ∈ SPGT.interior R, w ∈ Y) ∧
-          Xor' (Odd (pathLength Q)) (Odd (pathLength R)))) ∧
+          Xor (Odd (pathLength Q)) (Odd (pathLength R)))) ∧
     (¬ SPGT.Balanced G ({w : V | w ∈ p} \ {p₁}) X ∨
       ¬ SPGT.Balanced G ({w : V | w ∈ p} \ {pn}) Y) := by
   classical
@@ -117,7 +117,7 @@ theorem thm_2_9 (G : SimpleGraph V) (hG : Berge G) (X Y : Set V)
           ∃ Q R : List V,
             (IsAntipathFrom G Q c pn ∧ ∀ w ∈ SPGT.interior Q, w ∈ X) ∧
             (IsAntipathFrom G R p₁ c ∧ ∀ w ∈ SPGT.interior R, w ∈ Y) ∧
-            Xor' (Odd (pathLength Q)) (Odd (pathLength R)))) := by
+            Xor (Odd (pathLength Q)) (Odd (pathLength R)))) := by
     rcases Nat.lt_or_ge (pathLength p) 4 with hlt4 | h4
     · -- *"If `P` has length 2 … the theorem holds."*  (even, positive and `< 4`, so `= 2`)
       have h2 : pathLength p = 2 := by

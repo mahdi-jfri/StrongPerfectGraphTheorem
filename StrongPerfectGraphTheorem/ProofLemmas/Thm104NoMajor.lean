@@ -128,7 +128,7 @@ theorem thm104_no_major (G : SimpleGraph V) (hG : Berge G)
   have hPpath : IsPathFrom G [b 1, v, a 0] (b 1) (a 0) := by
     refine PathAttach.isPathFrom_cons hpair hvb1.symm ?_ ?_
     · simp only [List.mem_cons, List.not_mem_nil, or_false]
-      push_neg
+      push Not
       refine ⟨?_, ?_⟩
       · intro h; exact hvK (by rw [hK]; exact Or.inl (Or.inr (h ▸ hb1mem)))
       · exact fun h => ha0b1 h.symm

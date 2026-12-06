@@ -159,7 +159,7 @@ theorem no_long_path_and_antipath {G : SimpleGraph V} (hG : Berge G)
   have hstep1 : ∃ w ∈ SPGT.interior P,
       VertexComplete G w ({z : V | z ∈ SPGT.interior Q} : Set V) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hnoedge : ¬ ∃ u ∈ P, ∃ w ∈ P,
         EdgeComplete G ({z : V | z ∈ SPGT.interior Q} : Set V) u w := by
       rintro ⟨u, hu, w, hw, hadj, hcu, hcw⟩

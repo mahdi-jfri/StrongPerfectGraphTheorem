@@ -29,7 +29,7 @@ open StrongPerfectGraphTheorem.Types.StripSystems StrongPerfectGraphTheorem.Type
 private theorem exists_mem_ne_pair {α : Type*} {s : Set α} (hs : 3 ≤ s.ncard) (y z : α) :
     ∃ x ∈ s, x ≠ y ∧ x ≠ z := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hsub : s ⊆ ({y, z} : Set α) := by
     intro x hx
     by_cases hxy : x = y
@@ -93,7 +93,7 @@ theorem exists_symmetric_rung_family_of_choice (hSN : IsJStripSystem G J S N)
   · intro a b hab
     by_cases h : f a ≤ f b
     · simpa [h] using hC a b hab
-    · simp only [h, if_false]
+    · simp only [h, ite_false]
       exact Thm82RungFamily.rung_reverse hSN (hC b a hab.symm)
   · intro a b hab
     have hne : f a ≠ f b := fun h => hab.ne (hfinj h)
@@ -186,7 +186,7 @@ theorem exists_nonlocal_pair (hSN : IsJStripSystem G J S N)
     subst hwu
     have hwu'v : w = u' ∨ w = v := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have h0 : x' ∈ S u' v ∩ N w := ⟨hx'S', hx'w⟩
       rw [StripSystemBasics.strip_inter_N_eq_empty hSN hu'v hc.1 hc.2] at h0
       exact h0

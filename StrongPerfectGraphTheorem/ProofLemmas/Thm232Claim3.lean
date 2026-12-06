@@ -44,15 +44,15 @@ private theorem succ_mod_eq {n i : ℕ} (hi : i < n) :
     (i + 1) % n = if i + 1 = n then 0 else i + 1 := by
   by_cases h : i + 1 = n
   · simp [h]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 private theorem succ_succ_ne_self {n i : ℕ} (hn : 4 ≤ n) (hi : i < n) :
     ((i + 1) % n + 1) % n ≠ i := by
   rw [succ_mod_eq hi]
   by_cases h : i + 1 = n
-  · rw [if_pos h, Nat.mod_eq_of_lt (show 1 < n by omega)]
+  · rw [ite_eq_left h, Nat.mod_eq_of_lt (show 1 < n by omega)]
     omega
-  · rw [if_neg h, succ_mod_eq (show i + 1 < n by omega)]
+  · rw [ite_eq_right h, succ_mod_eq (show i + 1 < n by omega)]
     split_ifs <;> omega
 
 /-- A cyclic edge of a nodup list has a unique cyclic position, even though its ends are
@@ -250,11 +250,11 @@ theorem layout_opposite (G : SimpleGraph V) (C : List V) (Y : Set V)
     (hlayout 1 (by omega)).mpr (Or.inr (Or.inl rfl))
   have hg1 : g 1 = g 0 + 1 := by
     have h := hgsucc 0
-    rw [if_pos he0] at h
+    rw [ite_eq_left he0] at h
     simpa using h
   have hg2 : g 2 = g 0 + 2 := by
     have h := hgsucc 1
-    rw [if_pos he1] at h
+    rw [ite_eq_left he1] at h
     have h' : g 2 = g 1 + 1 := by
       convert h using 1 <;> omega
     rw [hg1] at h'
@@ -271,7 +271,7 @@ theorem layout_opposite (G : SimpleGraph V) (C : List V) (Y : Set V)
           have hh := (hlayout (2 + q) hjlt).mp hce
           rcases hh with hh | hh | hh | hh <;> omega
         have hs := hgsucc (2 + q)
-        rw [if_neg hno] at hs
+        rw [ite_eq_right hno] at hs
         calc
           g (2 + (q + 1)) = g (2 + q + 1) := congrArg g (by omega)
           _ = g (2 + q) + 0 := hs
@@ -287,11 +287,11 @@ theorem layout_opposite (G : SimpleGraph V) (C : List V) (Y : Set V)
     (hlayout (d + 1) (by omega)).mpr (Or.inr (Or.inr (Or.inr rfl)))
   have hgd1 : g (d + 1) = g 0 + 3 := by
     have h := hgsucc d
-    rw [if_pos hed] at h
+    rw [ite_eq_left hed] at h
     omega
   have hgd2 : g (d + 2) = g 0 + 4 := by
     have h := hgsucc (d + 1)
-    rw [if_pos hed1] at h
+    rw [ite_eq_left hed1] at h
     have h' : g (d + 2) = g (d + 1) + 1 := by
       convert h using 1 <;> omega
     rw [hgd1] at h'
@@ -309,7 +309,7 @@ theorem layout_opposite (G : SimpleGraph V) (C : List V) (Y : Set V)
           have hh := (hlayout (d + 2 + q) hjlt).mp hce
           rcases hh with hh | hh | hh | hh <;> omega
         have hs := hgsucc (d + 2 + q)
-        rw [if_neg hno] at hs
+        rw [ite_eq_right hno] at hs
         calc
           g (d + 2 + (q + 1)) = g (d + 2 + q + 1) := congrArg g (by omega)
           _ = g (d + 2 + q) + 0 := hs

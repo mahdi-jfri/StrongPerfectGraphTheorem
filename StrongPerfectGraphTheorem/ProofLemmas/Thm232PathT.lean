@@ -126,7 +126,7 @@ theorem exists_clean_path (G : SimpleGraph V) (hG : InF8 G)
   -- the far end of `T`: any rim vertex outside `{z, x₀, x₁}`, i.e. any vertex of `A₀`
   obtain ⟨w, hwC, hwz, hw0, hw1⟩ : ∃ w : V, w ∈ C ∧ w ≠ z ∧ w ≠ x₀ ∧ w ≠ x₁ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : C.toFinset ⊆ ({z, x₀, x₁} : Finset V) := by
       intro v hv
       rw [List.mem_toFinset] at hv

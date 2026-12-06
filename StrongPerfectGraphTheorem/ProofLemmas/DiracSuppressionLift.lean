@@ -74,7 +74,7 @@ private theorem suppressionWitness {G : SimpleGraph U} {u a b : U}
         · simpa [hy] using hub
         · simpa [hy] using hau.symm
       have hvalne : (x : U) ≠ (y : U) := fun h ↦ hxyne (Subtype.ext h)
-      rw [suppressTrack, if_pos hp]
+      rw [suppressTrack, ite_eq_left hp]
       refine ⟨⟨by simp, ?_, ?_⟩, by simp, by simp⟩
       · have huyne : u ≠ (y : U) := y.property.symm
         simp [x.property, huyne, hvalne]
@@ -85,7 +85,7 @@ private theorem suppressionWitness {G : SimpleGraph U} {u a b : U}
         · simpa using huy
     · have hold : G.Adj (x : U) (y : U) := old_adj_of_suppressed_adj hxy hp
       have hvalne : (x : U) ≠ (y : U) := fun h ↦ hxyne (Subtype.ext h)
-      rw [suppressTrack, if_neg hp]
+      rw [suppressTrack, ite_eq_right hp]
       refine ⟨⟨by simp, by simpa using hvalne, ?_⟩, by simp, by simp⟩
       · intro i hi
         have : i = 0 := by simp at hi; omega
@@ -106,7 +106,7 @@ private theorem suppressionWitness {G : SimpleGraph U} {u a b : U}
         apply hedge
         apply Sym2.map.injective Subtype.val_injective
         simpa [Sym2.map_mk] using hp.trans h.symm
-      rw [suppressTrack, if_neg hp'] at hmem
+      rw [suppressTrack, ite_eq_right hp'] at hmem
       simp at hmem
       rcases hmem with h | h
       · exact x'.property h.symm

@@ -425,7 +425,7 @@ theorem RousselRubioInternalCompleteSplit
       = {i : ℕ | i < j ∧
           ∃ u v : V, P[i]? = some u ∧ P[i + 1]? = some v ∧ EdgeComplete G T u v} := by
     ext i
-    simp only [Set.mem_setOf_eq, hPLlen]
+    simp only [Set.mem_ofPred_eq, hPLlen]
     constructor
     · rintro ⟨hi, u, v, hu, hv, hE⟩
       rw [List.getElem?_take_of_lt (show i < j + 1 by omega)] at hu
@@ -443,7 +443,7 @@ theorem RousselRubioInternalCompleteSplit
           ∃ u v : V, P[j + i]? = some u ∧ P[j + i + 1]? = some v ∧
             EdgeComplete G T u v} := by
     ext i
-    simp only [Set.mem_setOf_eq, hPRlen, List.getElem?_drop, ← Nat.add_assoc]
+    simp only [Set.mem_ofPred_eq, hPRlen, List.getElem?_drop, ← Nat.add_assoc]
     constructor
     · rintro ⟨hi, hrest⟩; exact ⟨by omega, hrest⟩
     · rintro ⟨hi, hrest⟩; exact ⟨by omega, hrest⟩
@@ -458,7 +458,7 @@ theorem RousselRubioInternalCompleteSplit
             ∃ u v : V, P[j + i]? = some u ∧ P[j + i + 1]? = some v ∧
               EdgeComplete G T u v} := by
     ext i
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_image]
     constructor
     · rintro ⟨hi, hE⟩
       by_cases hij : i < j

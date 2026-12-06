@@ -283,14 +283,14 @@ theorem contradiction_of_identity
   set S' : U → U → Set V := fun a b => if s(a, b) = s(u, v) then S u v ∪ F else S a b
     with hS'def
   set N' : U → Set V := fun c => if c = v then N v ∪ {p1} else N c with hN'def
-  have hSuv' : S' u v = S u v ∪ F := if_pos rfl
-  have hSvu' : S' v u = S u v ∪ F := if_pos Sym2.eq_swap
+  have hSuv' : S' u v = S u v ∪ F := ite_eq_left rfl
+  have hSvu' : S' v u = S u v ∪ F := ite_eq_left Sym2.eq_swap
   have hS'other : ∀ a b : U, J.Adj a b → s(a, b) ≠ s(u, v) → S' a b = S a b := by
-    intro a b _ h; exact if_neg h
-  have hNu' : N' u = N u := if_neg huv.ne
-  have hNv' : N' v = N v ∪ {p1} := if_pos rfl
+    intro a b _ h; exact ite_eq_right h
+  have hNu' : N' u = N u := ite_eq_right huv.ne
+  have hNv' : N' v = N v ∪ {p1} := ite_eq_left rfl
   have hN'other : ∀ c : U, c ≠ u → c ≠ v → N' c = N c := by
-    intro c _ h; exact if_neg h
+    intro c _ h; exact ite_eq_right h
   -- old rungs are still rungs
   have holdrung : ∀ R : List V, IsUVRung G J S N u v R → IsUVRung G J S' N' u v R := by
     rintro R ⟨-, s, t, hpath, hsub, hs, ht⟩

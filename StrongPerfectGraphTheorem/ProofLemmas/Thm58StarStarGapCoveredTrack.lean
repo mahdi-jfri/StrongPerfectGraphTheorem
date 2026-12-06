@@ -106,7 +106,7 @@ theorem exists_third_neighbour {z : Fin n} (hzedge : s(c₁, z) ∈ trackEdges q
   have hdeg : 3 ≤ (H.neighborSet c₁).ncard := hc.ctx.star₁
   have hex : ∃ a : Fin n, H.Adj c₁ a ∧ a ≠ z ∧ a ≠ w := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : H.neighborSet c₁ ⊆ {z, w} := by
       intro y hy
       rcases eq_or_ne y z with h | h

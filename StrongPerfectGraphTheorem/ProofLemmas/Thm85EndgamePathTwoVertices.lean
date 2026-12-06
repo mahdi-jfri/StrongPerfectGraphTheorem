@@ -240,25 +240,25 @@ theorem path_ends_distinct {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     · -- `S'_ij = S_ij ∪ F`
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_union, true_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, true_and]
     · -- `S'_ji = S_ij ∪ F`
       have hs : S j i = S i j := (StripSystemBasics.strip_symm hSN hij).symm
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_union, Sym2.eq_swap, true_and, hs]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Sym2.eq_swap, true_and, hs]
     · -- every other strip is unchanged
       intro x y hxy hne
       ext z
-      simp only [Set.mem_setOf_eq, hne, false_and, or_false]
+      simp only [Set.mem_ofPred_eq, hne, false_and, or_false]
     · -- `N'_i = N_i ∪ F`
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_union, true_or, true_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, true_or, true_and]
     · -- `N'_j = N_j ∪ F`
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_union, or_true, true_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, or_true, true_and]
     · -- every other neighbourhood is unchanged
       intro w hwi hwj
       ext z
-      simp only [Set.mem_setOf_eq, hwi, hwj, or_self, false_and, or_false]
+      simp only [Set.mem_ofPred_eq, hwi, hwj, or_self, false_and, or_false]
     · -- the attachments of `f₁` outside `S_ij` lie in `N_i ∪ N_j`
       intro f hfF w x hwx hne y hyS hadj
       have hfe : f = f₁ := hfmem f hfF
@@ -345,7 +345,7 @@ theorem path_ends_distinct {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
           subst hz
           exact ⟨fun _ => rfl, fun _ => Or.inr ⟨Or.inr rfl, hx⟩⟩
   · -- ## Two choices with different traversals: the closing paragraph of 8.5
-    push_neg at hsame
+    push Not at hsame
     obtain ⟨R, hR, p, q, htrav, hne⟩ := hsame
     exact StrongPerfectGraphTheorem.ProofLemmas.Thm85EndgamePathTwoVerticesGap.n1_different_traversals_absurd
       G hG J hJ S N hSN hK₄ F hFcompl hFmin hclaim1 P f₁ fn hP hPF hfeq hclaim4 hclaim5

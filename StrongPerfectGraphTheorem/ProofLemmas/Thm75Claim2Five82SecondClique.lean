@@ -173,7 +173,7 @@ theorem secondCliqueComplete {V U W : Type*} [Fintype V] [DecidableEq V] [Fintyp
   have hN₂card : 3 ≤ N₂.ncard :=
     Thm75DominanceTriangles.three_le_nset_ncard G H K φ c₂ hc₂b
   obtain ⟨β₁, hβ₁⟩ : (N₂ \ ({r₂, n₂} : Set V)).Nonempty := by
-    rw [Set.diff_nonempty]
+    rw [Set.sdiff_nonempty]
     intro hsub
     have hle := Set.ncard_le_ncard hsub (Set.toFinite _)
     have hpair := Set.ncard_pair (show r₂ ≠ n₂ from fun h => hn₂rne h.symm)

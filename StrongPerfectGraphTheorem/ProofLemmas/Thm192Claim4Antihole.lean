@@ -38,7 +38,7 @@ theorem x2_complete_of_z_not_complete {G : SimpleGraph V} {z : V} {A₀ : Set V}
       · exact (hn (by rw [he]; intro w hw; exact hw.elim)).elim
       · exact ha
     have hcard : (Y \ {y}).ncard < Y.ncard := by
-      rw [Set.ncard_diff_singleton_of_mem hyY]
+      rw [Set.ncard_sdiff_singleton_of_mem hyY]
       have := (Set.ncard_pos (Set.toFinite Y)).mpr ⟨y, hyY⟩
       omega
     have hh : Hyp192 G z A₀ x (Y \ {y}) :=

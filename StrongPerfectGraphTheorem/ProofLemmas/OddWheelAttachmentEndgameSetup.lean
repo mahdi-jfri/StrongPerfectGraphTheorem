@@ -99,7 +99,7 @@ theorem endgame_of_contradiction [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     exact HoleArithmetic.getElem_congr_idx P _ _ (by omega)
   have hfF : ∀ t : ℕ, 1 ≤ t → t ≤ k → f t ∈ F := by
     intro t h1 h2
-    rw [h.interiorEq, Set.mem_setOf_eq, hfval t (by omega)]
+    rw [h.interiorEq, Set.mem_ofPred_eq, hfval t (by omega)]
     exact PathBasics.getElem_mem_interior hP (by omega) h1 (by omega)
   have hfne : ∀ s t : ℕ, s < P.length → t < P.length → s ≠ t → f s ≠ f t := by
     intro s t hs ht hst he

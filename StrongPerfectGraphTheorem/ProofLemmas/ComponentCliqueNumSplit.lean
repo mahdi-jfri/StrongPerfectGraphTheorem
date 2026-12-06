@@ -306,7 +306,7 @@ theorem exists_subset_cliqueNum_split {V : Type*} [Fintype V] [DecidableEq V]
     exact Sum.inl_ne_inr hx
   have hUniv : (Set.univ : Set V) = (B ∪ P) ∪ (A \ P) := by
     ext x
-    simp only [Set.mem_univ, Set.mem_union, Set.mem_diff, true_iff]
+    simp only [Set.mem_univ, Set.mem_union, Set.mem_sdiff, true_iff]
     rcases (hABuniv ▸ Set.mem_univ x : x ∈ A ∪ B) with h | h
     · by_cases hxP : x ∈ P
       · exact Or.inl (Or.inr hxP)
@@ -355,7 +355,7 @@ theorem exists_subset_cliqueNum_split {V : Type*} [Fintype V] [DecidableEq V]
       κ u = ζ ⟨⟨Sum.inl u, hWmem u h⟩, hne u h⟩ := by
     intro u h
     rw [hκdef]
-    exact dif_pos h
+    exact dite_eq_left h
   refine split_of_kappa (G := G) (A := A) (B := B) (B₁ := B₁) (P := P)
     hPA hB₁B hcompl (K' := K') (Z := Z) (κ := κ) ?_ ?_ ?_ hZcard (le_of_lt hst)
     hZclique ?_ ?_ (hζperf hHperf)

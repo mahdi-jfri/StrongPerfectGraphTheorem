@@ -75,7 +75,7 @@ theorem throughPathWhenThirdWitnessOnPath
   have hQconn : ConnectedSet G {w : V | w ∈ Q} :=
     StrongPerfectGraphTheorem.ProofLemmas.InducedPathExtraction.connectedSet_setOf_mem_of_isPathList hQ.1
   have hQeq : {w : V | w ∈ Q} = F := by
-    apply hfixed _ hQF hQconn
+    apply hfixed {w : V | w ∈ Q} hQF hQconn
     intro i
     fin_cases i
     · exact (StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathFrom_ends_mem hQ).1

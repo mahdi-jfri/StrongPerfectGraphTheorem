@@ -97,7 +97,7 @@ theorem claim2 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       · exact (Set.nonempty_iff_ne_empty.mp hY0ne he).elim
       · exact ha
     have hcard : (Y \ {y}).ncard < Y.ncard := by
-      rw [Set.ncard_diff_singleton_of_mem hyY]
+      rw [Set.ncard_sdiff_singleton_of_mem hyY]
       have hpos : 0 < Y.ncard := (Set.ncard_pos (Set.toFinite Y)).mpr ⟨y, hyY⟩
       omega
     have hHyp0 : Hyp192 G z A₀ x (Y \ {y}) := by

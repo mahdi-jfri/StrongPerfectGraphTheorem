@@ -161,7 +161,7 @@ theorem outcome_of_five_seven_six {U : Type*} [Fintype U]
       subst z
       apply hy
       simp only [stripSystemVertices, Set.mem_iUnion]
-      simp only [K', Set.mem_iUnion, Set.mem_setOf_eq] at hzK
+      simp only [K', Set.mem_iUnion, Set.mem_ofPred_eq] at hzK
       obtain ⟨u, v, huv, hyR⟩ := hzK
       obtain ⟨-, -, -, -, hsub, -, -⟩ := hForms'.1 u v huv
       exact ⟨u, v, huv, hsub y hyR⟩
@@ -498,7 +498,7 @@ theorem reduction {U : Type*} [Fintype U]
     {e : Sym2 (Fin n') | ∃ he : e ∈ H'.edgeSet, (↑(phi' ⟨e, he⟩) : V) ∈ X}
   have hyK' : y ∉ K' := by
     intro hyK
-    simp only [K', Set.mem_iUnion, Set.mem_setOf_eq] at hyK
+    simp only [K', Set.mem_iUnion, Set.mem_ofPred_eq] at hyK
     obtain ⟨u, v, huv, hyR⟩ := hyK
     obtain ⟨-, -, -, -, hsub, -, -⟩ := hForms'.1 u v huv
     apply hy
@@ -508,7 +508,7 @@ theorem reduction {U : Type*} [Fintype U]
       {e : Sym2 (Fin n') | ∃ he : e ∈ H'.edgeSet,
         (↑(phi' ⟨e, he⟩) : V) ∈ attachments G {y} K'} := by
     ext e
-    simp only [X', Set.mem_setOf_eq]
+    simp only [X', Set.mem_ofPred_eq]
     constructor
     · rintro ⟨he, heX⟩
       refine ⟨he, ⟨(phi' ⟨e, he⟩).2, y, rfl, ?_⟩⟩

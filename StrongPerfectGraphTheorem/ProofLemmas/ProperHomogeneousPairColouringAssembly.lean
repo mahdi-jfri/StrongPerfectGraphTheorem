@@ -217,13 +217,13 @@ theorem ProperHomogeneousPairColouringAssembly
           apply Finset.eq_empty_iff_forall_notMem.mpr
           intro z hz
           exact Set.disjoint_left.mp hAB.1 (hRA z hz) (hRB z hz)
-        rw [hsum, if_pos h0, if_pos h1, hRempty]
+        rw [hsum, ite_eq_left h0, ite_eq_left h1, hRempty]
         simp only [Finset.card_empty, zero_add]
         dsimp [J]
         omega
       · have hRp : R.card ≤ p :=
           subtypeFinset_card_le_induce_cliqueNum G (A ∪ B) A R hRA hRclique
-        rw [hsum, if_pos h0, if_neg h1]
+        rw [hsum, ite_eq_left h0, ite_eq_right h1]
         dsimp [J] at hJp ⊢
         omega
     · by_cases h1 : Sum.inr (1 : Fin 2) ∈ Q
@@ -234,13 +234,13 @@ theorem ProperHomogeneousPairColouringAssembly
           simpa [hF] using hadj
         have hRq : R.card ≤ q :=
           subtypeFinset_card_le_induce_cliqueNum G (A ∪ B) B R hRB hRclique
-        rw [hsum, if_neg h0, if_pos h1]
+        rw [hsum, ite_eq_right h0, ite_eq_left h1]
         dsimp [J] at hJq ⊢
         omega
       · have hRr : R.card ≤ r :=
           subtypeFinset_card_le_induce_cliqueNum G (A ∪ B) (A ∪ B) R
             (by intro z hz; exact z.2) hRclique
-        rw [hsum, if_neg h0, if_neg h1]
+        rw [hsum, ite_eq_right h0, ite_eq_right h1]
         dsimp [J] at hJr ⊢
         omega
   have homegaF : omegaF ≤ J := by
@@ -520,7 +520,7 @@ theorem ProperHomogeneousPairColouringAssembly
     · by_cases hw : w ∈ A ∪ B
       · have hinside : insideColor ⟨v, hv⟩ = insideColor ⟨w, hw⟩ := by
           dsimp only [color] at heq
-          rw [dif_pos hv, dif_pos hw] at heq
+          rw [dite_eq_left hv, dite_eq_left hw] at heq
           exact heq
         have hsidx := inside_injective_on_class hinside
         have hne : (⟨v, hv⟩ : ↥(A ∪ B)) ≠ ⟨w, hw⟩ := by
@@ -531,16 +531,16 @@ theorem ProperHomogeneousPairColouringAssembly
         exact hnot ((hF _ _).mpr hvw)
       · apply hcross hv hw hvw
         dsimp only [color] at heq
-        rw [dif_pos hv, dif_neg hw] at heq
+        rw [dite_eq_left hv, dite_eq_right hw] at heq
         exact heq.symm
     · by_cases hw : w ∈ A ∪ B
       · apply hcross hw hv hvw.symm
         dsimp only [color] at heq
-        rw [dif_neg hv, dif_pos hw] at heq
+        rw [dite_eq_right hv, dite_eq_left hw] at heq
         exact heq
       · have hci : cIndex ⟨v, hv⟩ = cIndex ⟨w, hw⟩ := by
           dsimp only [color] at heq
-          rw [dif_neg hv, dif_neg hw] at heq
+          rw [dite_eq_right hv, dite_eq_right hw] at heq
           exact heq
         have hne : (⟨v, hv⟩ : ↥((A ∪ B)ᶜ)) ≠ ⟨w, hw⟩ := by
           intro h

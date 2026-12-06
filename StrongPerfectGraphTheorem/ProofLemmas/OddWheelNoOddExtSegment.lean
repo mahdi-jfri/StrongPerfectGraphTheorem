@@ -101,11 +101,11 @@ private theorem succ_mod_inj' {n p q : ℕ} (hp : p < n) (hq : q < n)
   have e1 : (p + 1) % n = if p + 1 = n then 0 else p + 1 := by
     by_cases h' : p + 1 = n
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   have e2 : (q + 1) % n = if q + 1 = n then 0 else q + 1 := by
     by_cases h' : q + 1 = n
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2] at h
   split_ifs at h <;> omega
 

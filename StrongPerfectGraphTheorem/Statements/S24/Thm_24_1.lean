@@ -77,8 +77,7 @@ private theorem exists_triangle_of_not_bipartite {V : Type*}
   have hodd : ∃ (x : V) (q : G.Walk x x), Odd q.length := by
     by_contra hcon
     push Not at hcon
-    exact hnb (SimpleGraph.two_colorable_iff_forall_loop_even.2
-      (fun x q => Nat.not_odd_iff_even.mp (hcon x q)))
+    exact hnb (SimpleGraph.isBipartite_iff_forall_walk_even_length.2 hcon)
   have hexP : ∃ m : ℕ, ∃ (x : V) (q : G.Walk x x), q.length = m ∧ Odd m := by
     obtain ⟨x, q, hq⟩ := hodd
     exact ⟨q.length, x, q, rfl, hq⟩
@@ -163,7 +162,7 @@ private theorem exists_triangle_of_not_bipartite {V : Type*}
     intro k hk
     by_cases hh : k + 1 = n
     · simp [hh]
-    · rw [if_neg hh, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right hh, Nat.mod_eq_of_lt (by omega)]
   have hLnd0 : ((List.range n).map w.getVert).Nodup := by
     refine List.Nodup.map_on ?_ List.nodup_range
     intro x hx y hy hxy

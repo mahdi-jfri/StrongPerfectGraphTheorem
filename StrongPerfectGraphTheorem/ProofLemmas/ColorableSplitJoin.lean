@@ -48,25 +48,25 @@ theorem colorable_add_of_partition {V : Type*} (G : SimpleGraph V) {C D : Set V}
   by_cases hu : u ∈ C
   · by_cases hv : v ∈ C
     · -- an edge inside `C`
-      rw [dif_pos hu, dif_pos hv]
+      rw [dite_eq_left hu, dite_eq_left hv]
       exact fun h => cC.valid (show (G.induce C).Adj ⟨u, hu⟩ ⟨v, hv⟩ from hadj)
         (Fin.castAdd_injective _ _ h)
     · -- an edge between `C` and `D`: the two colours lie in different blocks
-      rw [dif_pos hu, dif_neg hv]
+      rw [dite_eq_left hu, dite_eq_right hv]
       intro h
       have h' := congrArg Fin.val h
       simp only [Fin.val_castAdd, Fin.val_natAdd] at h'
       have := (cC ⟨u, hu⟩).isLt
       omega
   · by_cases hv : v ∈ C
-    · rw [dif_neg hu, dif_pos hv]
+    · rw [dite_eq_right hu, dite_eq_left hv]
       intro h
       have h' := congrArg Fin.val h
       simp only [Fin.val_castAdd, Fin.val_natAdd] at h'
       have := (cC ⟨v, hv⟩).isLt
       omega
     · -- an edge inside `D`
-      rw [dif_neg hu, dif_neg hv]
+      rw [dite_eq_right hu, dite_eq_right hv]
       intro h
       refine cD.valid
         (show (G.induce D).Adj ⟨u, hmem u hu⟩ ⟨v, hmem v hv⟩ from hadj) ?_

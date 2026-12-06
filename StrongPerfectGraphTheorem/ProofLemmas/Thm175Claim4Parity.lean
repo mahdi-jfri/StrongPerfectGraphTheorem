@@ -91,7 +91,7 @@ theorem parity_of_intervals_without_internal_neighbor
   intro a d had hd hxa hxd
   generalize hn : d - a = n
   induction n using Nat.strong_induction_on generalizing a d with
-  | h n ih =>
+  | ind n ih =>
     rw [← hn]
     by_cases hex : ∃ k, ∃ hk : k < P.length,
         a < k ∧ k < d ∧ G.Adj x (P[k]'hk)

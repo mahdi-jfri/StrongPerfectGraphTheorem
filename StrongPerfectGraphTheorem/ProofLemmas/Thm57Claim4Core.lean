@@ -369,14 +369,14 @@ theorem sixTerminalCore
       StrongPerfectGraphTheorem.ProofLemmas.Thm57Claim4Config.KAdj H X A' x (aa k) (bb m) → m = k ∨ m = j := by
     intro m hm
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hsetup.hnd j m k (Ne.symm hcon.2) hjk hcon.1 (aa k) (bb j) (bb m)
       (hax k) (hbx j) (hbx m) hkj hm
   have hbkn : ∀ m : Fin 3,
       StrongPerfectGraphTheorem.ProofLemmas.Thm57Claim4Config.KAdj H X A' x (bb k) (aa m) → m = k ∨ m = i := by
     intro m hm
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hsetup.hnd i m k (Ne.symm hcon.2) hik hcon.1 (bb k) (aa i) (aa m)
       (hbx k) (hax i) (hax m)
       (StrongPerfectGraphTheorem.ProofLemmas.Thm57Claim4Config.kAdj_symm hik') hm

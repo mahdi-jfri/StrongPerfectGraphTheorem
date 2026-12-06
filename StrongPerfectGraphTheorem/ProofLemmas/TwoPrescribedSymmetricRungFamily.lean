@@ -55,7 +55,7 @@ theorem TwoPrescribedSymmetricRungFamily
     dsimp only
     split_ifs <;> simp_all <;> omega
   · dsimp only
-    rw [if_pos ⟨rfl, rfl⟩]
+    rw [ite_eq_left ⟨rfl, rfl⟩]
   · dsimp only
     simp [huv.ne, hvw.symm]
 

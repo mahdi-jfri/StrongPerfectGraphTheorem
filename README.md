@@ -53,7 +53,7 @@ files state the same theorem and that the proof uses no other axioms.
 ## Checking the proof
 
 You need [elan](https://github.com/leanprover/elan). The Lean version is fixed by
-`lean-toolchain` (Lean `v4.35.0-rc3`), and the Mathlib version is fixed by `lake-manifest.json`.
+`lean-toolchain` (Lean `v4.36.0`), and the Mathlib version is fixed by `lake-manifest.json`.
 
 ```sh
 lake exe cache get   # download the compiled Mathlib

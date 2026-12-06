@@ -109,7 +109,7 @@ theorem anticomplete_of_isComponent {V : Type*} [Fintype V] (G : SimpleGraph V)
 theorem eq_iUnion_isComponent {V : Type*} [Fintype V] (G : SimpleGraph V) (A : Set V) :
     A = ⋃ C ∈ {D : Set V | IsComponent G A D}, C := by
   ext v
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
   constructor
   · intro hv
     obtain ⟨C, hC, hvC⟩ := exists_isComponent_mem G A hv

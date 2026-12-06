@@ -80,7 +80,7 @@ private theorem unsaturatedChoice {U : Type*} [Fintype U]
   have hex : ∃ u : U,
       ¬ {v : U | J.Adj u v ∧ ¬ (stripSystemNuv S N u v ⊆ X)}.Subsingleton := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hSS h
   obtain ⟨u, hu⟩ := hex
   rw [Set.not_subsingleton_iff] at hu

@@ -153,7 +153,7 @@ theorem isKnot11 : IsKnot graph11 [0,1] [2,3] [4,5,6,7] [8,9] := by
     antipaths11.1, antipaths11.2, ?_⟩
   simp only [List.mem_cons, List.not_mem_nil, or_false, pathLength,
     List.length_cons, List.length_nil, Set.mem_insert_iff, Set.mem_singleton_iff,
-    Anticomplete, Complete, VertexAnticomplete, VertexComplete, Set.mem_setOf_eq,
+    Anticomplete, Complete, VertexAnticomplete, VertexComplete, Set.mem_ofPred_eq,
     forall_eq_or_imp, forall_eq]
   repeat' apply And.intro
   all_goals first | decide | change s(_, _) ∈ edges11; decide
@@ -255,7 +255,7 @@ theorem repaired_conclusion11 :
       0 1 2 3 4 7 8 9 K11 ({10} : Set (Fin 11)) := by
   refine Or.inr (Or.inr (Or.inr ⟨4, 7, [8,9], Or.inl rfl, 10, rfl, ?_, 5, ?_, ?_, ?_, ?_⟩))
   · intro w hw
-    simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil,
+    simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil,
       or_false] at hw
     rcases hw with ((rfl | rfl) | (rfl | rfl)) | (rfl | rfl) <;> decide
   · exact Or.inl (by simp)
@@ -395,7 +395,7 @@ private theorem count_conv (K : Set (Fin 11)) [Fintype ↥K] (k : ℕ) :
       = ↑(K.toFinset.filter (fun v =>
           (K.toFinset.filter (fun w => (graph11ᶜ).Adj v w)).card = k)) := by
     ext v
-    simp only [Set.mem_setOf_eq, Finset.coe_filter, Set.mem_toFinset, inner v]
+    simp only [Set.mem_ofPred_eq, Finset.coe_filter, Set.mem_toFinset, inner v]
   rw [hset, Set.ncard_coe_finset]
 
 /-- Every `K₄`-appearance in `graph11ᶜ` has at least four branch-to-branch edges. -/

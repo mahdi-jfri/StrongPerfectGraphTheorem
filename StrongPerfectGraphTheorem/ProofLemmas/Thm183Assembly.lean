@@ -204,7 +204,7 @@ theorem line_parity
     have hset : {w : V | (w = a ∨ w = b) ∧ (w = p₁ ∨ w = pₙ) ∧
         ¬ VertexComplete G w Y} = (∅ : Set V) := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       rintro (rfl | rfl) -
       · rw [hA]; exact fun hcon => hcon hca
       · rw [hB]; exact fun hcon => hcon hcb
@@ -248,7 +248,7 @@ theorem line_parity
     have hset : {w : V | (w = a ∨ w = b) ∧ (w = p₁ ∨ w = pₙ) ∧
         ¬ VertexComplete G w Y} = ({b} : Set V) := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨rfl | rfl, -, hnc⟩
         · exact absurd (hA ▸ hca) hnc
@@ -296,7 +296,7 @@ theorem line_parity
     have hset : {w : V | (w = a ∨ w = b) ∧ (w = p₁ ∨ w = pₙ) ∧
         ¬ VertexComplete G w Y} = ({a} : Set V) := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨rfl | rfl, -, hnc⟩
         · rfl

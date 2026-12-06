@@ -91,9 +91,9 @@ private theorem chain_take {S : Set V} {p : List V} {u v : V} (h : IsChainFrom G
     {i : ℕ} (hi : i < p.length) (hiv : (p[i]'hi) = v) :
     IsChainFrom G S (p.take (i + 1)) u v ∧ (p.take (i + 1)).length = i + 1 := by
   refine ⟨⟨?_, ?_, ?_, h.2.2.2.take _⟩, by rw [List.length_take]; omega⟩
-  · rw [List.head?_take, if_neg (by omega)]
+  · rw [List.head?_take, ite_eq_right (by omega)]
     exact h.1
-  · rw [List.getLast?_take, if_neg (by omega)]
+  · rw [List.getLast?_take, ite_eq_right (by omega)]
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hi, hiv, Option.some_or]
   · exact fun z hz => h.2.2.1 z (List.take_subset _ _ hz)
 
@@ -109,9 +109,9 @@ private theorem chain_splice {S : Set V} {p : List V} {u v : V} (h : IsChainFrom
     rw [List.length_append, List.length_take, List.length_drop]
     omega
   refine ⟨⟨?_, ?_, ?_, ?_⟩, by omega⟩
-  · rw [List.head?_append, List.head?_take, if_neg (by omega), h.1]
+  · rw [List.head?_append, List.head?_take, ite_eq_right (by omega), h.1]
     rfl
-  · rw [List.getLast?_append, List.getLast?_drop, if_neg (by omega), h.2.1]
+  · rw [List.getLast?_append, List.getLast?_drop, ite_eq_right (by omega), h.2.1]
     rfl
   · intro z hz
     rcases List.mem_append.mp hz with hz | hz
@@ -119,7 +119,7 @@ private theorem chain_splice {S : Set V} {p : List V} {u v : V} (h : IsChainFrom
     · exact h.2.2.1 z (List.drop_subset _ _ hz)
   · refine List.IsChain.append (h.2.2.2.take _) (h.2.2.2.drop _) ?_
     intro x hx y hy
-    rw [List.getLast?_take, if_neg (by omega)] at hx
+    rw [List.getLast?_take, ite_eq_right (by omega)] at hx
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hip, Option.some_or,
       Option.mem_some_iff] at hx
     rw [List.head?_drop, List.getElem?_eq_getElem hk, Option.mem_some_iff] at hy

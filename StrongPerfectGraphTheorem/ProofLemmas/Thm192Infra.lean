@@ -51,7 +51,7 @@ theorem exists_noncut_outside {G : SimpleGraph V} {A F : Set V}
   have hrA : r ∈ A := hFA hrF
   have hAFne : (A \ F).Nonempty := by
     rcases Set.eq_empty_or_nonempty (A \ F) with h | h
-    · exact absurd (Set.Subset.antisymm hFA (Set.diff_eq_empty.mp h)) hne
+    · exact absurd (Set.Subset.antisymm hFA (Set.sdiff_eq_empty.mp h)) hne
     · exact h
   haveI : Nonempty ↥(A \ F) := ⟨⟨hAFne.choose, hAFne.choose_spec⟩⟩
   obtain ⟨fz, hfmax⟩ :=
@@ -280,7 +280,7 @@ theorem uniqueNeighbourSetForm {G : SimpleGraph V} {F : Set V} {v a : V} :
     simpa using this
   · rintro ⟨haF, hva, huniq⟩
     ext b
-    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hb, hvb⟩; exact huniq b hb hvb
     · rintro rfl; exact ⟨haF, hva⟩
@@ -341,7 +341,7 @@ theorem oddWheelFromParities {G : SimpleGraph V} (hG : InF7 G) {C : List V} {W :
       have hcc := OddWheelParityFacts.cycCount_run hC hrun hnext
       rw [show t₀ + 1 + L = m by omega] at hcc
       have hstep : WheelParity.cycCount G W C (t₀ + 1) = WheelParity.cycCount G W C t₀ := by
-        rw [WheelParity.cycCount_succ, if_neg]
+        rw [WheelParity.cycCount_succ, ite_eq_right]
         · omega
         · exact fun hce => ht₀nc (YEdgeConfiguration.cycVert_of_cycEdge hC hce)
       have hLpar : (L - 1) % 2 = 0 := by

@@ -29,7 +29,7 @@ theorem bipartite_of_parity {W Z : Type*} {H : SimpleGraph W} {D : SimpleGraph Z
   have hold : ∀ u, color (rho u) = col u := by
     intro u
     dsimp only [color]
-    rw [dif_pos (show ∃ w, rho w = rho u from ⟨u, rfl⟩)]
+    rw [dite_eq_left (show ∃ w, rho w = rho u from ⟨u, rfl⟩)]
     congr 1
     exact hext.inj (Exists.choose_spec (show ∃ w, rho w = rho u from ⟨u, rfl⟩))
   have hpath : ∀ i (hi : i < p.length),
@@ -53,13 +53,13 @@ theorem bipartite_of_parity {W Z : Type*} {H : SimpleGraph W} {D : SimpleGraph Z
         rw [hlast, hold]
         change col b = if trackLength p % 2 = 0 then col a else !(col a)
         by_cases he : Even (trackLength p)
-        · rw [if_pos (Nat.even_iff.mp he)]
+        · rw [ite_eq_left (Nat.even_iff.mp he)]
           exact (hpar.mp he).symm
-        · rw [if_neg (fun h => he (Nat.even_iff.mpr h))]
+        · rw [ite_eq_right (fun h => he (Nat.even_iff.mpr h))]
           have hn : col a ≠ col b := fun h => he (hpar.mpr h)
           exact (show ∀ x y : Bool, x ≠ y → y = !x by decide) _ _ hn
     · dsimp only [color]
-      rw [dif_neg hr, hext.track.1.2.1.idxOf_getElem i hi]
+      rw [dite_eq_right hr, hext.track.1.2.1.idxOf_getElem i hi]
   have hvalid : ∀ u v, D.Adj u v → color u ≠ color v := by
     intro u v huv
     have he : s(u, v) ∈ D.edgeSet := huv
@@ -76,9 +76,9 @@ theorem bipartite_of_parity {W Z : Type*} {H : SimpleGraph W} {D : SimpleGraph Z
     · have hd : (if i % 2 = 0 then col a else !(col a)) ≠
           (if (i + 1) % 2 = 0 then col a else !(col a)) := by
         by_cases h0 : i % 2 = 0
-        · rw [if_pos h0, if_neg (by omega)]
+        · rw [ite_eq_left h0, ite_eq_right (by omega)]
           exact (show ∀ x : Bool, x ≠ !x by decide) _
-        · rw [if_neg h0, if_pos (by omega)]
+        · rw [ite_eq_right h0, ite_eq_left (by omega)]
           exact ((show ∀ x : Bool, x ≠ !x by decide) _).symm
       rcases Sym2.eq_iff.mp heq with ⟨hu, hv⟩ | ⟨hu, hv⟩
       · rw [hu, hv, hpath i (by omega), hpath (i + 1) hi]

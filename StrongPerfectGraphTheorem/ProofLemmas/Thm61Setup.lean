@@ -68,7 +68,7 @@ private theorem anticonnected_diff_head {V : Type*} {G : SimpleGraph V} {Y : Set
     have hut : u ∉ t := by
       simpa using (List.nodup_cons.mp hnd).1
     ext z
-    simp only [List.drop_succ_cons, List.drop_zero, Set.mem_setOf_eq, Set.mem_diff,
+    simp only [List.drop_succ_cons, List.drop_zero, Set.mem_ofPred_eq, Set.mem_sdiff,
       Set.mem_singleton_iff]
     constructor
     · intro hz
@@ -126,8 +126,8 @@ theorem X_Xi_facts
     · simpa using hlen
     · intro v; rw [List.mem_reverse]; exact hQY v
   -- `Y \ {yᵢ}` is a proper subset of `Y`.
-  have hss₁ : Y \ {y₁} ⊂ Y := Set.diff_singleton_ssubset.mpr hy₁Y
-  have hss₂ : Y \ {y₂} ⊂ Y := Set.diff_singleton_ssubset.mpr hy₂Y
+  have hss₁ : Y \ {y₁} ⊂ Y := Set.sdiff_singleton_ssubset.mpr hy₁Y
+  have hss₂ : Y \ {y₂} ⊂ Y := Set.sdiff_singleton_ssubset.mpr hy₂Y
   -- Monotonicity: a `Y`-complete vertex is `Z`-complete for any `Z ⊆ Y`.
   have hmono : ∀ Z : Set V, Z ⊆ Y →
       completeEdges G H K φ Y ⊆ completeEdges G H K φ Z := by
@@ -138,8 +138,8 @@ theorem X_Xi_facts
       completeEdges G H K φ Y ∪ extraEdges G H K φ Y y
         = completeEdges G H K φ (Y \ {y}) := by
     intro y
-    rw [extraEdges, Set.union_diff_self]
-    exact Set.union_eq_self_of_subset_left (hmono (Y \ {y}) Set.diff_subset)
+    rw [extraEdges, Set.union_sdiff_self]
+    exact Set.union_eq_self_of_subset_left (hmono (Y \ {y}) Set.sdiff_subset)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro e ⟨he, -⟩; exact he
   · rintro e ⟨⟨he, -⟩, -⟩; exact he

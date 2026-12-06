@@ -76,11 +76,11 @@ theorem exists_antipath_to_A2 {G : SimpleGraph V} {z : V} {A₀ : Set V}
     rwa [he] at h
   have hwnn : ∃ y ∈ wheelSystemX x (t - 2), ¬ G.Adj w y := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hwnc fun y hy => hcon y hy
   have hx1nn : ∃ y ∈ wheelSystemX x (t - 2), ¬ G.Adj (x (t - 1)) y := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hx1nc fun y hy => hcon y hy
   exact InducedPathExtraction.exists_antipath_interior_in
     (Thm203Prelim.anticonnected_wheelSystemX hws (t - 2) (by omega)) hx1X2 hwX2 hx1nn hwnn
@@ -163,7 +163,7 @@ theorem square_from_all_odd {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Se
       refine PathAttach.isPathFrom_cons hpair ?_ ?_ ?_
       · rw [SimpleGraph.compl_adj]; exact ⟨hne12, hnadj⟩
       · simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil]
-        push_neg
+        push Not
         exact ⟨hne12, hne1w, by simp⟩
       · intro y hy hy2
         rcases List.mem_cons.mp hy with h | h
@@ -201,9 +201,9 @@ theorem exists_even_antipath {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : S
     ∃ Q : List V, IsAntipathFrom G Q (x (t - 1)) w ∧
       (∀ y ∈ SPGT.interior Q, y ∈ wheelSystemX x (t - 2)) ∧ Even (pathLength Q) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   refine hnone (square_from_all_odd hG hframe hd ht hno1 hwA2 hw1 ?_)
   intro Q hQ hQint
-  exact Nat.not_even_iff_odd.mp (hcon Q hQ hQint)
+  exact hcon Q hQ hQint
 
 end StrongPerfectGraphTheorem.ProofLemmas.Thm203Step3Aux

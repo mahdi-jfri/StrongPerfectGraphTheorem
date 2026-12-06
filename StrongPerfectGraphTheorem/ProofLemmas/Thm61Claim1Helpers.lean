@@ -78,7 +78,7 @@ theorem trackEdges_of_len_two {W : Type*} {D : SimpleGraph W} {q : List W} {x y 
   have hv : v = y := by simpa using h.2.2
   subst hu; subst hv
   ext e
-  simp only [trackEdges, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [trackEdges, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   constructor
   · rintro ⟨i, hi, rfl⟩
     have : i = 0 := by simp only [List.length_cons, List.length_nil] at hi; omega

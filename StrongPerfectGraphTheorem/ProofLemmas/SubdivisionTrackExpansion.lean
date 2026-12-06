@@ -54,7 +54,7 @@ private theorem mem_expandTracks_strong (hS : SubdivWitness J H ι T) :
       exact Or.inl ⟨x, by simp, by simpa using hw⟩
     | cons y rest =>
       intro hch w hw
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       rw [expandTracks_cons_cons] at hw
       rcases List.mem_append.mp hw with hw | hw

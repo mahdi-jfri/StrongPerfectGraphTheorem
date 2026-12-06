@@ -45,11 +45,11 @@ theorem balanced_first {G : SimpleGraph V} (hG : Berge G) {A B W A₁ : Set V}
   · intro u v p hu hv huv hp hint hodd
     have hunbr : ∃ x ∈ A₁, G.Adj u x := by
       by_contra hn
-      push_neg at hn
+      push Not at hn
       exact hnl ⟨hAB, Or.inl ⟨u, hWB hu, A₁, hA₁, hn⟩⟩
     have hvnbr : ∃ x ∈ A₁, G.Adj v x := by
       by_contra hn
-      push_neg at hn
+      push Not at hn
       exact hnl ⟨hAB, Or.inl ⟨v, hWB hv, A₁, hA₁, hn⟩⟩
     obtain ⟨p', hp', hp'int, hp'even⟩ := hpath u hu v hv huv hunbr hvnbr
     exact hcon (StrongPerfectGraphTheorem.Statements.S04.SPGT.thm_4_3 G hG A B hAB

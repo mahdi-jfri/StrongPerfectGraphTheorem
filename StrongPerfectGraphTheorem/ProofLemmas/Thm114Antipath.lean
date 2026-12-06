@@ -83,7 +83,7 @@ theorem exists_minimal_antipath {G : SimpleGraph V} (Q B : Set V) (b₀ : V)
     intro i hi
     refine ⟨PathBasics.isPathList_drop hqs.1 hi, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hi]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hqs.2.2
   have hprefix : ∀ (i : ℕ) (hi : i < qs.length),
       IsAntipathFrom G (qs.take (i + 1)) q₁ (qs[i]'hi) := by

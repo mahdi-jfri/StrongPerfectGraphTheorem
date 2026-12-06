@@ -21,7 +21,7 @@ theorem AntitwinDualExtremalStableSet
     (hKproper : ∀ X : Set W, X ≠ Set.univ → SPGT.IsPerfect (K.induce X))
     (u v : W) (huv : u ≠ v)
     (hanti : ∀ z : W, z ≠ u → z ≠ v →
-      Xor' (K.Adj z u) (K.Adj z v)) :
+      Xor (K.Adj z u) (K.Adj z v)) :
     ∃ R : Set W,
       R ⊆ {z : W | z ≠ u ∧ z ≠ v ∧ K.Adj z u} ∧
       R.Nonempty ∧
@@ -34,7 +34,7 @@ theorem AntitwinDualExtremalStableSet
   obtain ⟨hKcnonperfect, hKcproper⟩ :=
     CriticalImperfectComplement K hKnonperfect hKproper
   have hantic : ∀ z : W, z ≠ u → z ≠ v →
-      Xor' ((Kᶜ).Adj z u) ((Kᶜ).Adj z v) := by
+      Xor ((Kᶜ).Adj z u) ((Kᶜ).Adj z v) := by
     intro z hzu hzv
     rw [SimpleGraph.compl_adj, SimpleGraph.compl_adj]
     simp only [ne_eq, hzu, hzv, not_false_eq_true, true_and]

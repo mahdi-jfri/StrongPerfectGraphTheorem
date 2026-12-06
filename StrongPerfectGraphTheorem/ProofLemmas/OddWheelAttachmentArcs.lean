@@ -288,9 +288,9 @@ theorem parity_telescope {G : SimpleGraph V} {C : List V} {Y : Set V} {π : V �
                 + (if EdgeComplete G Y (f s) (f (s + 1)) then 1 else 0) := by
           rw [hIco, Finset.filter_insert]
           by_cases hE : EdgeComplete G Y (f s) (f (s + 1))
-          · rw [if_pos hE, if_pos hE, Finset.card_insert_of_notMem
+          · rw [ite_eq_left hE, ite_eq_left hE, Finset.card_insert_of_notMem
               (fun hc => hnotmem (Finset.mem_of_mem_filter _ hc))]
-          · rw [if_neg hE, if_neg hE, Nat.add_zero]
+          · rw [ite_eq_right hE, ite_eq_right hE, Nat.add_zero]
         have hms : f s ∈ C := hmem s (by omega) (by omega)
         have hms1 : f (s + 1) ∈ C := hmem (s + 1) (by omega) (by omega)
         have hstep' := hstep (f s) (f (s + 1)) hms hms1 (hadj s (by omega) (by omega))
@@ -299,10 +299,10 @@ theorem parity_telescope {G : SimpleGraph V} {C : List V} {Y : Set V} {π : V �
         have h3 := hπ2 (f (s + 1))
         rw [hcard]
         by_cases hE : EdgeComplete G Y (f s) (f (s + 1))
-        · rw [if_pos hE]
+        · rw [ite_eq_left hE]
           have : π (f s) ≠ π (f (s + 1)) := hstep'.mpr hE
           omega
-        · rw [if_neg hE]
+        · rw [ite_eq_right hE]
           have : π (f s) = π (f (s + 1)) := by
             by_contra hc
             exact hE (hstep'.mp hc)

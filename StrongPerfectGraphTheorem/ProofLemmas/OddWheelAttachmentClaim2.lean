@@ -343,9 +343,9 @@ theorem claim_two [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
   obtain ⟨π, hπ2, hπ⟩ := OddWheelParityFacts.exists_parity' hC heven
   -- `X₁` and `X₂` are each a single edge of the rim
   obtain ⟨a, b, haZ, hbZ, hab, hopab, hZ₁⟩ :=
-    two_adjacent hC (fun z hz => hz.1) h.dich₁ ho₁
+    two_adjacent (Z := Att G C (F \ {fk})) hC (fun z hz => hz.1) h.dich₁ ho₁
   obtain ⟨c, d, hcZ, hdZ, hcd, hopcd, hZ₂⟩ :=
-    two_adjacent hC (fun z hz => hz.1) h.dich₂ ho₂
+    two_adjacent (Z := Att G C (F \ {f₁})) hC (fun z hz => hz.1) h.dich₂ ho₂
   have hπab : π a ≠ π b := fun he =>
     hopab.2.2.2 ((hπ a b hopab.2.1 hopab.2.2.1 hopab.1).mpr he)
   have hπcd : π c ≠ π d := fun he =>

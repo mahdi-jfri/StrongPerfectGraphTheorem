@@ -80,7 +80,7 @@ theorem thm_9_4 (G : SimpleGraph V) (hG : Berge G)
     -- every rung; the argument is then rerun in `Ḡ` with the strips and antistrips exchanged,
     -- which is exactly what *"taking complements if necessary"* licenses.
     right
-    push_neg at hanti
+    push Not at hanti
     obtain ⟨j₀, Q₀, hQ₀, hsub⟩ := hanti
     -- PAPER, claim (1): *"either `X ∩ V(Pᵢ) ≠ ∅`, or `V(Qⱼ) ⊄ X`"* — the second alternative
     -- is now impossible, so every `Sᵢ`-rung meets `X`.

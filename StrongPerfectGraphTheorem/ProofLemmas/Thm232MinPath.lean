@@ -66,15 +66,15 @@ theorem exists_min_clean_path (Y A F : Set V) (z : V) (hzA : z ∉ A) (hAF : ∀
   have hS0 : S[0]'(by omega) = z := getElem_zero_of_head? hSpath.2.1 (by omega)
   intro i
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
       intro hi a haA hadj
       have hi1 : i + 1 < S.length := by omega
       -- the truncation `z-S-S[i]` of `S`
       have htake : IsPathFrom G (S.take (i + 1)) z (S[i]'(by omega)) := by
         refine ⟨isPathList_take hSpath.1 (by omega), ?_, ?_⟩
-        · rw [List.head?_take, if_neg (by omega)]
+        · rw [List.head?_take, ite_eq_right (by omega)]
           exact hSpath.2.1
-        · rw [List.getLast?_take, if_neg (by omega)]
+        · rw [List.getLast?_take, ite_eq_right (by omega)]
           simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem (show i < S.length by omega),
             Option.some_or]
       have htakelen : (S.take (i + 1)).length = i + 1 := by

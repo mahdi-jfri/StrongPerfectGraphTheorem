@@ -113,10 +113,10 @@ private lemma key (N : ℕ) (c : ℕ → Prop) [DecidablePred c] (hN : 5 ≤ N)
       rw [Finset.Ico_self, Finset.filter_empty, Finset.card_empty]
     have h3 : zL c (N - 1) = 0 := by
       unfold zL
-      rw [if_neg (by rintro ⟨h, -⟩; omega)]
+      rw [ite_eq_right (by rintro ⟨h, -⟩; omega)]
     have h4 : zR N c (N - 1) = 0 := by
       unfold zR
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
     omega
   intro m
   induction m with
@@ -147,34 +147,34 @@ private lemma key (N : ℕ) (c : ℕ → Prop) [DecidablePred c] (hN : 5 ≤ N)
       have hIH := ih j (by omega) hjN (Or.inr hjc)
       have hzLj : zL c j = 0 := by
         unfold zL
-        rw [if_neg (by rintro ⟨h, -⟩; omega)]
+        rw [ite_eq_right (by rintro ⟨h, -⟩; omega)]
       by_cases hjE : j = N - 1
       · -- Case B: the line ends at the right end of the path.
         have hzRj : zR N c j = 0 := by
           unfold zR
-          rw [if_pos hjE]
+          rw [ite_eq_left hjE]
         have hzRi : zR N c i = if c (N - 1) then 0 else 1 := by
           unfold zR
-          rw [if_neg hiN]
+          rw [ite_eq_right hiN]
         by_cases hci : c i
         · have hzLi : zL c i = 0 := by
             unfold zL
-            rw [if_neg (by rintro ⟨h1, hn⟩; rw [h1] at hci; exact hn hci)]
+            rw [ite_eq_right (by rintro ⟨h1, hn⟩; rw [h1] at hci; exact hn hci)]
           by_cases hcN : c (N - 1)
           · -- B1: both ends of the line are `Y`-complete
             have hcj : c j := by rw [hjE]; exact hcN
-            have hzRi' : zR N c i = 0 := by rw [hzRi, if_pos hcN]
+            have hzRi' : zR N c i = 0 := by rw [hzRi, ite_eq_left hcN]
             by_cases hj1 : j = i + 1
-            · rw [if_pos ⟨hj1, hci, hcj⟩] at hnear
+            · rw [ite_eq_left ⟨hj1, hci, hcj⟩] at hnear
               omega
             · have hev : (j - i) % 2 = 0 :=
                 Nat.even_iff.mp (hEven i j (by omega) hjN hnone hci hcj)
-              rw [if_neg (by rintro ⟨h1, -, -⟩; exact hj1 h1)] at hnear
+              rw [ite_eq_right (by rintro ⟨h1, -, -⟩; exact hj1 h1)] at hnear
               omega
           · -- B2: the right end is not `Y`-complete
             have hncj : ¬ c j := by rw [hjE]; exact hcN
-            have hzRi' : zR N c i = 1 := by rw [hzRi, if_neg hcN]
-            rw [if_neg (by rintro ⟨-, -, h1⟩; exact hncj h1)] at hnear
+            have hzRi' : zR N c i = 1 := by rw [hzRi, ite_eq_right hcN]
+            rw [ite_eq_right (by rintro ⟨-, -, h1⟩; exact hncj h1)] at hnear
             have hodd : (N - 1 - i) % 2 = 1 := by
               by_cases hj1 : j = i + 1
               · omega
@@ -216,17 +216,17 @@ private lemma key (N : ℕ) (c : ℕ → Prop) [DecidablePred c] (hN : 5 ≤ N)
           · exact absurd h hjE
         have hzR_eq : zR N c i = zR N c j := by
           unfold zR
-          rw [if_neg hiN, if_neg hjE]
+          rw [ite_eq_right hiN, ite_eq_right hjE]
         by_cases hci : c i
         · have hzLi : zL c i = 0 := by
             unfold zL
-            rw [if_neg (by rintro ⟨h1, hn⟩; rw [h1] at hci; exact hn hci)]
+            rw [ite_eq_right (by rintro ⟨h1, hn⟩; rw [h1] at hci; exact hn hci)]
           by_cases hj1 : j = i + 1
-          · rw [if_pos ⟨hj1, hci, hcj⟩] at hnear
+          · rw [ite_eq_left ⟨hj1, hci, hcj⟩] at hnear
             omega
           · have hev : (j - i) % 2 = 0 :=
               Nat.even_iff.mp (hEven i j (by omega) hjN hnone hci hcj)
-            rw [if_neg (by rintro ⟨h1, -, -⟩; exact hj1 h1)] at hnear
+            rw [ite_eq_right (by rintro ⟨h1, -, -⟩; exact hj1 h1)] at hnear
             omega
         · have hi0 : i = 0 := by
             rcases hT with h | h | h
@@ -236,8 +236,8 @@ private lemma key (N : ℕ) (c : ℕ → Prop) [DecidablePred c] (hN : 5 ≤ N)
           have hc0 : ¬ c 0 := by rw [hi0] at hci; exact hci
           have hzLi : zL c i = 1 := by
             unfold zL
-            rw [if_pos ⟨hi0, hc0⟩]
-          rw [if_neg (by rintro ⟨-, h1, -⟩; exact hci h1)] at hnear
+            rw [ite_eq_left ⟨hi0, hc0⟩]
+          rw [ite_eq_right (by rintro ⟨-, h1, -⟩; exact hci h1)] at hnear
           have hodd : (j - i) % 2 = 1 := by
             by_cases hj1 : j = i + 1
             · omega
@@ -266,11 +266,11 @@ theorem yEdge_parity
   have hzL0 : zL c 0 = if c 0 then 0 else 1 := by
     unfold zL
     by_cases h : c 0
-    · rw [if_neg (by rintro ⟨-, hn⟩; exact hn h), if_pos h]
-    · rw [if_pos ⟨rfl, h⟩, if_neg h]
+    · rw [ite_eq_right (by rintro ⟨-, hn⟩; exact hn h), ite_eq_left h]
+    · rw [ite_eq_left ⟨rfl, h⟩, ite_eq_right h]
   have hzR0 : zR N c 0 = if c (N - 1) then 0 else 1 := by
     unfold zR
-    rw [if_neg (by omega : ¬ (0 = N - 1))]
+    rw [ite_eq_right (by omega : ¬ (0 = N - 1))]
   rw [Nat.even_iff] at hNeven
   rw [hy, hzL0, hzR0] at hk
   split_ifs at hk ⊢ <;> omega

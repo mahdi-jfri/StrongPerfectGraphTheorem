@@ -134,7 +134,7 @@ theorem bipartite_of_odd_extension (col : Θ.Coloring (Fin 2))
   have hold : ∀ u, color (ρ u) = col u := by
     intro u
     dsimp only [color]
-    rw [dif_pos (show ∃ w, ρ w = ρ u from ⟨u, rfl⟩)]
+    rw [dite_eq_left (show ∃ w, ρ w = ρ u from ⟨u, rfl⟩)]
     congr 1
     exact hρ (Exists.choose_spec (show ∃ w, ρ w = ρ u from ⟨u, rfl⟩))
   have hlast : p[p.length - 1]'(by omega) = ρ z' := by
@@ -165,7 +165,7 @@ theorem bipartite_of_odd_extension (col : Θ.Coloring (Fin 2))
           simpa only [trackLength] using this
         exact hmod.symm
     · dsimp only [color]
-      rw [dif_neg hr, hp.1.2.1.idxOf_getElem i hi]
+      rw [dite_eq_right hr, hp.1.2.1.idxOf_getElem i hi]
   refine ⟨SimpleGraph.Coloring.mk color ?_⟩
   intro u v huv
   have he : s(u, v) ∈ H.edgeSet := huv

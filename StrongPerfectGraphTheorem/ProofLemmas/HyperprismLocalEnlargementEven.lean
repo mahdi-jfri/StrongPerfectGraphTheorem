@@ -280,7 +280,7 @@ theorem evenOrientedAtZero
         exact hne (Option.some_injective _ hh).symm
       · intro z hz hne hadj
         exact hne (hBuniqOther k hk z hz b hb hadj.symm)
-    push_neg at hcomplete
+    push Not at hcomplete
     obtain ⟨bBad, hbBad, hfnbBad⟩ := hcomplete
     obtain ⟨kBad, hkBad, hbBadK⟩ : ∃ k : Fin 3, k ≠ 0 ∧ bBad ∈ B k := by
       rcases hbBad with hbBad | hbBad
@@ -444,15 +444,15 @@ theorem evenOrientedAtZero
           z = f₁ ∧ y ∈ Areg r := by
       intro z hz r hr y hy hadj
       rcases fin3_cases r with rfl | rfl | rfl
-      · simp only [Areg, Breg, Creg, regroupA, regroupB, regroupC, if_true,
+      · simp only [Areg, Breg, Creg, regroupA, regroupB, regroupC, ite_true,
           Set.mem_union] at hy ⊢
         rcases hy with (hyA | hyB) | hyC
         · have hh := hAedges 0 z hz y (hs.PA 0 hyA) hadj
           exact ⟨hh.1, hh.2⟩
         · exact absurd hyB (hBedges 0 z hz y (hs.QB 0 hyB) hadj).2
         · exact absurd hadj (hCnone z hz 0 y (Cp_subset_C 0 hyC))
-      · simp only [Areg, Breg, Creg, regroupA, regroupB, regroupC, if_false,
-          if_true, Set.mem_union] at hy ⊢
+      · simp only [Areg, Breg, Creg, regroupA, regroupB, regroupC, ite_false,
+          ite_true, Set.mem_union] at hy ⊢
         rcases hy with ((hyA | hyA) | (hyB | hyB)) | (hyC | hyC)
         · have hh := hAedges 1 z hz y (hs.PA 1 hyA) hadj
           exact ⟨hh.1, Or.inl hh.2⟩

@@ -207,7 +207,7 @@ theorem stepConnected_adjoin_banister
               · exact Or.inr h
           obtain ⟨c₁, T₁, d₁, c₂, T₂, d₂, hT, hm₁, hm₂⟩ :=
             hS.2.2.2.2 (X \ {r}) Y (Or.inl hOld)
-              (Set.disjoint_of_subset_left Set.diff_subset hdXY) hXd hYne
+              (Set.disjoint_of_subset_left Set.sdiff_subset hdXY) hXd hYne
           exact ⟨c₁, T₁, d₁, c₂, T₂, d₂, step_up hT,
             hm₁.imp (fun h => h.1) (fun h => h.1), hm₂⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hXd
@@ -235,7 +235,7 @@ theorem stepConnected_adjoin_banister
               · exact Or.inr ⟨h, fun hzr => hQout r hrQ (hzr ▸ Or.inl (Or.inl hzA))⟩
           obtain ⟨c₁, T₁, d₁, c₂, T₂, d₂, hT, hm₁, hm₂⟩ :=
             hS.2.2.2.2 X (Y \ {r}) (Or.inl hOld)
-              (Set.disjoint_of_subset_right Set.diff_subset hdXY) hXne hYd
+              (Set.disjoint_of_subset_right Set.sdiff_subset hdXY) hXne hYd
           exact ⟨c₁, T₁, d₁, c₂, T₂, d₂, step_up hT, hm₁,
             hm₂.imp (fun h => h.1) (fun h => h.1)⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hYd
@@ -263,7 +263,7 @@ theorem stepConnected_adjoin_banister
               · exact Or.inr h
           obtain ⟨c₁, T₁, d₁, c₂, T₂, d₂, hT, hm₁, hm₂⟩ :=
             hS.2.2.2.2 (X \ {v}) Y (Or.inr hOld)
-              (Set.disjoint_of_subset_left Set.diff_subset hdXY) hXd hYne
+              (Set.disjoint_of_subset_left Set.sdiff_subset hdXY) hXd hYne
           exact ⟨c₁, T₁, d₁, c₂, T₂, d₂, step_up hT,
             hm₁.imp (fun h => h.1) (fun h => h.1), hm₂⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hXd
@@ -291,7 +291,7 @@ theorem stepConnected_adjoin_banister
               · exact Or.inr ⟨h, fun hzv => hQout v hvQ (hzv ▸ Or.inl (Or.inr hzB))⟩
           obtain ⟨c₁, T₁, d₁, c₂, T₂, d₂, hT, hm₁, hm₂⟩ :=
             hS.2.2.2.2 X (Y \ {v}) (Or.inr hOld)
-              (Set.disjoint_of_subset_right Set.diff_subset hdXY) hXne hYd
+              (Set.disjoint_of_subset_right Set.sdiff_subset hdXY) hXne hYd
           exact ⟨c₁, T₁, d₁, c₂, T₂, d₂, step_up hT, hm₁,
             hm₂.imp (fun h => h.1) (fun h => h.1)⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hYd

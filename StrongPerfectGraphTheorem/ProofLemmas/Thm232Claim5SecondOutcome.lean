@@ -56,7 +56,7 @@ theorem second_outcome_anticomplete {a b pn : V} {P T : List V} {Y : Set V}
   intro v hv
   apply last_anticomplete_dropLast hp v
   apply List.mem_dropLast_of_mem_of_ne_getLast? (hcontains v hv)
-  rw [List.getLast?_tail, if_neg (by omega), hlast]
+  rw [List.getLast?_tail, ite_eq_right (by omega), hlast]
   intro heq
   exact hnc v hv (Option.some_injective _ heq ▸ hpn)
 

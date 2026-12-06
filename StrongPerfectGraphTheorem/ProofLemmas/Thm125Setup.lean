@@ -104,7 +104,7 @@ theorem exists_interior_neighbour
     (hzout : z ∉ R₀) (hza : G.Adj z a₀) (hzb : G.Adj z b₀) :
     ∃ w ∈ interior R₀, G.Adj z w := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hR4 : 4 ≤ R₀.length := by
     rw [StrongPerfectGraphTheorem.ProofLemmas.PathBasics.pathLength_eq] at hR3
     omega
@@ -236,7 +236,7 @@ theorem stars_of_complete_ends_and_interior_neighbours
       ((leftDiagonal_of_mem_ne_last hq hqint hq₁.1 hz hne).2 a (Or.inl haA))
   have hexLeft : ∃ z ∈ Q, IsLeftStar G A C B z := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     apply hbreaker
     refine ⟨A, C, B, F, Q, hS, ⟨hFout, hFconn, hFant,
       ⟨a₀, hban.2.2.1, fL, hfLF, ha₀fL⟩,
@@ -258,7 +258,7 @@ theorem stars_of_complete_ends_and_interior_neighbours
     simpa [honlyLeft z hz hs] using hs
   have hexRight : ∃ z ∈ Q, IsRightStar G A C B z := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     apply hbreaker
     have hKswap :=
       StrongPerfectGraphTheorem.ProofLemmas.StaircaseLeftRightSymmetry.stronglyMaximalStaircase_swap.mp hK

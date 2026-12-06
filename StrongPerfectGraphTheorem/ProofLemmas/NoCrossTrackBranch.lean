@@ -167,8 +167,8 @@ theorem exists_track_of_walk [DecidableEq W] {H : SimpleGraph W} {a b : W} (p : 
       (∀ e ∈ trackEdges R, e ∈ p.edges) := by
   refine ⟨p.bypass.support,
     ⟨⟨p.bypass.support_ne_nil, p.bypass_isPath.support_nodup, ?_⟩, ?_, ?_⟩,
-    fun t ht => p.support_bypass_subset ht,
-    fun e he => p.edges_bypass_subset (mem_edges_of_mem_trackEdges p.bypass he)⟩
+    fun t ht => p.support_bypass_subset_support ht,
+    fun e he => p.edges_bypass_subset_edges (mem_edges_of_mem_trackEdges p.bypass he)⟩
   · intro i hi
     exact List.isChain_iff_getElem.mp p.bypass.isChain_adj_support i hi
   · rw [List.head?_eq_some_head p.bypass.support_ne_nil]
@@ -870,7 +870,7 @@ theorem isSubdivision_k4_of_no_cross_track [Finite W] {H : SimpleGraph W}
     ⟨fun i j => if i = 0 ∧ j = 1 then P else if i = 1 ∧ j = 0 then P.reverse
       else if i = 2 ∧ j = 3 then Q else if i = 3 ∧ j = 2 then Q.reverse else [ι i, ι j],
       by simp, by simp, by simp, by simp,
-      by intro i j h1 h2 h3 h4; simp only [if_neg h1, if_neg h2, if_neg h3, if_neg h4]⟩
+      by intro i j h1 h2 h3 h4; simp only [ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]⟩
   have hficases : ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
   have hcases : ∀ u v : Fin 4, ((u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0)) ∨
       ((u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2)) ∨

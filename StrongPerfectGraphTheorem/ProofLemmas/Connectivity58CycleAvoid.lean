@@ -55,7 +55,7 @@ theorem nbr_of_branch_interior (hdeg2 : ∀ w : W, 2 ≤ (H.neighborSet w).ncard
   have hcard : ({q[j]'(by omega), q[j + 2]'hj} : Set W).ncard = 2 := Set.ncard_pair hne
   have hle : (H.neighborSet (q[j + 1]'(by omega))).ncard ≤ 2 := by
     by_contra hh
-    exact hq.2.1 _ hint (by simp only [branchVertices, Set.mem_setOf_eq]; omega)
+    exact hq.2.1 _ hint (by simp only [branchVertices, Set.mem_ofPred_eq]; omega)
   have heq : ({q[j]'(by omega), q[j + 2]'hj} : Set W) = H.neighborSet (q[j + 1]'(by omega)) :=
     Set.eq_of_subset_of_ncard_le hsub (by omega) (Set.toFinite _)
   have hymem : y ∈ ({q[j]'(by omega), q[j + 2]'hj} : Set W) := by rw [heq]; exact hy
@@ -72,7 +72,7 @@ theorem interior_disjoint_of_last_not_mem (hdeg2 : ∀ w : W, 2 ≤ (H.neighborS
     ∀ x ∈ trackInterior q, x ∉ D := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨x, hxq, hxD⟩ := hcon
   obtain ⟨j₀, hj₀, rfl⟩ := (mem_trackInterior_iff q x).mp hxq
   set Q : ℕ → Prop := fun j => ∃ h : j + 2 < q.length, (q[j + 1]'(by omega)) ∈ D with hQ

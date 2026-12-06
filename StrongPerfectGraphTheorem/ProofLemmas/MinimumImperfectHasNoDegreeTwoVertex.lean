@@ -23,8 +23,7 @@ private theorem berge_nonbipartite_has_triangle {V : Type*}
   have hodd : ∃ (x : V) (q : G.Walk x x), Odd q.length := by
     by_contra hcon
     push Not at hcon
-    exact hnb (SimpleGraph.two_colorable_iff_forall_loop_even.2
-      (fun x q => Nat.not_odd_iff_even.mp (hcon x q)))
+    exact hnb (SimpleGraph.isBipartite_iff_forall_walk_even_length.2 hcon)
   have hexP : ∃ m : ℕ, ∃ (x : V) (q : G.Walk x x), q.length = m ∧ Odd m := by
     obtain ⟨x, q, hq⟩ := hodd
     exact ⟨q.length, x, q, rfl, hq⟩
@@ -104,7 +103,7 @@ private theorem berge_nonbipartite_has_triangle {V : Type*}
     intro k hk
     by_cases hh : k + 1 = n
     · simp [hh]
-    · rw [if_neg hh, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right hh, Nat.mod_eq_of_lt (by omega)]
   have hLnd0 : ((List.range n).map w.getVert).Nodup := by
     refine List.Nodup.map_on ?_ List.nodup_range
     intro x hx y hy hxy
@@ -231,13 +230,13 @@ theorem MinimumImperfectHasNoDegreeTwoVertex
       rcases hqN with hqa | hqb
       · subst q
         dsimp only [color]
-        rw [dif_pos rfl, dif_neg hav]
+        rw [dite_eq_left rfl, dite_eq_right hav]
         change fresh ≠ cX aX
         exact hfreshA
       · have : q = b := by simpa using hqb
         subst q
         dsimp only [color]
-        rw [dif_pos rfl, dif_neg hbv]
+        rw [dite_eq_left rfl, dite_eq_right hbv]
         change fresh ≠ cX bX
         exact hfreshB
     · by_cases hq : q = v
@@ -247,13 +246,13 @@ theorem MinimumImperfectHasNoDegreeTwoVertex
         rcases hpN with hpa | hpb
         · subst p
           dsimp only [color]
-          rw [dif_neg hav, dif_pos rfl]
+          rw [dite_eq_right hav, dite_eq_left rfl]
           change cX aX ≠ fresh
           exact hfreshA.symm
         · have : p = b := by simpa using hpb
           subst p
           dsimp only [color]
-          rw [dif_neg hbv, dif_pos rfl]
+          rw [dite_eq_right hbv, dite_eq_left rfl]
           change cX bX ≠ fresh
           exact hfreshB.symm
       · simp only [color, hp, hq, dite_false]

@@ -591,7 +591,7 @@ private theorem case_B {G : SimpleGraph V} (hG : InF11 G)
   -- "From the minimality of `X₁`, there is a vertex `f` of `F` complete to two of
   -- `X₁\{x₁}, X₂, X₃`, and therefore complete to `X₁\{x₁}` and `X₃`"
   obtain ⟨f, hfD, hfcases⟩ :=
-    shrink_X1 hHfull hmin Set.diff_subset hx₁A (by simp) hne1 hanti1 (fun x hx => hnbrA x hx.1)
+    shrink_X1 hHfull hmin Set.sdiff_subset hx₁A (by simp) hne1 hanti1 (fun x hx => hnbrA x hx.1)
   have hfB : ¬ VertexComplete G f B := fun h => hnoB ⟨f, hfD, h⟩
   have hfA1 : VertexComplete G f (A \ {x₁}) ∧ VertexComplete G f C := by
     rcases hfcases with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -599,7 +599,7 @@ private theorem case_B {G : SimpleGraph V} (hG : InF11 G)
     · exact ⟨h1, h2⟩
     · exact absurd h1 hfB
   obtain ⟨f', hf'D, hf'cases⟩ :=
-    shrink_X1 hHfull hmin Set.diff_subset hx₁'A (by simp) hne1' hanti1' (fun x hx => hnbrA x hx.1)
+    shrink_X1 hHfull hmin Set.sdiff_subset hx₁'A (by simp) hne1' hanti1' (fun x hx => hnbrA x hx.1)
   have hf'B : ¬ VertexComplete G f' B := fun h => hnoB ⟨f', hf'D, h⟩
   have hf'A1 : VertexComplete G f' (A \ {x₁'}) ∧ VertexComplete G f' C := by
     rcases hf'cases with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -633,7 +633,7 @@ private theorem case_B {G : SimpleGraph V} (hG : InF11 G)
     refine Set.Subset.antisymm ?_ hPD
     by_contra hsub
     obtain ⟨z₀, hz₀D, hz₀P⟩ := Set.not_subset.mp hsub
-    exact shrink_F hHfull hNo hmin hPD hz₀D hz₀P
+    exact shrink_F hHfull hNo hmin (D' := {z : V | z ∈ P}) hPD hz₀D hz₀P
       (InducedPathExtraction.connectedSet_setOf_mem_of_isPathList hP.1)
       (Or.inr (Or.inl ⟨hnbrA_P, hnbrC_P⟩))
   -- "the minimality of `F` implies that `f'` is the unique neighbour of `x₁` in `F`"

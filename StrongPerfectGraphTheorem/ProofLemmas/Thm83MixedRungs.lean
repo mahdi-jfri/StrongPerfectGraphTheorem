@@ -56,7 +56,7 @@ theorem length_one_of_subsingleton_setOf_mem {l : List W} (hne : l ≠ []) (hnd 
 
 theorem trackEdges_pair (x y : W) : trackEdges [x, y] = ({s(x, y)} : Set (Sym2 W)) := by
   ext e
-  simp only [trackEdges, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [trackEdges, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   constructor
   · rintro ⟨i, hi, rfl⟩
     have hi0 : i = 0 := by simp only [List.length_cons, List.length_nil] at hi; omega
@@ -238,7 +238,7 @@ theorem thm83MixedRungs {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
     ∃ u v : U, J.Adj u v ∧ pathLength (Rd u v) = 0 ∧ 1 ≤ pathLength (Rn u v) := by
   classical
   by_contra hcontra
-  push_neg at hcontra
+  push Not at hcontra
   have hzero : ∀ u v : U, J.Adj u v → pathLength (Rd u v) = 0 → pathLength (Rn u v) = 0 := by
     intro u v huv h
     have := hcontra u v huv h

@@ -184,7 +184,7 @@ private theorem drop_pathFrom {G : SimpleGraph V} {p : List V} {u w : V}
     IsPathFrom G (p.drop k) (p[k]'hk) w :=
   ⟨PathBasics.isPathList_drop hp.1 hk,
     by rw [List.head?_drop, List.getElem?_eq_getElem hk],
-    by rw [List.getLast?_drop, if_neg (by omega)]; exact hp.2.2⟩
+    by rw [List.getLast?_drop, ite_eq_right (by omega)]; exact hp.2.2⟩
 
 private theorem last_attach {G : SimpleGraph V} {p : List V} {u w v : V}
     (hp : IsPathFrom G p u w) (hex : ∃ x ∈ p, G.Adj v x) :
@@ -265,7 +265,7 @@ private theorem claim_two_core (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 �
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hfK : ∀ x ∈ f, ∀ i : Fin 3, x ∉ R i := by
@@ -497,7 +497,7 @@ theorem claim_two (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : Fi
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hfnA : G.Adj fn (a 1) ∨ G.Adj fn (a 2) := by
@@ -532,7 +532,7 @@ theorem claim_two (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : Fi
       exact hX1
     · intro x hx
       have := hX2 hx
-      simpa only [Set.mem_setOf_eq, hτ0] using this
+      simpa only [Set.mem_ofPred_eq, hτ0] using this
     · simpa only [hτ1] using hfn2
 
 end StrongPerfectGraphTheorem.ProofLemmas.Thm101ClaimTwo

@@ -287,7 +287,7 @@ theorem exists_interior_set (G : SimpleGraph V) (hG : InF8 G)
               obtain ⟨idx, hidx, hlo, hhi, rfl⟩ := hz
               exact hQint _ (PathBasics.getElem_mem_interior hQ.1 hidx (by omega) (by omega))
         · -- no interior vertex of `Q` lies on `C`: this is the paper's `P'`.
-          push_neg at hint
+          push Not at hint
           -- *"Suppose `a', b'` are adjacent; … and so `a, b` are adjacent, a contradiction."*
           have hnadjuw : ¬ G.Adj u w := by
             intro hadj
@@ -304,12 +304,12 @@ theorem exists_interior_set (G : SimpleGraph V) (hG : InF8 G)
             have hwP : w ∈ P := hQP w (PathBasics.isPathFrom_ends_mem hQ).2
             have hu2 : u = a ∨ u = b := by
               by_contra hcon
-              push_neg at hcon
+              push Not at hcon
               exact (hPprop u ((PathBasics.mem_interior_iff_of_pathFrom hP).mpr
                 ⟨huP, hcon.1, hcon.2⟩)).2 hcu
             have hw2 : w = a ∨ w = b := by
               by_contra hcon
-              push_neg at hcon
+              push Not at hcon
               exact (hPprop w ((PathBasics.mem_interior_iff_of_pathFrom hP).mpr
                 ⟨hwP, hcon.1, hcon.2⟩)).2 hcw
             rcases hu2 with hu' | hu' <;> rcases hw2 with hw' | hw'
@@ -321,7 +321,7 @@ theorem exists_interior_set (G : SimpleGraph V) (hG : InF8 G)
           have hpos : 0 < Q.length := PathBasics.path_length_pos hQ.1
           have hlen2 : 2 ≤ Q.length := by
             by_contra hcon
-            push_neg at hcon
+            push Not at hcon
             obtain ⟨hum, hwm⟩ := PathBasics.isPathFrom_ends_mem hQ
             obtain ⟨i, hi, hiu⟩ := List.getElem_of_mem hum
             obtain ⟨j, hj, hjw⟩ := List.getElem_of_mem hwm

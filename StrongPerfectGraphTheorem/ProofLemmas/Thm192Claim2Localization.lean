@@ -125,7 +125,7 @@ theorem inductive_wheel_with_rim_in_A (G : SimpleGraph V) (hG : InF7 G)
     ⟨fun i => if h : x i ∈ S then ⟨x i, h⟩ else ⟨z, hzS⟩, by
       intro j hj
       show (if h : x j ∈ S then (⟨x j, h⟩ : ↥S) else ⟨z, hzS⟩).val = x j
-      rw [dif_pos (hxS j hj)]⟩
+      rw [dite_eq_left (hxS j hj)]⟩
   set z' : ↥S := ⟨z, hzS⟩ with hz'def
   set A' : Set ↥S := Subtype.val ⁻¹' A with hA'def
   set Y' : Set ↥S := Subtype.val ⁻¹' Y₀ with hY'def
@@ -239,7 +239,7 @@ theorem inductive_wheel_with_rim_in_A (G : SimpleGraph V) (hG : InF7 G)
     have h1 : Y₀.ncard = Y'.ncard := by
       rw [← himgY]; exact Set.ncard_image_of_injective _ hvinj
     have h2 : Y₀.ncard < Y.ncard := by
-      rw [hY₀def, Set.ncard_diff_singleton_of_mem hyY]
+      rw [hY₀def, Set.ncard_sdiff_singleton_of_mem hyY]
       have hpos : 0 < Y.ncard := (Set.ncard_pos (Set.toFinite Y)).mpr ⟨y, hyY⟩
       omega
     omega

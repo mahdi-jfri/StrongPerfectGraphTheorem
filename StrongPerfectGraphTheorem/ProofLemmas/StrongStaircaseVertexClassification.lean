@@ -228,7 +228,7 @@ theorem strongStaircaseVertexClassification
   ---------------------------------------------------------------------------
   have svrev : staircaseVertices B C A R₀.reverse = staircaseVertices A C B R₀ := by
     ext w
-    simp only [staircaseVertices, Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+    simp only [staircaseVertices, Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
     tauto
   have hstairsRev : StronglyMaximalStaircase H B C A b₀ R₀.reverse a₀ :=
     StaircaseLeftRightSymmetry.stronglyMaximalStaircase_swap.mp hstairs

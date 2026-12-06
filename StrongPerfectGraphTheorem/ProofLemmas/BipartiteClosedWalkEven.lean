@@ -97,7 +97,7 @@ theorem exists_walk_of_isTrackFrom {H : SimpleGraph W} {q : List W} {a b : W}
 `Colorable 2`, so this is Mathlib's `two_colorable_iff_forall_loop_even`. -/
 theorem even_length_of_isBipartite {H : SimpleGraph W} (hbip : H.IsBipartite) (u : W)
     (w : H.Walk u u) : Even w.length :=
-  SimpleGraph.two_colorable_iff_forall_loop_even.mp hbip u w
+  SimpleGraph.isBipartite_iff_forall_walk_even_length.mp hbip u w
 
 /-- A two-colouring of `H`, as a `Bool`-colouring, exists whenever `H` is bipartite. -/
 theorem exists_boolColoring_of_isBipartite {H : SimpleGraph W} (hbip : H.IsBipartite) :

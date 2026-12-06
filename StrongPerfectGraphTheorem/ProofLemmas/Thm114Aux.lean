@@ -287,7 +287,7 @@ theorem bc_connected [Fintype V] {G : SimpleGraph V} {A C B : Set V}
     obtain ⟨a₁, R₁, b₁, a₂, R₂, b₂, hstep, h1, h2⟩ :=
       hpart (B ∩ K) (B \ K) (Or.inr (by
           ext x
-          simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_diff]
+          simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]
           constructor
           · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
           · intro hx; by_cases h : x ∈ K

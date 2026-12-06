@@ -93,14 +93,14 @@ theorem twoVertexMengerForNonadjacentVertices
   have hq : q.IsPath := by simpa [q] using w₂.bypass_isPath
   have hpSub : ∀ x ∈ p.support, x ∈ w₁.support := by
     intro x hx
-    exact w₁.support_bypass_subset (by simpa [p] using hx)
+    exact w₁.support_bypass_subset_support (by simpa [p] using hx)
   have hqSub : ∀ x ∈ q.support, x ∈ w₂.support := by
     intro x hx
-    exact w₂.support_bypass_subset (by simpa [q] using hx)
+    exact w₂.support_bypass_subset_support (by simpa [q] using hx)
   have hinter : ∀ x ∈ p.support, x ∈ q.support → x = u ∨ x = v := by
     intro x hxp hxq
     by_contra hxends
-    push_neg at hxends
+    push Not at hxends
     have hx₁ : Sum.inl x ∈ ρ₁ :=
       hw₁internal x (hpSub x hxp) hxends.1 hxends.2
     have hx₂ : Sum.inl x ∈ ρ₂ :=

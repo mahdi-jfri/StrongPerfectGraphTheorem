@@ -79,7 +79,7 @@ theorem exists_adj_ne [Fintype U] {J : SimpleGraph U} (hJ : IsKConnected J 3) (a
   have h3 : 3 ≤ (J.neighborSet a).ncard :=
     SubdivisionCounting.three_le_degree_of_three_connected J hJ a
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have hsub : J.neighborSet a ⊆ ({b} : Set U) := by
     intro w hw
     exact Set.mem_singleton_iff.mpr (hc w hw)
@@ -412,19 +412,19 @@ theorem claim6 (hJ : IsKConnected J 3) (hSN : IsJStripSystem G J S N)
   set S' : U → U → Set V := fun a b => if s(a, b) = s(i, j) then S i j ∪ F else S a b with hS'def
   set N' : U → Set V :=
     fun w => if w = i then N i ∪ {f₁} else if w = j then N j ∪ {fn} else N w with hN'def
-  have hS'uv : S' i j = S i j ∪ F := if_pos rfl
-  have hS'vu : S' j i = S i j ∪ F := if_pos (Sym2.eq_swap)
+  have hS'uv : S' i j = S i j ∪ F := ite_eq_left rfl
+  have hS'vu : S' j i = S i j ∪ F := ite_eq_left (Sym2.eq_swap)
   have hS'other : ∀ a b : U, J.Adj a b → s(a, b) ≠ s(i, j) → S' a b = S a b :=
-    fun a b _ h => if_neg h
-  have hN'u : N' i = N i ∪ {f₁} := if_pos rfl
+    fun a b _ h => ite_eq_right h
+  have hN'u : N' i = N i ∪ {f₁} := ite_eq_left rfl
   have hN'v : N' j = N j ∪ {fn} := by
     simp only [hN'def]
-    rw [if_neg hij.ne']
+    rw [ite_eq_right hij.ne']
     simp
   have hN'other : ∀ w : U, w ≠ i → w ≠ j → N' w = N w := by
     intro w h1 h2
     simp only [hN'def]
-    rw [if_neg h1, if_neg h2]
+    rw [ite_eq_right h1, ite_eq_right h2]
   -- "there are no other edges between `F` and `A₁ ∪ A₂`"
   have hattach : ∀ f ∈ F, ∀ a b : U, J.Adj a b → s(a, b) ≠ s(i, j) → ∀ y ∈ S a b, G.Adj f y →
       (f ∈ ({f₁} : Set V) ∧ y ∈ N i) ∨ (f ∈ ({fn} : Set V) ∧ y ∈ N j) := by

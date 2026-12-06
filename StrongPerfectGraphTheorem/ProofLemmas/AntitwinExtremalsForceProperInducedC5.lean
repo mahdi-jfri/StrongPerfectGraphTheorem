@@ -20,7 +20,7 @@ theorem AntitwinExtremalsForceProperInducedC5
     (K : SimpleGraph W)
     (u v : W) (huv : u ≠ v)
     (hanti : ∀ z : W, z ≠ u → z ≠ v →
-      Xor' (K.Adj z u) (K.Adj z v))
+      Xor (K.Adj z u) (K.Adj z v))
     (D R : Set W)
     (hDsub : D ⊆ {z : W | z ≠ u ∧ z ≠ v ∧ K.Adj z v})
     (hDnonempty : D.Nonempty)

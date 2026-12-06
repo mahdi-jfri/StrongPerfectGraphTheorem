@@ -46,7 +46,7 @@ def prismVerts (R : Fin 3 → List V) : Set V :=
 
 theorem mem_prismVerts {R : Fin 3 → List V} {v : V} :
     v ∈ prismVerts R ↔ (v ∈ R 0 ∨ v ∈ R 1 ∨ v ∈ R 2) := by
-  simp only [prismVerts, Set.mem_union, Set.mem_setOf_eq, or_assoc]
+  simp only [prismVerts, Set.mem_union, Set.mem_ofPred_eq, or_assoc]
 
 /-- The conclusion of 10.3 in its `A`-form, for the prism made of the rungs `R`, with the
 paper's `R₁` being the rung of index `0`. -/

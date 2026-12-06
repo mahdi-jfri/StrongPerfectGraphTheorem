@@ -145,7 +145,7 @@ private theorem ie_mod_two {ι : Type*} [DecidableEq ι] (Tf : Finset ι) (R : F
       have h2 : 2 ≤ 2 ^ (N i).card := by
         calc (2 : ℕ) = 2 ^ 1 := by norm_num
         _ ≤ 2 ^ (N i).card := Nat.pow_le_pow_right (by norm_num) hpos
-      simp only [h, if_true]
+      simp only [h, ite_true]
       omega
     · have : (N i).card = 0 := by
         rw [Finset.card_eq_zero]
@@ -504,7 +504,7 @@ private theorem stableParity [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG
     have hset : EIdx G (↑S : Set V) P =
         ↑((Finset.range (pathLength P)).filter (fun i => S ⊆ N i)) := by
       ext i
-      simp only [Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_range]
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_range]
       constructor
       · intro hmem
         have hi := EIdx_lt hmem

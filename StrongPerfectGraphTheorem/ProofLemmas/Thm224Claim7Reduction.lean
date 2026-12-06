@@ -471,7 +471,7 @@ theorem thm224Claim7Reduction
       G.Adj w s ∨ G.Adj w (x (t + 1)) := by
     intro w hwY
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hwneS : w ≠ s := by
       intro he
       exact hu.2.2.2.2 s (List.mem_of_mem_dropLast hsdrop) (he ▸ hwY)

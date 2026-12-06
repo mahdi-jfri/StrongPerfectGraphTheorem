@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
-public import Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import StrongPerfectGraphTheorem.ProofLemmas.BipartiteMaximumDegreeVertexCoveringMatching

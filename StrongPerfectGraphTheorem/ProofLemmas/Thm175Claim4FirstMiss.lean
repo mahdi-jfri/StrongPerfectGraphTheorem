@@ -65,7 +65,7 @@ theorem first_miss_zero (hG : InF7 G) (s : Setup c)
     rw [hlist] at ht
     have he : A = {v | v ∈ s.qX ++ s.qY.take s.t₀} := by
       ext v
-      simp only [A, Set.mem_union, Set.mem_setOf_eq, List.mem_append, s.hXverts]
+      simp only [A, Set.mem_union, Set.mem_ofPred_eq, List.mem_append, s.hXverts]
     rw [he]
     exact InducedPathExtraction.connectedSet_setOf_mem_of_isPathList ht
   have hp₁A : VertexComplete G c.core.p₁ A := by

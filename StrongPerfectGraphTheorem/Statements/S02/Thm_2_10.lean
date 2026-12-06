@@ -351,9 +351,9 @@ private theorem no_odd_antihole {G : SimpleGraph V} (hG : Berge G) {X : Set V}
     have hifl2 : ¬ (D.length - 2 + 1 = (D.rotate r).length) := by omega
     have hifl1 : D.length - 1 + 1 = (D.rotate r).length := by omega
     have hmod1 : (1 : ℕ) = (0 + 1) % (D.rotate r).length := by
-      rw [PathGlue.succ_mod_eq hE0lt, if_neg hif0]
+      rw [PathGlue.succ_mod_eq hE0lt, ite_eq_right hif0]
     have hmodl : (D.length - 1 : ℕ) = (D.length - 2 + 1) % (D.rotate r).length := by
-      rw [PathGlue.succ_mod_eq hEl2lt, if_neg hifl2]
+      rw [PathGlue.succ_mod_eq hEl2lt, ite_eq_right hifl2]
       omega
     have hadj01 : ((bG2 G c X u v)ᶜ).Adj ((D.rotate r)[0]'hE0lt) ((D.rotate r)[1]'hE1lt) :=
       (HoleBasics.hole_adj_iff hE hE0lt hE1lt).mpr (Or.inl hmod1)
@@ -389,15 +389,15 @@ private theorem no_odd_antihole {G : SimpleGraph V} (hG : Berge G) {X : Set V}
       exact hnadj ⟨hne, fun hb => hg ((bG2_adj _ _).mp hb).1.1⟩
     have hnc1 : ¬ ((D.length - 2 : ℕ) = (0 + 1) % (D.rotate r).length ∨
         (0 : ℕ) = (D.length - 2 + 1) % (D.rotate r).length) := by
-      rw [PathGlue.succ_mod_eq hE0lt, PathGlue.succ_mod_eq hEl2lt, if_neg hif0, if_neg hifl2]
+      rw [PathGlue.succ_mod_eq hE0lt, PathGlue.succ_mod_eq hEl2lt, ite_eq_right hif0, ite_eq_right hifl2]
       omega
     have hnc2 : ¬ ((1 : ℕ) = (D.length - 1 + 1) % (D.rotate r).length ∨
         (D.length - 1 : ℕ) = (1 + 1) % (D.rotate r).length) := by
-      rw [PathGlue.succ_mod_eq hEl1lt, PathGlue.succ_mod_eq hE1lt, if_pos hifl1, if_neg hif1]
+      rw [PathGlue.succ_mod_eq hEl1lt, PathGlue.succ_mod_eq hE1lt, ite_eq_left hifl1, ite_eq_right hif1]
       omega
     have hnc3 : ¬ ((1 : ℕ) = (D.length - 2 + 1) % (D.rotate r).length ∨
         (D.length - 2 : ℕ) = (1 + 1) % (D.rotate r).length) := by
-      rw [PathGlue.succ_mod_eq hEl2lt, PathGlue.succ_mod_eq hE1lt, if_neg hifl2, if_neg hif1]
+      rw [PathGlue.succ_mod_eq hEl2lt, PathGlue.succ_mod_eq hE1lt, ite_eq_right hifl2, ite_eq_right hif1]
       omega
     have hsz : G.Adj s ((D.rotate r)[D.length - 2]'hEl2lt) := by
       rw [← h0]
@@ -772,7 +772,8 @@ private theorem core {G : SimpleGraph V} (hG : Berge G) {X : Set V}
       fun h => hB ⟨h, hanti⟩
     push Not at hA
     obtain ⟨D, hD, hDodd⟩ := hA
-    exact Or.inl (hole_gives_hat hG hc hcX hn6 hu hv huv hcu hcv hhead hlast D hD hDodd)
+    exact Or.inl (hole_gives_hat hG hc hcX hn6 hu hv huv hcu hcv hhead hlast D hD
+      (Nat.not_even_iff_odd.mpr hDodd))
 
 
 /-- **2.10** (printed p. 11)

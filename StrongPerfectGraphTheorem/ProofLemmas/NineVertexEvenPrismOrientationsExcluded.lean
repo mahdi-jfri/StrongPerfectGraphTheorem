@@ -55,7 +55,7 @@ theorem nineVertexEvenPrismOrientationsExcluded
     rcases hdegreeTwoNonempty with ⟨w, hw⟩
     letI : Fintype ((G.induce W).neighborSet w) := Fintype.ofFinite _
     have hw' : (G.induce W).degree w = 2 := by
-      simpa only [Set.mem_setOf_eq] using hw
+      simpa only [Set.mem_ofPred_eq] using hw
     have hlower : 4 ≤ (G.induce W).degree w := hbounds.2 w
     omega
 

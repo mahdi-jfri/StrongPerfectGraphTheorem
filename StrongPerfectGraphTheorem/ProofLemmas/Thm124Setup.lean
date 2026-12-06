@@ -217,7 +217,7 @@ transports the staircase notions; the 2-breaker and hence `Setup` follow. -/
 theorem staircaseVertices_swap (A C B : Set V) (R₀ : List V) :
     staircaseVertices B C A R₀.reverse = staircaseVertices A C B R₀ := by
   ext v
-  simp only [staircaseVertices, Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+  simp only [staircaseVertices, Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
   tauto
 
 theorem isTwoBreaker_swap {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ : List V}

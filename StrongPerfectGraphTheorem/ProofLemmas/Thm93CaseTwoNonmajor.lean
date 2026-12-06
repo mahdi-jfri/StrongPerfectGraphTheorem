@@ -244,7 +244,7 @@ theorem sets_of_union {D : SimpleGraph V} {K M₁ M₂ S : Set V} {f v : V}
 theorem triple_diff {u v w : V} (huw : u ≠ w) (hvw : v ≠ w) :
     ({u, v, w} : Set V) \ ({w} : Set V) = ({u, v} : Set V) := by
   ext z
-  simp only [Set.mem_diff, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_sdiff, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨(rfl | rfl | rfl), hz⟩
     · exact Or.inl rfl
@@ -609,14 +609,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₂, b₂, x₁, x₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂]; exact union_c12 a₂ b₁ b₂ x₁ x₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨d8, d9, d10, d12⟩)
     exact conclusion_two hfF (Or.inr (Or.inl rfl))
       (same_of_sets hfK hsup hsub (tw_square hb₁W₂) nb₁ hW₂K hb₁W₂)
       ha₁P d1
       (adj_of_not_mem hfK (hKP₁ a₁ ha₁P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨d1, d2, d3, d4, d6⟩))
   · -- d₁ = c₁, d₂ = c₃
     have hNd₁ : N d₁ = ({b₁, b₂, x₁} : Set V) := by rw [e₁]; exact hNc₁
@@ -646,14 +646,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₁, b₁, x₁, y₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂, Set.union_comm]; exact union_c41 a₁ b₁ b₂ x₁ y₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨(Ne.symm d3), (Ne.symm d9), d19, d22⟩)
     exact conclusion_two hfF (Or.inr (Or.inr (Or.inr rfl)))
       (same_of_sets hfK hsup hsub (tw_square hb₂W₁) nb₂ hW₁K hb₂W₁)
       ha₂P d14
       (adj_of_not_mem hfK (hKP₂ a₂ ha₂P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨d14, (Ne.symm d2), (Ne.symm d8), d15, d18⟩))
   · -- d₁ = c₂, d₂ = c₁
     have hNd₁ : N d₁ = ({b₁, a₂, x₂} : Set V) := by rw [e₁]; exact hNc₂
@@ -665,14 +665,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₂, b₂, x₁, x₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂, Set.union_comm]; exact union_c12 a₂ b₁ b₂ x₁ x₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨d8, d9, d10, d12⟩)
     exact conclusion_two hfF (Or.inr (Or.inl rfl))
       (same_of_sets hfK hsup hsub (tw_square hb₁W₂) nb₁ hW₂K hb₁W₂)
       ha₁P d1
       (adj_of_not_mem hfK (hKP₁ a₁ ha₁P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨d1, d2, d3, d4, d6⟩))
   · -- d₁ = c₂, d₂ = c₂
     exact absurd (e₁.trans e₂.symm) hdne
@@ -686,14 +686,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₁, b₁, y₁, x₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂]; exact union_c23 a₁ b₁ a₂ x₂ y₁)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨(Ne.symm d2), (Ne.symm d8), d16, d17⟩)
     exact conclusion_two hfF (Or.inr (Or.inr (Or.inl rfl)))
       (same_of_sets hfK hsup hsub (tw_square ha₂W₁) na₂ hW₁K ha₂W₁)
       hb₂P (Ne.symm d14)
       (adj_of_not_mem hfK (hKP₂ b₂ hb₂P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨(Ne.symm d14), (Ne.symm d3), (Ne.symm d9), d20, d21⟩))
   · -- d₁ = c₂, d₂ = c₄
     have hNd₁ : N d₁ = ({b₁, a₂, x₂} : Set V) := by rw [e₁]; exact hNc₂
@@ -741,14 +741,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₁, b₁, y₁, x₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂, Set.union_comm]; exact union_c23 a₁ b₁ a₂ x₂ y₁)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨(Ne.symm d2), (Ne.symm d8), d16, d17⟩)
     exact conclusion_two hfF (Or.inr (Or.inr (Or.inl rfl)))
       (same_of_sets hfK hsup hsub (tw_square ha₂W₁) na₂ hW₁K ha₂W₁)
       hb₂P (Ne.symm d14)
       (adj_of_not_mem hfK (hKP₂ b₂ hb₂P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨(Ne.symm d14), (Ne.symm d3), (Ne.symm d9), d20, d21⟩))
   · -- d₁ = c₃, d₂ = c₃
     exact absurd (e₁.trans e₂.symm) hdne
@@ -762,14 +762,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₂, b₂, y₁, y₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂]; exact union_c34 a₁ a₂ b₂ y₁ y₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨d2, d3, d5, d7⟩)
     exact conclusion_two hfF (Or.inl rfl)
       (same_of_sets hfK hsup hsub (tw_square ha₁W₂) na₁ hW₂K ha₁W₂)
       hb₁P (Ne.symm d1)
       (adj_of_not_mem hfK (hKP₁ b₁ hb₁P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨(Ne.symm d1), d8, d9, d11, d13⟩))
   · -- d₁ = c₄, d₂ = c₁
     have hNd₁ : N d₁ = ({a₁, b₂, y₂} : Set V) := by rw [e₁]; exact hNc₄
@@ -781,14 +781,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₁, b₁, x₁, y₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂]; exact union_c41 a₁ b₁ b₂ x₁ y₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨(Ne.symm d3), (Ne.symm d9), d19, d22⟩)
     exact conclusion_two hfF (Or.inr (Or.inr (Or.inr rfl)))
       (same_of_sets hfK hsup hsub (tw_square hb₂W₁) nb₂ hW₁K hb₂W₁)
       ha₂P d14
       (adj_of_not_mem hfK (hKP₂ a₂ ha₂P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨d14, (Ne.symm d2), (Ne.symm d8), d15, d18⟩))
   · -- d₁ = c₄, d₂ = c₂
     have hNd₁ : N d₁ = ({a₁, b₂, y₂} : Set V) := by rw [e₁]; exact hNc₄
@@ -818,14 +818,14 @@ theorem endgame
     obtain ⟨hsup, hsub⟩ := sets_of_union (S := ({a₂, b₂, y₁, y₂} : Set V)) hsupA hsubA
       (by rw [hNd₁, hNd₂, Set.union_comm]; exact union_c34 a₁ a₂ b₂ y₁ y₂)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨d2, d3, d5, d7⟩)
     exact conclusion_two hfF (Or.inl rfl)
       (same_of_sets hfK hsup hsub (tw_square ha₁W₂) na₁ hW₂K ha₁W₂)
       hb₁P (Ne.symm d1)
       (adj_of_not_mem hfK (hKP₁ b₁ hb₁P) hsub
         (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-            push_neg
+            push Not
             exact ⟨(Ne.symm d1), d8, d9, d11, d13⟩))
   · -- d₁ = c₄, d₂ = c₄
     exact absurd (e₁.trans e₂.symm) hdne

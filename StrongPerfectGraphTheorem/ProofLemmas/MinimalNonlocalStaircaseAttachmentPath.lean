@@ -177,9 +177,9 @@ private theorem exists_endpoint_clean_path
     · have hilt : i + 1 < p.length := by omega
       have hpre : IsPathFrom G (p.take (i + 1)) f₁ x := by
         refine ⟨isPathList_take hp.1 (by omega), ?_, ?_⟩
-        · rw [List.head?_take, if_neg (by omega)]
+        · rw [List.head?_take, ite_eq_right (by omega)]
           exact hp.2.1
-        · rw [List.getLast?_take, if_neg (by omega)]
+        · rw [List.getLast?_take, ite_eq_right (by omega)]
           simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hi, hix, Option.some_or]
       have hpreF : ∀ z ∈ p.take (i + 1), z ∈ F := by
         intro z hz

@@ -129,7 +129,7 @@ private theorem stripVertices_pathTriple {G : SimpleGraph V} {p : List V} {a b :
     stripVertices (({a} : Set V), C, ({b} : Set V)) = {v : V | v ∈ p} := by
   subst hC
   ext z
-  simp only [stripVertices, Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [stripVertices, Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ((rfl | rfl) | hz)
     · exact head_mem hp.2.1
@@ -158,7 +158,7 @@ private theorem isStrip_of_pathFrom {G : SimpleGraph V} {p : List V} {a b : V} {
     exact ((mem_interior_iff_of_pathFrom hp).mp hcon).2.2 rfl
   · intro z hz
     refine ⟨p, isSRung_self hp rfl, ?_⟩
-    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at hz
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq] at hz
     rcases hz with (rfl | rfl) | hz
     · exact head_mem hp.2.1
     · exact getLast_mem hp.2.2
@@ -328,7 +328,7 @@ private theorem parallel_of_knot_clause {G : SimpleGraph V} {P : List V} {a b x 
   · rintro u hu z hz
     simp only [Set.mem_singleton_iff] at hu
     subst hu
-    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at hz
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq] at hz
     rcases hz with rfl | hz
     · exact fun hadj => hnx z hbP (Ne.symm hab) hadj.symm
     · have hzi := (mem_interior_iff_of_pathFrom hP).mp hz
@@ -336,7 +336,7 @@ private theorem parallel_of_knot_clause {G : SimpleGraph V} {P : List V} {a b x 
   · rintro u hu z hz
     simp only [Set.mem_singleton_iff] at hu
     subst hu
-    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at hz
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq] at hz
     rcases hz with rfl | hz
     · exact fun hadj => hny z haP hab hadj.symm
     · have hzi := (mem_interior_iff_of_pathFrom hP).mp hz

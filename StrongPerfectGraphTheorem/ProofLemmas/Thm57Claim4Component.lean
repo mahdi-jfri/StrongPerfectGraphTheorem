@@ -106,7 +106,7 @@ then meet all three marked edges. -/
 theorem not_isolated (hs : Setup H X A x a b) (m : Fin 3) :
     ∃ n, n ≠ m ∧ (KAdj H X A x (a m) (b n) ∨ KAdj H X A x (b m) (a n)) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨n, hnm⟩ : ∃ n : Fin 3, n ≠ m := exists_ne m
   have hno : ∀ n' : Fin 3, n' ≠ m →
       ¬ KAdj H X A x (a m) (b n') ∧ ¬ KAdj H X A x (b m) (a n') := hcon

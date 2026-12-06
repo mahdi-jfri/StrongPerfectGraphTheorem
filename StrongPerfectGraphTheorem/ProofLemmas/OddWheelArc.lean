@@ -451,7 +451,7 @@ theorem arcCount_one_pos {Z : Set V} {k : ℕ} (h : WheelParity.CycEdge G Z C k)
   have h1 := WheelParity.cycCount_add (G := G) (Y := Z) (C := C) k 1
   have h2 := arcCount_eq (G := G) (C := C) Z k 1
   simp only [Finset.sum_range_one, Nat.add_zero] at h1
-  rw [if_pos h] at h1
+  rw [ite_eq_left h] at h1
   omega
 
 theorem arcCount_one_neg {Z : Set V} {k : ℕ} (h : ¬ WheelParity.CycEdge G Z C k) :
@@ -459,7 +459,7 @@ theorem arcCount_one_neg {Z : Set V} {k : ℕ} (h : ¬ WheelParity.CycEdge G Z C
   have h1 := WheelParity.cycCount_add (G := G) (Y := Z) (C := C) k 1
   have h2 := arcCount_eq (G := G) (C := C) Z k 1
   simp only [Finset.sum_range_one, Nat.add_zero] at h1
-  rw [if_neg h] at h1
+  rw [ite_eq_right h] at h1
   omega
 
 /-- Two hubs with the same `CycEdge` pattern along an arc have the same arc-count. -/
@@ -594,12 +594,12 @@ theorem cycCount_bigHole (hC : IsHoleList G C) (hn : 0 < C.length)
   have hadd := WheelParity.cycCount_add (G := G) (Y := Z) (C := C) k L
   have hac := arcCount_eq (G := G) (C := C) Z k L
   rw [hlen, hsum, Finset.sum_range_succ, Finset.sum_range_succ,
-    if_neg hHL1, if_neg hHL, arcCount, hadd, Nat.add_sub_cancel_left, Nat.add_zero]
+    ite_eq_right hHL1, ite_eq_right hHL, arcCount, hadd, Nat.add_sub_cancel_left, Nat.add_zero]
   refine Finset.sum_congr rfl (fun m hm => ?_)
   have hiff := hHedge m (Finset.mem_range.mp hm)
   by_cases hcase : WheelParity.CycEdge G Z (bigHole C k L v) m
-  · rw [if_pos hcase, if_pos (hiff.mp hcase)]
-  · rw [if_neg hcase, if_neg (fun hh => hcase (hiff.mpr hh))]
+  · rw [ite_eq_left hcase, ite_eq_left (hiff.mp hcase)]
+  · rw [ite_eq_right hcase, ite_eq_right (fun hh => hcase (hiff.mpr hh))]
 
 end Choice
 

@@ -59,20 +59,20 @@ private theorem succ_mod_eq {n i : ℕ} (hi : i < n) :
     (i + 1) % n = if i + 1 = n then 0 else i + 1 := by
   by_cases h : i + 1 = n
   · simp [h]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- "`y` is the cyclic successor of `x`", with the `%` eliminated — the form `omega` can use. -/
 private theorem succ_iff {n x y : ℕ} (hx : x < n) (hy : y < n) :
     y = (x + 1) % n ↔ (y = x + 1 ∨ (x + 1 = n ∧ y = 0)) := by
   rw [succ_mod_eq hx]
   by_cases h : x + 1 = n
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     constructor
     · intro hy0; exact Or.inr ⟨h, hy0⟩
     · rintro (rfl | ⟨-, hy0⟩)
       · omega
       · exact hy0
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     constructor
     · intro he; exact Or.inl he
     · rintro (he | ⟨hcon, -⟩)

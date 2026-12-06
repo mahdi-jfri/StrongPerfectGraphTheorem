@@ -64,7 +64,7 @@ theorem bigCaseFalse_of_claims {G : SimpleGraph V} (hG : InF6 G) {C : List V} {Y
     intro F' hsub hne' hAH
     have hgood : OddWheelAttachmentSetup.GoodF G C Y F' := attachmentHyp_iff_goodF.mp hAH
     have hlt : F'.ncard < F.ncard :=
-      Set.ncard_lt_ncard (HasSubset.Subset.ssubset_of_ne hsub hne') (Set.toFinite _)
+      Set.ncard_lt_ncard (LE.le.ssubset_of_ne hsub hne') (Set.toFinite _)
     have := hmin F' hsub hgood
     omega
   exact OddWheelAttachmentMain.contradiction_of_claims hG hc2 hc3 hc4 hend hw hFC hFY hconn

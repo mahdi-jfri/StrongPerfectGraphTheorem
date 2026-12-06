@@ -159,7 +159,7 @@ theorem exists_exceptional {H : SimpleGraph W} (hc3 : CyclicallyThreeConnected H
   classical
   set S : Set W := ({x, y} : Set W)ᶜ with hSdef
   set K : Set W := {w : W | ∃ hw : w ∈ S, ∃ b ∈ branchVertices H, RchIn H S w b} with hKdef
-  refine ⟨S \ K, Set.diff_subset, ?_, ?_, ?_, ?_⟩
+  refine ⟨S \ K, Set.sdiff_subset, ?_, ?_, ?_, ?_⟩
   · -- closed under adjacency inside `S`
     rintro e ⟨heS, heK⟩ w hwS hadj
     refine ⟨hwS, ?_⟩
@@ -187,7 +187,7 @@ theorem exists_exceptional {H : SimpleGraph W} (hc3 : CyclicallyThreeConnected H
       omega
     obtain ⟨q, hq, hsub, -⟩ :=
       StrongPerfectGraphTheorem.ProofLemmas.Thm55Structure.branchless_side_contained H hc3
-        ({x, y} : Set W) (S \ K) hcard hne Set.diff_subset
+        ({x, y} : Set W) (S \ K) hcard hne Set.sdiff_subset
         (by
           rintro e ⟨heS, heK⟩ w hwS hadj
           refine ⟨hwS, ?_⟩

@@ -52,7 +52,7 @@ theorem spread {G : SimpleGraph V} (hG : Berge G) {A B : Set V}
   have hnb : ∀ b ∈ B, ∀ C : Set V, IsComponent G A C → ∃ x ∈ C, G.Adj b x := by
     intro b hb C hC
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hnl ⟨hAB, Or.inl ⟨b, hb, C, hC, fun x hx => hcon x hx⟩⟩
   have hunotA' : u ∉ A' := fun h => (Set.disjoint_left.mp hAB.2.1) (hA'.1 h) hu
   have hvnotA' : v ∉ A' := fun h => (Set.disjoint_left.mp hAB.2.1) (hA'.1 h) hv

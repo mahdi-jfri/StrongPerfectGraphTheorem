@@ -48,7 +48,7 @@ theorem exists_long_track_off_edge {J : SimpleGraph U} (hJ : IsKConnected J 3)
   -- a neighbour of `u` other than `v`
   have hx : ∃ x ∈ J.neighborSet u, x ≠ v := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hsub : J.neighborSet u ⊆ {v} := fun z hz => hc z hz
     have := Set.ncard_le_ncard hsub (Set.toFinite _)
     have h1 : ({v} : Set U).ncard = 1 := Set.ncard_singleton v
@@ -58,7 +58,7 @@ theorem exists_long_track_off_edge {J : SimpleGraph U} (hJ : IsKConnected J 3)
   -- a neighbour of `v` other than `u` and `x`
   have hy : ∃ y ∈ J.neighborSet v, y ≠ u ∧ y ≠ x := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hsub : J.neighborSet v ⊆ {u, x} := by
       intro z hz
       by_cases hzu : z = u
@@ -98,7 +98,7 @@ theorem length_le_expandTracks (hS : SubdivWitness J H ι T) :
     | nil => intro _; simp
     | cons b rest =>
       intro hch
-      have hab : J.Adj a b := hch.rel_head
+      have hab : J.Adj a b := hch.rel
       have htail : List.IsChain J.Adj (b :: rest) := hch.tail
       have h1 : 1 ≤ ((T a b).dropLast).length := by
         rw [List.length_dropLast]
@@ -127,7 +127,7 @@ theorem mem_expandTracks_edge (hS : SubdivWitness J H ι T) :
       exact Or.inl ⟨x, by simp, by simpa using hw⟩
     | cons y rest =>
       intro hch w hw
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       rw [expandTracks_cons_cons] at hw
       rcases List.mem_append.mp hw with hw | hw

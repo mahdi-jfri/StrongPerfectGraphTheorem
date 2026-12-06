@@ -177,7 +177,7 @@ private theorem claim11_one
     ∃ f₁ ∈ completeEdges G H K φ Y, b₁ ∈ f₁ ∧ ¬ MeetEdges f₁ e₃ := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨f, hfX, hfinc, hfeq, hb₁tri, hB₃one, he₃eq, hB₁long⟩ :=
     claim11_failure_shape G m J hJ n H K hsub φ Y hmin y₁ y₂ Q hQ hQY hy
       b e₁ e₂ e₃ B₁ B₂ B₃ b₁ b₂ b₃ hbc hcon

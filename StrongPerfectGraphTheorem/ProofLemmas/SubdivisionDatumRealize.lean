@@ -123,7 +123,7 @@ theorem isSubdivision_dsubgraph {H : SimpleGraph W} {ι : Fin 4 → W}
     intro u v huv
     rw [hP]
     unfold dtracks
-    rw [dif_pos huv]
+    rw [dite_eq_left huv]
     exact List.attachWith_map_subtype_val _
   have hlenP : ∀ u v : Fin 4, u ≠ v → (P u v).length = (T u v).length := by
     intro u v huv

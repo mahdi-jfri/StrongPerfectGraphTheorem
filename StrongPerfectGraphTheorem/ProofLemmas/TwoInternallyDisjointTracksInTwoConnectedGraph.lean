@@ -87,7 +87,7 @@ theorem twoInternallyDisjointTracksInTwoConnectedGraph
     have hf : Function.Injective f := Subtype.val_injective
     let qBase : G.Walk x v := q0.map f
     have hqBase : qBase.IsPath := by
-      exact (q0.map_isPath_iff_of_injective hf).2 hq0
+      exact (q0.isPath_map_iff_of_injective hf).2 hq0
     have huqBase : u ∉ qBase.support := by
       intro hu
       change u ∈ (q0.map f).support at hu

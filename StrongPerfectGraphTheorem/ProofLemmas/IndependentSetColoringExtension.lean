@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 
 @[expose] public section
 
@@ -25,12 +25,12 @@ theorem IndependentSetColoringExtension
   by_cases ha : a ∈ S
   · by_cases hb : b ∈ S
     · exact ((hS ha hb hab.ne) hab).elim
-    · rw [dif_pos ha, dif_neg hb]
+    · rw [dite_eq_left ha, dite_eq_right hb]
       exact (Fin.castSucc_ne_last _).symm
   · by_cases hb : b ∈ S
-    · rw [dif_neg ha, dif_pos hb]
+    · rw [dite_eq_right ha, dite_eq_left hb]
       exact Fin.castSucc_ne_last _
-    · rw [dif_neg ha, dif_neg hb]
+    · rw [dite_eq_right ha, dite_eq_right hb]
       intro heq
       apply cR.valid (hliftAdj ha hb hab)
       exact Fin.castSucc_injective _ heq

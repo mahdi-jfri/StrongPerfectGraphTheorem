@@ -65,9 +65,9 @@ theorem hole_take_isPathFrom {cyc : List V} (hc : IsHoleList G cyc)
     {m : ℕ} (hm2 : 2 ≤ m) (hm : m + 1 ≤ cyc.length) :
     IsPathFrom G (cyc.take m) (cyc[0]'(by omega)) (cyc[m - 1]'(by omega)) := by
   refine ⟨hole_take_isPathList hc hm2 hm, ?_, ?_⟩
-  · rw [List.head?_take, if_neg (by omega), List.head?_eq_getElem?,
+  · rw [List.head?_take, ite_eq_right (by omega), List.head?_eq_getElem?,
       List.getElem?_eq_getElem (by omega)]
-  · rw [List.getLast?_take, if_neg (by omega),
+  · rw [List.getLast?_take, ite_eq_right (by omega),
       List.getElem?_eq_getElem (by omega), Option.some_or]
 
 /-! ### Prefixes of three -/

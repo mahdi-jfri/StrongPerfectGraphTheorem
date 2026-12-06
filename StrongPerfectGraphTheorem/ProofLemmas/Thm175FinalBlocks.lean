@@ -63,7 +63,7 @@ theorem tail_set {G : SimpleGraph V} {X Y : Set V}
   rw [hx] at hnd
   have hn : b.x₁ ∉ x₂ :: (r ++ b.qY) := (List.nodup_cons.mp hnd).1
   ext v
-  simp only [Set.mem_union, Set.mem_diff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
   rw [← b.hXverts, ← b.hYverts, hx]
   simp only [List.cons_append, List.drop_succ_cons, List.drop_zero, List.mem_cons,
     List.mem_append] at hn ⊢
@@ -90,8 +90,8 @@ theorem W_set {G : SimpleGraph V} {X Y : Set V} {p₁ : V}
   have hn : b.x₁ ∉ x₂ :: (r ++ b.qY) := (List.nodup_cons.mp hnd).1
   have htail : X \ {b.x₁} = {v | v ∈ x₂ :: r} := by
     ext v
-    rw [Set.mem_diff, Set.mem_singleton_iff, ← b.hXverts, hx]
-    simp only [Set.mem_setOf_eq, List.mem_cons]
+    rw [Set.mem_sdiff, Set.mem_singleton_iff, ← b.hXverts, hx]
+    simp only [Set.mem_ofPred_eq, List.mem_cons]
     constructor
     · rintro ⟨hv | hv, hne⟩
       · exact (hne hv).elim

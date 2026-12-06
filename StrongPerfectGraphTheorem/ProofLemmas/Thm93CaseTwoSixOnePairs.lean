@@ -267,7 +267,7 @@ theorem pair_first_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwx
       refine hyes₁ w (hL.Q₁_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h3, h4, hwx, h5, h2⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₁_ne w hw
@@ -276,7 +276,7 @@ theorem pair_first_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwy
       refine hyes₂ w (hL.Q₁_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h2, h3, h4, hwy, h6, h1⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₂_ne w hw
@@ -285,7 +285,7 @@ theorem pair_first_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwx
       refine hyes₁ w (hL.Q₂_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h3, h4, h5, hwx, h2⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₂_ne w hw
@@ -294,7 +294,7 @@ theorem pair_first_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwy
       refine hyes₂ w (hL.Q₂_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h2, h3, h4, h6, hwy, h1⟩
 
 /-- **The last outcome of 6.1, second pattern.**  Here `f₁` plays the role of `b₂` and `f₂`
@@ -350,7 +350,7 @@ theorem pair_second_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwx
       refine hyes₁ w (hL.Q₁_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h2, h3, hwx, h6, h4⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₁_ne w hw
@@ -359,7 +359,7 @@ theorem pair_second_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwy
       refine hyes₂ w (hL.Q₁_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h2, h4, hwy, h5, h3⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₂_ne w hw
@@ -368,7 +368,7 @@ theorem pair_second_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwy
       refine hyes₁ w (hL.Q₂_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h2, h3, h5, hwy, h4⟩
   · intro w hw
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hL.Q₂_ne w hw
@@ -377,7 +377,7 @@ theorem pair_second_of_sets (G : SimpleGraph V) {P₁ P₂ Q₁ Q₂ : List V}
     · intro hwx
       refine hyes₂ w (hL.Q₂_sub w hw) ?_
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨h1, h2, h4, h6, hwx, h3⟩
 
 /-- The twenty-eight disequalities among the eight labels of a knot. -/

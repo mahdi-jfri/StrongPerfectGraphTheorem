@@ -50,11 +50,11 @@ private def oddEightPrism : SimpleGraph (Fin 8) where
     intro p q h
     unfold oddEightAdj at h ⊢
     by_cases heq : oddEightArm p = oddEightArm q
-    · rw [if_pos heq] at h
-      rw [if_pos heq.symm]
+    · rw [ite_eq_left heq] at h
+      rw [ite_eq_left heq.symm]
       tauto
-    · rw [if_neg heq] at h
-      rw [if_neg fun hh => heq hh.symm]
+    · rw [ite_eq_right heq] at h
+      rw [ite_eq_right fun hh => heq hh.symm]
       tauto
   loopless := ⟨by decide⟩
 
@@ -277,14 +277,14 @@ theorem bergeLongOddPrismOnNineVerticesHasEightVertexDegreeProfile
         rw [hs]
         simp only [arm] at har
         unfold oddEightAdj
-        rw [if_pos har]
+        rw [ite_eq_left har]
       · rw [StrongPerfectGraphTheorem.ProofLemmas.HyperprismFromPrism.formPrism_cross hpQ har
           (w p) (by rw [hw p]; exact List.getElem_mem _)
           (w q) (by rw [hw q]; exact List.getElem_mem _),
           ha p, ha q, hb p, hb q]
         simp only [arm] at har
         unfold oddEightAdj
-        rw [if_neg har]
+        rw [ite_eq_right har]
         rfl
     let W : Set V := Set.range w
     have hWcard : W.ncard = 8 := by

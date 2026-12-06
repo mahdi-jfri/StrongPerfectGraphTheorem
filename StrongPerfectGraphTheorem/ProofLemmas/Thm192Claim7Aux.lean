@@ -151,7 +151,7 @@ theorem exists_cycEdge_of_cycCount_lt {G : SimpleGraph V} {Y : Set V} {C : List 
     ∃ m, a ≤ m ∧ m < b ∧ WheelParity.CycEdge G Y C m := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hab : a < b := by
     by_contra hba
     have hm := WheelParity.cycCount_mono (G := G) (Y := Y) (C := C) (show b ≤ a by omega)
@@ -164,7 +164,7 @@ theorem exists_cycEdge_of_cycCount_lt {G : SimpleGraph V} {Y : Set V} {C : List 
     | succ n ih =>
         intro hle
         rw [show a + (n + 1) = (a + n) + 1 by omega, WheelParity.cycCount_succ,
-          ih (by omega), if_neg (hcon (a + n) (by omega) (by omega))]
+          ih (by omega), ite_eq_right (hcon (a + n) (by omega) (by omega))]
         omega
   have := key (b - a) (by omega)
   rw [show a + (b - a) = b by omega] at this
@@ -193,7 +193,7 @@ theorem exists_nonneighbour_of_anticonnected {G : SimpleGraph V} {Y : Set V}
 theorem getLast?_take {l : List V} {k : ℕ} (h1 : 0 < k) (h2 : k ≤ l.length) :
     (l.take k).getLast? = l[k - 1]? := by
   rw [List.getLast?_eq_getElem?, List.length_take, Nat.min_eq_left h2,
-    List.getElem?_take, if_pos (by omega)]
+    List.getElem?_take, ite_eq_left (by omega)]
 
 /-- For a path, the *set of `Y`-complete edges* and the *set of positions carrying a
 `Y`-complete edge* have the same size: the map `i ↦ {Qᵢ, Qᵢ₊₁}` is a bijection between

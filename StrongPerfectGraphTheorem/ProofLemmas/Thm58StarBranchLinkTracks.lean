@@ -78,7 +78,7 @@ theorem trackEdges_append_tail_subset {A B : List W} (hA : A ≠ [])
         congr 1
         omega
       rw [e1, e2]
-    · push_neg at h2
+    · push Not at h2
       refine ⟨t - A.length + 1, by rw [hlen] at ht; omega, ?_⟩
       have e1 : (A ++ B.tail)[t]'(by omega) = B[t - A.length + 1]'(by rw [hlen] at ht; omega) := by
         rw [List.getElem_append_right h2, hBtail _ (by simp; omega)]

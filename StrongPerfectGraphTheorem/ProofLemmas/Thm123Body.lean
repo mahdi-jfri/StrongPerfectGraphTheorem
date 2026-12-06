@@ -248,7 +248,7 @@ private theorem isPathFrom_drop_to_last {G : SimpleGraph V} {p : List V} {u v : 
     IsPathFrom G (p.drop i) (p[i]'hi) v := by
   refine ⟨StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hp.1 hi, ?_, ?_⟩
   · rw [List.head?_drop, List.getElem?_eq_getElem hi]
-  · rw [List.getLast?_drop, if_neg (by omega)]
+  · rw [List.getLast?_drop, ite_eq_right (by omega)]
     exact hp.2.2
 
 private theorem isPathFrom_take_to_index {G : SimpleGraph V} {p : List V} {u v : V}
@@ -573,7 +573,7 @@ theorem claim2 [Fintype V] [DecidableEq V]
   have hnobad : ∀ (j : ℕ) (hj : j < f.length), 1 ≤ j →
       (f[j]'hj) ∉ R₀ ∧ ∀ x ∈ R₀, x ≠ b₀ → ¬ G.Adj (f[j]'hj) x := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨j0, hj0, hj01, hj0bad⟩ := hcon
     set P : ℕ → Prop := fun j => 1 ≤ j ∧ ∃ hj : j < f.length,
       ((f[j]'hj) ∈ R₀ ∨ ∃ x ∈ R₀, x ≠ b₀ ∧ G.Adj (f[j]'hj) x) with hP
@@ -734,7 +734,7 @@ theorem stepChoice [Fintype V] [DecidableEq V]
       hpart {x : V | x ∈ B ∧ G.Adj fk x} {x : V | x ∈ B ∧ ¬ G.Adj fk x}
         (Or.inr (by
           ext z
-          simp only [Set.mem_union, Set.mem_setOf_eq]
+          simp only [Set.mem_union, Set.mem_ofPred_eq]
           constructor
           · rintro (⟨hz, -⟩ | ⟨hz, -⟩) <;> exact hz
           · intro hz
@@ -1335,7 +1335,7 @@ theorem claim4 [Fintype V] [DecidableEq V]
       let FT : Set V := {w : V | w ∈ f ∧ w ≠ f₁}
       have htailEq : FT = {w : V | w ∈ f.tail} := by
         ext w
-        simp only [FT, Set.mem_setOf_eq]
+        simp only [FT, Set.mem_ofPred_eq]
         have hpos : 0 < f.length := by omega
         have hfhead : f.head? = some f₁ := hfpath.2.1
         rcases f with _ | ⟨c, t⟩
@@ -1800,7 +1800,7 @@ theorem endgame [Fintype V] [DecidableEq V]
     let FT : Set V := {z : V | z ∈ f ∧ z ≠ f₁}
     have hFTtail : FT = {z : V | z ∈ f.tail} := by
       ext z
-      simp only [FT, Set.mem_setOf_eq]
+      simp only [FT, Set.mem_ofPred_eq]
       rcases f with _ | ⟨c, t⟩
       · exact (hfpath.1.1 rfl).elim
       have hc : c = f₁ := by simpa using hfpath.2.1

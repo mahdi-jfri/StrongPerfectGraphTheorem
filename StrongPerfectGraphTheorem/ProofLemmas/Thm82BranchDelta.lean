@@ -226,7 +226,7 @@ theorem thm82BranchDelta {V U W : Type*} [Fintype V] [DecidableEq V] [Fintype U]
       rcases hcover0 w with ⟨a, rfl⟩ | ⟨a, b, hab, hw⟩
       · exact Or.inl ⟨a, rfl⟩
       · refine Or.inr ?_
-        simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+        simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
         exact ⟨a, b, SubdivisionCompose.mem_of_mem_trackInterior hw⟩
     have hfin : (Set.univ : Set W).Finite :=
       Set.Finite.subset (Set.Finite.union (Set.finite_range _)
@@ -286,7 +286,7 @@ theorem thm82BranchDelta {V U W : Type*} [Fintype V] [DecidableEq V] [Fintype U]
   have hidxK : ∀ i : ℕ,
       idx i ∈ (⋃ (a : U) (b : U) (_ : J.Adj a b), {x : V | x ∈ R a b}) := by
     intro i
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hidxMem i⟩
   have hkeyNu : ∀ i : ℕ, i < (R u v).length → idx i ∈ N u → i = 0 := by
     intro i hi hmem
@@ -370,7 +370,7 @@ theorem thm82BranchDelta {V U W : Type*} [Fintype V] [DecidableEq V] [Fintype U]
     intro a m hm hmem
     have hNa := hstepN a m hm hmem
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hempty := StripSystemBasics.strip_inter_N_eq_empty hSN huv hc.1 hc.2
     have : idx m ∈ S u v ∩ N a := ⟨hstrip (idx m) (hidxMem m), hNa⟩
     rw [hempty] at this

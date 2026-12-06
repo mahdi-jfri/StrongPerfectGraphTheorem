@@ -45,7 +45,7 @@ private theorem succ_mod {n i : ℕ} (hi : i < n) :
     (i + 1) % n = if i + 1 = n then 0 else i + 1 := by
   by_cases h : i + 1 = n
   · simp [h]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- Rewriting the index of a `getElem`. -/
 private theorem getElem_congr_idx {α : Type*} (l : List α) {a b : ℕ} (ha : a < l.length)
@@ -132,9 +132,9 @@ theorem even_holeLength_of_mem {V : Type*} [Fintype V] [DecidableEq V]
       rw [m1, m3] at e1
       rw [m2, m3] at e2
       by_cases hjn : j + 1 = d.length
-      · rw [if_pos hjn] at e1 e2
+      · rw [ite_eq_left hjn] at e1 e2
         omega
-      · rw [if_neg hjn] at e1 e2
+      · rw [ite_eq_right hjn] at e1 e2
         omega
   -- 5. "so `C \ z` is an odd path of `G`, with ends in `B₁` and with interior in `A`"
   have hpath : IsPathFrom (addPendantVertex G B₁) d.tail

@@ -138,7 +138,7 @@ theorem thm181_local (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
     VertexComplete G p₂ Y ∨ VertexComplete G p₅ Y := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hp12, hp23, hp34, hp45⟩ :
       G.Adj p₁ p₂ ∧ G.Adj p₂ p₃ ∧ G.Adj p₃ p₄ ∧ G.Adj p₄ p₅ := by
     have h := htrack.2.2
@@ -148,7 +148,7 @@ theorem thm181_local (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have miss (z : V) (S : Set V) (hn : ¬ VertexComplete G z S) :
       ∃ x ∈ S, ¬ G.Adj z x := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact hn hc
   obtain ⟨x2, hx2X, hp2x2⟩ := miss p₂ X hX234.1
   obtain ⟨x3, hx3X, hp3x3⟩ := miss p₃ X hX234.2.1
@@ -174,7 +174,7 @@ theorem thm181_local (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hFc : ConnectedSet Gᶜ F := by
     have h := ConnectedSetUnionAttach.connectedSet_union_singleton hXYp2
       ⟨p₂, Or.inl (Or.inr rfl), hp24c.symm⟩
-    simpa [F, Set.union_assoc, Set.union_left_comm, Set.union_comm] using h
+    simpa [F, Set.union_assoc, Set.union_left_comm, Set.union_comm, Set.insert_comm p₄ p₂] using h
   let A : Set V := {p₁,p₃,p₅}
   have hAcard : A.ncard = 3 := by
     have h13 : p₁ ≠ p₃ := by

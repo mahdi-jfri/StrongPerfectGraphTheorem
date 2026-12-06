@@ -77,7 +77,7 @@ noncomputable def resEmb (q : List W) (b : W) (hb : b ∉ trackInterior q) (w : 
 theorem resEmb_of_notMem (q : List W) (b : W) (hb : b ∉ trackInterior q) {w : W}
     (hw : w ∉ trackInterior q) : resEmb q b hb w = ⟨w, hw⟩ := by
   classical
-  exact dif_pos hw
+  exact dite_eq_left hw
 
 /-- The set of vertices of `G` labelling the edges of the track `q`; this is definitionally
 `StrongPerfectGraphTheorem.ProofLemmas.RungReplacementLabelled.rungSet`, repeated here because that module

@@ -148,13 +148,13 @@ theorem thm_15_3 (G : SimpleGraph V) (hG : InF6 G)
         if t + (C.length - 1) < C.length then t + (C.length - 1)
         else t + (C.length - 1) - C.length := mod_two_cases hpos (by omega)
     rcases Nat.lt_or_ge (t + 1) C.length with c1 | c1
-    · rw [e1, if_pos c1] at h1
+    · rw [e1, ite_eq_left c1] at h1
       rcases Nat.eq_zero_or_pos t with rfl | c2
-      · rw [e2, if_pos (by omega)] at h2
+      · rw [e2, ite_eq_left (by omega)] at h2
         rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> omega
-      · rw [e2, if_neg (by omega)] at h2
+      · rw [e2, ite_eq_right (by omega)] at h2
         rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> omega
-    · rw [e1, if_neg (by omega)] at h1
+    · rw [e1, ite_eq_right (by omega)] at h1
       rcases h1 with h1 | h1 <;> omega
   have hFmemC : ∀ x ∈ F, x ∈ C → (x = cycAt C x₀ (h - 1) ∨ x = cycAt C x₀ (j - 1)) := by
     intro x hxF hxC
@@ -180,12 +180,12 @@ theorem thm_15_3 (G : SimpleGraph V) (hG : InF6 G)
     refine hnadjm s t ?_ ?_ ?_ ?_ hadj
     · rw [Nat.mod_eq_of_lt ht, mod_two_cases hpos (show s + 1 < 2 * C.length by omega)]
       rcases Nat.lt_or_ge (s + 1) C.length with c | c
-      · rw [if_pos c]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left c]; omega
+      · rw [ite_eq_right (by omega)]; omega
     · rw [Nat.mod_eq_of_lt hs, mod_two_cases hpos (show t + 1 < 2 * C.length by omega)]
       rcases Nat.lt_or_ge (t + 1) C.length with c | c
-      · rw [if_pos c]; omega
-      · rw [if_neg (by omega)]; omega
+      · rw [ite_eq_left c]; omega
+      · rw [ite_eq_right (by omega)]; omega
     · rw [Nat.mod_eq_of_lt hs, Nat.mod_eq_of_lt ht]; omega
     · rw [Nat.mod_eq_of_lt hs, Nat.mod_eq_of_lt ht]; omega
   have hadjU : ∀ (s t : ℕ), s < C.length → t < C.length →
@@ -217,8 +217,8 @@ theorem thm_15_3 (G : SimpleGraph V) (hG : InF6 G)
     intro t ht u hu hcase
     rw [mod_two_cases hpos (show j + t < 2 * C.length by omega)] at hcase
     rcases Nat.lt_or_ge (j + t) C.length with c | c
-    · rw [if_pos c] at hcase; omega
-    · rw [if_neg (by omega)] at hcase; omega
+    · rw [ite_eq_left c] at hcase; omega
+    · rw [ite_eq_right (by omega)] at hcase; omega
   have hW := arc_isPathFrom (G := G) hnodup hn4 hcycle hinduced x₀ j (n - j + h - 1)
     (by omega) (by omega) hWexc
   have hWend : cycAt C x₀ (j + (n - j + h - 1) - 1) = cycAt C x₀ (h - 2) := by
@@ -233,8 +233,8 @@ theorem thm_15_3 (G : SimpleGraph V) (hG : InF6 G)
       (cycAt_mod_lt hpos (j + t)).trans (cycAt_of_lt (Nat.mod_lt _ hpos)).symm, ?_⟩
     rw [mod_two_cases hpos (show j + t < 2 * C.length by omega)]
     rcases Nat.lt_or_ge (j + t) C.length with c | c
-    · rw [if_pos c]; left; omega
-    · rw [if_neg (by omega)]; right; omega
+    · rw [ite_eq_left c]; left; omega
+    · rw [ite_eq_right (by omega)]; right; omega
   ---------------------------------------------------------------------------
   -- `F ++ W` is a hole, hence of even length (`G` is Berge).
   ---------------------------------------------------------------------------

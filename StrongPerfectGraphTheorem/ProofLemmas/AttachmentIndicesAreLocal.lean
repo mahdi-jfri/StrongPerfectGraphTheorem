@@ -60,7 +60,7 @@ theorem attachmentIndicesAreLocal
     (hinter : {x : V | x ∈ R} ∩ {x : V | x ∈ Q} = {z})
     (hcover : F = {x : V | x ∈ Q} ∪ {x : V | x ∈ R}) :
     ∃ s : ℕ, s < Q.length ∧
-      Xor'
+      Xor
         (∀ (d : ℕ) (hd : d < Q.length),
           G.Adj (R[R.length - 2]'(by omega)) (Q[d]'hd) ↔ d = s)
         (s + 1 < Q.length ∧

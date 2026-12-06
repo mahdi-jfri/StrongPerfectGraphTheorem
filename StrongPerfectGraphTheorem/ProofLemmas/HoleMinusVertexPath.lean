@@ -56,7 +56,7 @@ private theorem succ_mod {n i : ℕ} (hi : i < n) :
     (i + 1) % n = if i + 1 = n then 0 else i + 1 := by
   by_cases h : i + 1 = n
   · simp [h]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- Rewriting the index of a `getElem`. -/
 private theorem getElem_congr_idx (l : List W) {a b : ℕ} (ha : a < l.length)
@@ -107,7 +107,7 @@ theorem isPathFrom_tail (hc : IsHoleList K c) (hlen : 5 ≤ c.length) :
     split_ifs <;> simp_all <;> omega
   · rw [← List.drop_one, List.head?_drop,
       List.getElem?_eq_getElem (show (1 : ℕ) < c.length by omega)]
-  · rw [← List.drop_one, List.getLast?_drop, if_neg (by omega),
+  · rw [← List.drop_one, List.getLast?_drop, ite_eq_right (by omega),
       List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show c.length - 1 < c.length by omega)]
 

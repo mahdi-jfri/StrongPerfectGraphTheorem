@@ -69,17 +69,17 @@ theorem thm124Endgame (G : SimpleGraph V) (hG : Berge G)
     exact ((SimpleGraph.compl_adj G q x).mp hadj).2 ((hx : VertexComplete G x Q) q hq).symm
   -- `a₀` and `b₀` lie outside `Q ∪ X`.
   have ha₀Y : a₀ ∈ Y := by
-    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_setOf_eq]
+    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_ofPred_eq]
     exact fun h => h.elim ha₀Q ha₀X
   have hb₀Y : b₀ ∈ Y := by
-    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_setOf_eq]
+    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_ofPred_eq]
     exact fun h => h.elim hb₀Q hb₀X
   -- PAPER: *"let `M` be the component of `G \ (Q ∪ X)` that contains `a₀`"*
   obtain ⟨M, hM, ha₀M⟩ :=
     StrongPerfectGraphTheorem.ProofLemmas.ComponentsOfSetBasics.exists_isComponent_mem G Y ha₀Y
   -- PAPER: *"and `N` the union of all the other components"*
   set N : Set V := Y \ M with hNdef
-  have hMN : M ∪ N = Y := Set.union_diff_cancel hM.1
+  have hMN : M ∪ N = Y := Set.union_sdiff_cancel hM.1
   -- The key consequence of (5): no vertex of `M` has a neighbour in `B ∪ C`.
   have hMatt : ∀ m ∈ M, ¬ ∃ z ∈ B ∪ C, G.Adj m z := by
     intro m hmM hm
@@ -88,7 +88,7 @@ theorem thm124Endgame (G : SimpleGraph V) (hG : Berge G)
         (G := G) hM.2.1 ha₀M hmM
     obtain ⟨w, hwp, hw⟩ := h5 p a₀ m hp ha₀A hm
     have hwY : w ∈ Y := hM.1 (hpM w hwp)
-    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_setOf_eq] at hwY
+    simp only [hYdef, Set.mem_compl_iff, Set.mem_union, hXdef, Set.mem_ofPred_eq] at hwY
     exact hwY (hw.elim Or.inl Or.inr)
   -- PAPER: *"By (5), `b₀ ∈ N`, so `N` is nonempty"*
   have hb₀M : b₀ ∉ M := fun h => hMatt b₀ h hb₀att

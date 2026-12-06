@@ -108,11 +108,11 @@ theorem cyc_rhs {n i j : ℕ} (hn : 1 ≤ n) (hi : i ≤ n) (hj : j ≤ n) (hij 
   have h1 : (i + 1) % (n + 1) = if i = n then 0 else i + 1 := by
     by_cases h : i = n
     · simp [h]
-    · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
   have h2 : (j + 1) % (n + 1) = if j = n then 0 else j + 1 := by
     by_cases h : j = n
     · simp [h]
-    · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
   rw [h1, h2]
   split_ifs <;> omega
 

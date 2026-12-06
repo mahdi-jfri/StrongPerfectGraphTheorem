@@ -114,8 +114,8 @@ theorem wSet_eq_list (s : Setup c) :
     rw [hxshape] at hnd
     exact (List.nodup_cons.mp hnd).1
   ext v
-  simp only [wSet, Set.mem_union, Set.mem_diff, Set.mem_singleton_iff,
-    Set.mem_setOf_eq, List.mem_append]
+  simp only [wSet, Set.mem_union, Set.mem_sdiff, Set.mem_singleton_iff,
+    Set.mem_ofPred_eq, List.mem_append]
   apply or_congr _ Iff.rfl
   rw [← s.hXverts v]
   conv_lhs => rw [hxshape, List.mem_cons]
@@ -146,7 +146,7 @@ theorem wSet_union_Y (s : Setup c) :
   rw [wSet_eq_list, List.tail_append_of_ne_nil (by
     intro he; have := s.hXlong; simp [he] at this)]
   ext v
-  simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_append]
+  simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_append]
   constructor
   · rintro ((hx | hy) | hy)
     · exact Or.inl hx

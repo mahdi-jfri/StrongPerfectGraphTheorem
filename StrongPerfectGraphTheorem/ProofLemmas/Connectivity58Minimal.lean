@@ -159,7 +159,7 @@ theorem neighbors_of_branch_interior (hdeg2 : ∀ w : W, 2 ≤ (H.neighborSet w)
     Set.ncard_pair hne
   have hle : (H.neighborSet (q[j + 1]'(by omega))).ncard ≤ 2 := by
     by_contra hh
-    exact hq.2.1 _ hx (by simp only [branchVertices, Set.mem_setOf_eq]; omega)
+    exact hq.2.1 _ hx (by simp only [branchVertices, Set.mem_ofPred_eq]; omega)
   have heq : ({q[j]'(by omega), q[j + 2]'(by omega)} : Set W) =
       H.neighborSet (q[j + 1]'(by omega)) :=
     Set.eq_of_subset_of_ncard_le hsub (by omega) (Set.toFinite _)

@@ -195,17 +195,17 @@ theorem adjacentChoices {U : Type*} [Fintype U]
   have hF0 : ∀ u v : U, F 0 u v = R₀ u v := by
     intro u v
     rw [hF]
-    exact if_neg (by simp)
+    exact ite_eq_right (by simp)
   have hFm : ∀ u v : U, F es.length u v = R₁ u v := by
     intro u v
     rw [hF, List.take_length]
-    exact if_pos (hesMem _)
+    exact ite_eq_left (hesMem _)
   have hFstep : ∀ (k : ℕ) (hk : k < es.length) (u v : U),
       s(u, v) ≠ es[k]'hk → F k u v = F (k + 1) u v := by
     intro k hk u v hne
     rw [hF, hF]
     have hsplit : (s(u, v) ∈ es.take (k + 1)) ↔ (s(u, v) ∈ es.take k) := by
-      rw [List.take_succ, List.mem_append]
+      rw [List.take_add_one, List.mem_append]
       constructor
       · rintro (h | h)
         · exact h
@@ -215,8 +215,8 @@ theorem adjacentChoices {U : Type*} [Fintype U]
           exact hne h
       · intro h; exact Or.inl h
     by_cases hc : s(u, v) ∈ es.take k
-    · rw [if_pos hc, if_pos (hsplit.mpr hc)]
-    · rw [if_neg hc, if_neg (fun h => hc (hsplit.mp h))]
+    · rw [ite_eq_left hc, ite_eq_left (hsplit.mpr hc)]
+    · rw [ite_eq_right hc, ite_eq_right (fun h => hc (hsplit.mp h))]
   ---------------------------------------------------------------------------
   -- Saturation as a property of the family.
   ---------------------------------------------------------------------------

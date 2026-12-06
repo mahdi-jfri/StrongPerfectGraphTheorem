@@ -131,10 +131,10 @@ theorem thm_22_2 (G : SimpleGraph V) (hG : InF8 G)
     simpa using
       (KiteTailBasics.wheelSystemX_congr
         (x := fun j => if j ≤ r then x' j else x' (n + 1)) (x' := x') (i := r)
-        (fun j hj => by rw [if_pos hj]))
+        (fun j hj => by rw [ite_eq_left hj]))
   have hveq : (fun j => if j ≤ r then x' j else x' (n + 1)) (r + 1) = x' (n + 1) := by
     show (if r + 1 ≤ r then x' (r + 1) else x' (n + 1)) = x' (n + 1)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   have hArs : wheelSystemA G z A₀ x r = wheelSystemA G z A₀ x' r := hAeq r (by omega)
   -- "taking `v = x_{t+1}`".
   refine ⟨r, hr1, hrs, y, hyY, x' (n + 1), ⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩

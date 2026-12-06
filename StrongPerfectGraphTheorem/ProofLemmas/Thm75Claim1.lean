@@ -76,7 +76,7 @@ private theorem two_missing_contradicts_saturation {V : Type*} [Finite V]
     rintro u (rfl | rfl)
     · exact hx
     · exact hz
-  have hdiff := Set.ncard_diff hpairsub
+  have hdiff := Set.ncard_sdiff hpairsub
   have hpaircard := Set.ncard_pair hxz
   have hbc := Set.ncard_insert_le b ({c} : Set V)
   have habc := Set.ncard_insert_le a ({b, c} : Set V)

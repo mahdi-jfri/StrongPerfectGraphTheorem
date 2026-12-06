@@ -168,7 +168,7 @@ private theorem core [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : InF6 
   by_cases hyes : ∃ t, L + 2 ≤ t ∧ t ≤ n - 2 ∧ G.Adj v (D t)
   · exact OddWheelClaimOneYes.branch_yes hG hw hC hn hn6 hneven hD hnn hvC hvY hL1 hL2 hLeven
       hn4 hvD hY'Y hY'anti hvY' hvZ hCY' hseven hsL' hcs hcs1 honly hfar hyes
-  · push_neg at hyes
+  · push Not at hyes
     exact OddWheelClaimOneNoEnd.branch_no hG hw hC hn hn6 hneven hD hnn hvC hvY hL1 hL2 hLeven
       hn4 hvD hY'Y hY'anti hvY' hvZ hCY' hmin hseven hsL' hcs hcs1 honly hfar hyes
 
@@ -207,7 +207,7 @@ theorem claim_one [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : InF6 G)
     constructor
     · intro hadj
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       refine hint t (by omega) (by omega) ⟨D t, hD t, ?_⟩
       intro z hz
       rw [Set.mem_singleton_iff] at hz

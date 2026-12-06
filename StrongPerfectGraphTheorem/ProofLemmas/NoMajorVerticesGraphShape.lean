@@ -86,7 +86,7 @@ theorem k4_of_two_hubs
     have hsndmem : p.snd ∈ p.support :=
       (List.tail_sublist p.support).subset (p.snd_mem_tail_support hpnon)
     have hdmem : dT ∈ p.support := by simpa [hsnd] using hsndmem
-    exact (hp.isTrail.not_mem_support_of_subsingleton_neighborSet
+    exact (hp.isTrail.notMem_support_of_subsingleton_neighborSet
       hdTcT hdTwT (hleaf dT)) hdmem
   have hUsub : (Set.univ : Set U) ⊆ ({b₁, b₂, c, d} : Set U) := by
     intro w _
@@ -124,7 +124,7 @@ theorem k4_of_two_hubs
       intro q hq
       exact ⟨Set.mem_univ q, fun h => J.irrefl (Set.mem_singleton_iff.mp h ▸ hq)⟩
     have hcard3 : ((Set.univ : Set U) \ {x}).ncard = 3 := by
-      rw [Set.ncard_diff_singleton_of_mem (Set.mem_univ x), Set.ncard_univ,
+      rw [Set.ncard_sdiff_singleton_of_mem (Set.mem_univ x), Set.ncard_univ,
         Nat.card_eq_fintype_card, hcard4]
     have heq : J.neighborSet x = (Set.univ : Set U) \ {x} :=
       Set.eq_of_subset_of_ncard_le hsub (by omega) (Set.toFinite _)

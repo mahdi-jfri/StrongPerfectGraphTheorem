@@ -61,7 +61,7 @@ theorem subsingleton_after_swap {V : Type*} [Fintype V] [DecidableEq V]
   have key : ∀ x ∈ N \ {t}, ¬ G.Adj y x → G.Adj y t' := by
     intro x hx hnx
     obtain ⟨z, hzN, hz⟩ : (N \ ({t, x} : Set V)).Nonempty := by
-      rw [Set.diff_nonempty]
+      rw [Set.sdiff_nonempty]
       intro hsub
       have hle := Set.ncard_le_ncard hsub (Set.toFinite _)
       have hpair := Set.ncard_pair (Ne.symm hx.2)

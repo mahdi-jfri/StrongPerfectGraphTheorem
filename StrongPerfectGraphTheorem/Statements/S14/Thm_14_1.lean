@@ -201,7 +201,7 @@ theorem thm_14_1 (G : SimpleGraph V) (hG : InF5 G)
       · exact Or.inl h
     exact (hcompl p hpX' q hqX').2 hadj
   -- ### The remaining case: neither disjunct's inclusion list holds — derive a contradiction
-  push_neg at h1 h2
+  push Not at h1 h2
   obtain ⟨hn1, hn2, hn3, hn4⟩ := h1
   obtain ⟨hm1, hm2, hm3, hm4⟩ := h2
   exfalso
@@ -209,7 +209,7 @@ theorem thm_14_1 (G : SimpleGraph V) (hG : InF5 G)
   have wit : ∀ S T : Set V, ¬ (X ⊆ S ∪ T) → ∃ u, u ∈ X ∧ u ∉ S ∧ u ∉ T := by
     intro S T h
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact h fun u hu => by
       by_cases hs : u ∈ S
       · exact Or.inl hs

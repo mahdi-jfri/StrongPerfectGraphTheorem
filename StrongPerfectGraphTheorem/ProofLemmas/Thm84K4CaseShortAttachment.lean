@@ -25,7 +25,7 @@ theorem mem_rung_of_mem_strip (hSN : IsJStripSystem G J S N) (h : Ends G J S N R
     (hsym : ∀ u v, J.Adj u v → R v u = (R u v).reverse)
     {x : V} (hxK : x ∈ ⋃ (u : U) (v : U) (_ : J.Adj u v), {x | x ∈ R u v})
     {u v : U} (huv : J.Adj u v) (hxS : x ∈ S u v) : x ∈ R u v := by
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hxK
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hxK
   obtain ⟨w, z, hwz, hx⟩ := hxK
   have heq := StripSystemBasics.edge_eq_of_mem_strips hSN hwz huv (h.sub w z hwz _ hx) hxS
   rcases Sym2.eq_iff.mp heq with ⟨hwu, hzv⟩ | ⟨hwv, hzu⟩
@@ -104,7 +104,7 @@ theorem short_attachment_data (hJ : IsKConnected J 3) (hSN : IsJStripSystem G J 
       ∀ x ∈ R u v, G.Adj y x ↔ x ∈ N c ∨ x ∈ N d := by
     intro u v huv hne x hx
     have hxK : x ∈ ⋃ (u : U) (v : U) (_ : J.Adj u v), {x | x ∈ R u v} := by
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨u, v, huv, hx⟩
     let e := phi.symm ⟨x, hxK⟩
     have hex : (phi e : V) = x := by simp [e]
@@ -114,7 +114,7 @@ theorem short_attachment_data (hJ : IsKConnected J 3) (hSN : IsJStripSystem G J 
       have hxS : x ∈ S c d := by rw [← hex, he']; exact heS
       exact hne (StripSystemBasics.edge_eq_of_mem_strips hSN huv hcd (h.sub u v huv x hx) hxS)
     have hiff := Set.ext_iff.mp hEq' (e : Sym2 W)
-    simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff, hene, not_false_eq_true,
+    simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff, hene, not_false_eq_true,
       and_true, Set.mem_union] at hiff
     have hxmem : (∃ he : (e : Sym2 W) ∈ H.edgeSet, (phi ⟨e, he⟩ : V) ∈ X) ↔ G.Adj y x := by
       constructor

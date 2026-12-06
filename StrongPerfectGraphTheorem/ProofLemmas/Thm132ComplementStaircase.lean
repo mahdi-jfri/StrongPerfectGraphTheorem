@@ -314,7 +314,7 @@ theorem path_eq_cons_append_of_inner_path
         Q[k + 1]'hqk = T[k]'hk ∧ k + 1 ≤ is := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       cases k with
       | zero =>

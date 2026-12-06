@@ -59,7 +59,7 @@ theorem separate (G : SimpleGraph V) (K Z S T : Set V)
     · exact Set.disjoint_left.mp hSTdisj htS ht
     · exact hC.1 htC (Or.inl (hTsubK ht))
   refine ⟨L, M, ?_, Set.disjoint_sdiff_right, ?_, Set.subset_union_left, hTsubM⟩
-  · exact Set.union_diff_cancel' (le_refl L) hLsubZc
+  · exact Set.union_sdiff_cancel' (le_refl L) hLsubZc
   · rintro x (hxS | ⟨C, hC, hCS, hxC⟩) y ⟨hyZ, hyL⟩ hxy
     · by_cases hyK : y ∈ K
       · have hyKZ : y ∈ K \ Z := ⟨hyK, hyZ⟩

@@ -222,7 +222,7 @@ theorem zComplete (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
   by_contra hzYc
   obtain ⟨y', hy'Y, hzy'⟩ : ∃ w ∈ Y, ¬ G.Adj z w := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hzYc (fun w hw => hcon w hw)
   have hy'ney : y' ≠ y := fun he => hzy' (by rw [he]; exact hyz.symm)
   have hy'0 : y' ∈ Y \ {y} := ⟨hy'Y, by simpa using hy'ney⟩
@@ -288,7 +288,7 @@ theorem zComplete (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       · exact List.mem_append_right _ (by simp [SPGT.interior])
     · have hf₁w : ∃ w ∈ Y \ {y}, ¬ G.Adj f₁ w := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hcase hcon
       obtain ⟨Q, hQ, hQint⟩ := InducedPathExtraction.exists_antipath_interior_in hY0anti
         hf₁Y0 hyY0 hf₁w ⟨w₀, hw₀0, hyw₀⟩

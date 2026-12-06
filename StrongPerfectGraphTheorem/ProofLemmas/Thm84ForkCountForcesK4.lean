@@ -124,11 +124,11 @@ theorem exists_three_neighbours {U : Type*} [Fintype U] (J : SimpleGraph U)
   obtain ⟨v₁, hv₁⟩ : (J.neighborSet u).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hc1 : (J.neighborSet u \ {v₁}).ncard = (J.neighborSet u).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hv₁
+    Set.ncard_sdiff_singleton_of_mem hv₁
   obtain ⟨v₂, hv₂⟩ : (J.neighborSet u \ {v₁}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hc2 : ((J.neighborSet u \ {v₁}) \ {v₂}).ncard = (J.neighborSet u \ {v₁}).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hv₂
+    Set.ncard_sdiff_singleton_of_mem hv₂
   obtain ⟨v₃, hv₃⟩ : ((J.neighborSet u \ {v₁}) \ {v₂}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   exact ⟨v₁, v₂, v₃, hv₁, hv₂.1, hv₃.1.1,
@@ -179,7 +179,7 @@ theorem forkCountForcesK4 {U : Type*} [Fintype U]
     exact he
   have hyK' : y ∉ (⋃ (u : U) (v : U) (_ : J.Adj u v), {x : V | x ∈ R' u v}) := by
     intro h
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq] at h
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at h
     obtain ⟨u, v, huv, hmem⟩ := h
     obtain ⟨-, s, t, -, hsubs, -, -⟩ := hForms'.1 u v huv
     refine hy ?_
@@ -433,7 +433,7 @@ theorem forkCountForcesK4 {U : Type*} [Fintype U]
         subst hc
         exact J.irrefl hw
       have hcard3 : ((Set.univ : Set U) \ {x}).ncard = 3 := by
-        rw [Set.ncard_diff_singleton_of_mem (Set.mem_univ x), Set.ncard_univ,
+        rw [Set.ncard_sdiff_singleton_of_mem (Set.mem_univ x), Set.ncard_univ,
           Nat.card_eq_fintype_card, hcard4]
       have heq : J.neighborSet x = (Set.univ : Set U) \ {x} :=
         Set.eq_of_subset_of_ncard_le hsub (by omega) (Set.toFinite _)

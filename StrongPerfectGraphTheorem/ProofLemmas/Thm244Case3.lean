@@ -156,7 +156,7 @@ private theorem antipath_pair [Fintype V] [DecidableEq V] (G : SimpleGraph V) (h
   have hA' : IsPathFrom Gᶜ A s t := hA
   have hB' : IsPathFrom Gᶜ B s t := hB
   have hnadj : ¬ Gᶜ.Adj s t := by
-    rw [SimpleGraph.compl_adj]; push_neg; intro _; exact hst
+    rw [SimpleGraph.compl_adj]; push Not; intro _; exact hst
   have hA3 : 3 ≤ A.length := MinimalConnectedIsPath.three_le_length_of_not_adj hA' hst.ne hnadj
   have hB3 : 3 ≤ B.length := MinimalConnectedIsPath.three_le_length_of_not_adj hB' hst.ne hnadj
   -- `B` reversed, with both ends stripped, is the second half of the cycle
@@ -214,7 +214,7 @@ private theorem antipath_pair [Fintype V] [DecidableEq V] (G : SimpleGraph V) (h
         · omega
         · exact absurd hh.symm hst.ne
     · refine iff_of_false ?_ ?_
-      · rw [SimpleGraph.compl_adj]; push_neg; intro _
+      · rw [SimpleGraph.compl_adj]; push Not; intro _
         exact hYZc x h y (hEZ y hy)
       · rintro (⟨hh, -⟩ | ⟨hh, -⟩)
         · exact htY (hh ▸ h)
@@ -302,7 +302,7 @@ theorem case3_refute [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hG : InF11
     False := by
   classical
   obtain ⟨hij, hik, hjk, hP, hPF, haNi, hbNj, hauniq, hbuniq, hwex⟩ := hshape
-  simp only [Set.mem_setOf_eq] at haNi hbNj hauniq hbuniq hwex
+  simp only [Set.mem_ofPred_eq] at haNi hbNj hauniq hbuniq hwex
   have hBerge : Berge G := HoleArc.berge_of_inF11 hG
   have hnd : P.Nodup := PathBasics.path_nodup hP.1
   have hpos : 0 < P.length := PathBasics.path_length_pos hP.1
@@ -540,7 +540,7 @@ theorem case3_refute [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hG : InF11
   -- *"`R` uses at least one of `x₁, x₂`"*
   have hRuses : x₁ ∈ R ∨ x₂ ∈ R := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨hn1, hn2⟩ := hcon
     have hdecR : ∀ (m : ℕ) (hm : m < R.length),
         (∃ (c : ℕ) (hc : c < P.length), c < κ ∧ P[c]'hc = R[m]'hm) ∨

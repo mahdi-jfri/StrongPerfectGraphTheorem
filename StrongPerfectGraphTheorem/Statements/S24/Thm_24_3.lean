@@ -264,10 +264,10 @@ theorem thm_24_3 (G : SimpleGraph V) (hG : InF11 G)
   have htakeget : ∀ (t : ℕ) (ht : t < (p.take (k + 1)).length),
       ((p.take (k + 1))[t]'ht) = (p[t]'(by omega)) := fun t ht => List.getElem_take
   have htakehead : (p.take (k + 1)).head? = some (p[0]'hpos) := by
-    rw [List.head?_take, if_neg (by omega), List.head?_eq_getElem?,
+    rw [List.head?_take, ite_eq_right (by omega), List.head?_eq_getElem?,
       List.getElem?_eq_getElem hpos]
   have htakelast : (p.take (k + 1)).getLast? = some (p[k]'hk) := by
-    rw [List.getLast?_take, if_neg (by omega)]
+    rw [List.getLast?_take, ite_eq_right (by omega)]
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hk, Option.some_or]
   have htakefrom : IsPathFrom G (p.take (k + 1)) (p[0]'hpos) (p[k]'hk) :=
     ⟨htakepath, htakehead, htakelast⟩

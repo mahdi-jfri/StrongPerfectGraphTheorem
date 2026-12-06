@@ -441,7 +441,7 @@ theorem claim9_of_not_x2_adj_y (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ :
         exact absurd (hg ▸ hyg) hy2
     have hBdiff : B \ {x 2} = A := by
       ext v
-      simp only [B, Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [B, Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨h | rfl, hne⟩
         · exact h

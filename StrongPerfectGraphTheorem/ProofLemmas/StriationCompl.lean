@@ -400,7 +400,7 @@ theorem resolves_iff_local_compl {G : SimpleGraph V} {m n : ℕ}
       exact hv ⟨mem_striationVertices_of_isSRung (T := T) hp hvp, hvX⟩
     · intro u hu w hw hadj
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨huX, hwX⟩ := hcon
       have huL : u ∈ striationVertices S T := Set.mem_union_left _ hu
       have hwL : w ∈ striationVertices S T := Set.mem_union_right _ hw
@@ -437,7 +437,7 @@ theorem local_iff_resolves_compl {G : SimpleGraph V} {m n : ℕ}
       exact ⟨v, hvp, mem_striationVertices_of_isSRung' (S := S) hp hvp, hvX⟩
     · intro u hu w hw hadj
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨hu', hw'⟩ := hcon
       have huL : u ∈ striationVertices S T := Set.mem_union_right _ hu
       have hwL : w ∈ striationVertices S T := Set.mem_union_left _ hw

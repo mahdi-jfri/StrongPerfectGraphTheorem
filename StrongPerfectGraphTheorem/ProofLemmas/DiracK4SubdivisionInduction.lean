@@ -62,7 +62,7 @@ private theorem inductionRank_deleteEdge_lt (G : SimpleGraph U) {a b : U}
   simp only [inductionRank, boostWeight, add_zero, deleteEdge,
     SimpleGraph.edgeSet_deleteEdges]
   have hlt : (G.edgeSet \ {s(a, b)}).ncard < G.edgeSet.ncard :=
-    Set.ncard_diff_singleton_lt_of_mem hab
+    Set.ncard_sdiff_singleton_lt_of_mem hab
   omega
 
 private theorem four_le_card_of_none {G : SimpleGraph U} {root : U}

@@ -103,7 +103,7 @@ theorem intersectingStripEndsGiveBalancedSkewPartition
   -- "since `|A| ≥ 2`": there is a second vertex of `A`
   obtain ⟨y, hyA, hya⟩ : ∃ y, y ∈ A ∧ y ≠ a := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : A ⊆ ({a} : Set V) := fun z hz => by
       simpa using hcon z hz
     have hle : A.ncard ≤ ({a} : Set V).ncard := Set.ncard_le_ncard hsub (Set.toFinite _)

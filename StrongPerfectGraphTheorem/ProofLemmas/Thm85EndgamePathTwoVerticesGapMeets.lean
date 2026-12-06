@@ -86,7 +86,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
     u = i ∨ u = j ∨ v = i ∨ v = j := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hui, huj, hvi, hvj⟩ := hcon
   have hij : J.Adj i j := htrav.1
   have hijne : i ≠ j := hij.ne
@@ -141,7 +141,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
           simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, List.nodup_nil,
             and_true, not_or] <;> tauto
       exact htrav₂.2.2.2 u v huv hnd2 x hmemx f hfF hxf
-    · push_neg at hjT
+    · push Not at hjT
       refine Thm85EndgameK4Shape.not_two_neighbours hJ j i₂ j₂ ?_
       intro w hjw
       by_cases hwi : w = i
@@ -150,7 +150,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
         · exact Or.inr (hwi.trans h)
       · obtain ⟨r, -, -, hu⟩ := hb2 w hwi hjw
         by_contra hw2
-        push_neg at hw2
+        push Not at hw2
         have hjwne : j ≠ w := hjw.ne
         have hi₂j₂ne : i₂ ≠ j₂ := hi₂j₂.ne
         have hnd3 : [j, w, i₂, j₂].Nodup := by
@@ -163,7 +163,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
           tauto
         exact htrav₂.2.2.2 j w hjw hnd3 r hu.1 fn hu.2.1 hu.2.2.1
   · by_cases hjT : j = i₂ ∨ j = j₂
-    · push_neg at hiT
+    · push Not at hiT
       refine Thm85EndgameK4Shape.not_two_neighbours hJ i i₂ j₂ ?_
       intro w hiw
       by_cases hwj : w = j
@@ -172,7 +172,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
         · exact Or.inr (hwj.trans h)
       · obtain ⟨r, -, -, hu⟩ := hb1 w hwj hiw
         by_contra hw2
-        push_neg at hw2
+        push Not at hw2
         have hiwne : i ≠ w := hiw.ne
         have hi₂j₂ne : i₂ ≠ j₂ := hi₂j₂.ne
         have hnd3 : [i, w, i₂, j₂].Nodup := by
@@ -184,7 +184,7 @@ theorem meets_traversal [Fintype V] [DecidableEq V] [Fintype U]
           have hd := hw2.2
           tauto
         exact htrav₂.2.2.2 i w hiw hnd3 r hu.1 f₁ hu.2.1 hu.2.2.1
-    · push_neg at hiT hjT
+    · push Not at hiT hjT
       have hi₂j₂ne : i₂ ≠ j₂ := hi₂j₂.ne
       have hnd3 : [i, j, i₂, j₂].Nodup := by
         simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, List.nodup_nil,

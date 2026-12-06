@@ -89,7 +89,7 @@ theorem thm_6_1_claim3
     (hf : f ∈ completeEdges G H K φ Y) :
     MeetEdges f h₁ ∨ MeetEdges f h₂ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hnm₁, hnm₂⟩ := hcon
   -- *"`f ∈ X` meets neither of `h₁, h₂`"*
   have hdisj₁ : DisjointEdges f h₁ := not_not.mp hnm₁
@@ -158,7 +158,7 @@ theorem thm_6_1_claim3
   have hadjz : G.Adj z₂ z₁ := by
     have hw : ∃ w : Fin n, w ∈ h₁ ∧ w ∈ h₂ := by
       by_contra hw'
-      push_neg at hw'
+      push Not at hw'
       exact hmeet (fun w hw'' => hw' w hw''.1 hw''.2)
     obtain ⟨w, hw₁, hw₂⟩ := hw
     have hlg : H.lineGraph.Adj ⟨h₁, he₁⟩ ⟨h₂, he₂⟩ :=
@@ -219,7 +219,7 @@ theorem thm_6_1_claim3
   -- `Q` has at least two vertices, since its ends are distinct.
   have hQlen : 2 ≤ Q.length := by
     by_contra hcon'
-    push_neg at hcon'
+    push Not at hcon'
     have h1 : Q.length = 1 := by
       rcases Nat.eq_zero_or_pos Q.length with h0 | h0
       · exact absurd (List.eq_nil_of_length_eq_zero h0) hQ.1.1

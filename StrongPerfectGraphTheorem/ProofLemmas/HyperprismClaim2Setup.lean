@@ -299,7 +299,7 @@ theorem claim2_of_bigger [Fintype V]
   · exact Or.inl hbal
   refine Or.inr ?_
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨F, hFconn, hFsub, hFnl⟩ := hcon
   obtain ⟨F₀, hF₀⟩ := exists_minimalBad (F := F) ⟨hFconn, hFsub, hFnl⟩
   obtain ⟨A', B', C', hH', hlt⟩ := hbig A B C hG hK4 hbal hH F₀ hF₀

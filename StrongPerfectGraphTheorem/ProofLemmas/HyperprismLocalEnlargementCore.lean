@@ -69,7 +69,7 @@ theorem leftExtensionAtZero
     intro x hxA hxB
     by_cases hi : i = 0
     · subst i
-      simp only [A', if_pos, Set.mem_union, Set.mem_singleton_iff] at hxA
+      simp only [A', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hxA
       rcases hxA with hxA | hxu
       · exact Set.disjoint_left.mp (hH.2.1 0 j) hxA hxB
       · subst x
@@ -82,11 +82,11 @@ theorem leftExtensionAtZero
     intro x hxA hxC
     by_cases hi : i = 0
     · subst i
-      simp only [A', if_pos, Set.mem_union, Set.mem_singleton_iff] at hxA
+      simp only [A', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hxA
       rcases hxA with hxA | hxu
       · by_cases hj : j = 0
         · subst j
-          simp only [C', if_pos, Set.mem_union] at hxC
+          simp only [C', ite_eq_left, Set.mem_union] at hxC
           rcases hxC with hxC | hxT
           · exact Set.disjoint_left.mp (hH.2.2.1 0 0) hxA hxC
           · exact houtA hxT.1 0 hxA
@@ -94,7 +94,7 @@ theorem leftExtensionAtZero
           exact Set.disjoint_left.mp (hH.2.2.1 0 j) hxA hxC0
       · by_cases hj : j = 0
         · subst j
-          simp only [C', if_pos, Set.mem_union] at hxC
+          simp only [C', ite_eq_left, Set.mem_union] at hxC
           rcases hxC with hxC | hxT
           · exact houtC hup 0 (hxu ▸ hxC)
           · exact hxT.2 hxu
@@ -103,7 +103,7 @@ theorem leftExtensionAtZero
     · have hxA0 : x ∈ A i := by simpa [A', hi] using hxA
       by_cases hj : j = 0
       · subst j
-        simp only [C', if_pos, Set.mem_union] at hxC
+        simp only [C', ite_eq_left, Set.mem_union] at hxC
         rcases hxC with hxC | hxT
         · exact Set.disjoint_left.mp (hH.2.2.1 i 0) hxA0 hxC
         · exact houtA hxT.1 i hxA0
@@ -115,7 +115,7 @@ theorem leftExtensionAtZero
     intro x hxB hxC
     by_cases hj : j = 0
     · subst j
-      simp only [C', if_pos, Set.mem_union] at hxC
+      simp only [C', ite_eq_left, Set.mem_union] at hxC
       rcases hxC with hxC | hxT
       · exact Set.disjoint_left.mp (hH.2.2.2.1 i 0) hxB hxC
       · exact houtB hxT.1 i hxB
@@ -128,7 +128,7 @@ theorem leftExtensionAtZero
     by_cases hi : i = 0
     · subst i
       have hj : j ≠ 0 := fun h => hij h.symm
-      simp only [A', if_pos, Set.mem_union, Set.mem_singleton_iff] at hxi
+      simp only [A', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hxi
       have hxj0 : x ∈ A j := by simpa [A', hj] using hxj
       rcases hxi with hxi | hxu
       · exact Set.disjoint_left.mp (hH.2.2.2.2.1 0 j hij) hxi hxj0
@@ -137,7 +137,7 @@ theorem leftExtensionAtZero
     · by_cases hj : j = 0
       · have hxi0 : x ∈ A i := by simpa [A', hi] using hxi
         subst j
-        simp only [A', if_pos, Set.mem_union, Set.mem_singleton_iff] at hxj
+        simp only [A', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hxj
         rcases hxj with hxj | hxu
         · exact Set.disjoint_left.mp (hH.2.2.2.2.1 i 0 hij) hxi0 hxj
         · subst x
@@ -152,7 +152,7 @@ theorem leftExtensionAtZero
     by_cases hi : i = 0
     · subst i
       have hj : j ≠ 0 := fun h => hij h.symm
-      simp only [C', if_pos, Set.mem_union] at hxi
+      simp only [C', ite_eq_left, Set.mem_union] at hxi
       have hxj0 : x ∈ C j := by simpa [C', hj] using hxj
       rcases hxi with hxi | hxT
       · exact Set.disjoint_left.mp (hH.2.2.2.2.2.2.1 0 j hij) hxi hxj0
@@ -160,7 +160,7 @@ theorem leftExtensionAtZero
     · by_cases hj : j = 0
       · have hxi0 : x ∈ C i := by simpa [C', hi] using hxi
         subst j
-        simp only [C', if_pos, Set.mem_union] at hxj
+        simp only [C', ite_eq_left, Set.mem_union] at hxj
         rcases hxj with hxj | hxT
         · exact Set.disjoint_left.mp (hH.2.2.2.2.2.2.1 i 0 hij) hxi0 hxj
         · exact houtC hxT.1 i hxi0
@@ -179,7 +179,7 @@ theorem leftExtensionAtZero
       have hy0 : y ∈ A j := by simpa [A', hj0] using hy
       by_cases hi0 : i = 0
       · subst i
-        simp only [A', if_pos, Set.mem_union, Set.mem_singleton_iff] at hx
+        simp only [A', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hx
         rcases hx with hx | hxu
         · exact complete_A hH hne x hx y hy0
         · subst x
@@ -190,7 +190,7 @@ theorem leftExtensionAtZero
         simpa [A', C', hj0] using hy
       by_cases hi0 : i = 0
       · subst i
-        simp only [A', C', if_pos, Set.mem_union, Set.mem_singleton_iff] at hx
+        simp only [A', C', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hx
         rcases hx with ((hxA | hxu) | hxB) | (hxC | hxT)
         · have hold := cross hH hne (Or.inl (Or.inl hxA)) hyOld hadj
           rcases hold with h | h
@@ -218,7 +218,7 @@ theorem leftExtensionAtZero
     intro i x hx
     by_cases hi : i = 0
     · subst i
-      simp only [A', C', if_pos, Set.mem_union, Set.mem_singleton_iff] at hx
+      simp only [A', C', ite_eq_left, Set.mem_union, Set.mem_singleton_iff] at hx
       rcases hx with ((hxA | hxu) | hxB) | (hxC | hxT)
       · obtain ⟨q, ⟨a, b, ha, hb, hq, hqC⟩, hxq⟩ :=
           hH.2.2.2.2.2.2.2.2.1 0 x (Or.inl (Or.inl hxA))

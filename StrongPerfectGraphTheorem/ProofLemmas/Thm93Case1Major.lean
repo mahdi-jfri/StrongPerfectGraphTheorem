@@ -53,7 +53,7 @@ non-neighbour of `f`, any two distinct members give a neighbour. -/
 theorem mem_or_mem_of_subsingleton {N S : Set V} (h : (S \ N).Subsingleton) {p r : V}
     (hp : p ∈ S) (hr : r ∈ S) (hpr : p ≠ r) : p ∈ N ∨ r ∈ N := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact hpr (h ⟨hp, hc.1⟩ ⟨hr, hc.2⟩)
 
 /-- **The positive half.**
@@ -111,7 +111,7 @@ theorem resolvesKnot_of_saturating [Fintype V] [DecidableEq V]
   -- everything of the four lists lies in `K`
   have hmemK : ∀ v : V, (v ∈ P₁ ∨ v ∈ P₂ ∨ v ∈ Q₁ ∨ v ∈ Q₂) → v ∈ K := by
     intro v hv; rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]; tauto
+    simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto
   have kP₁ : ∀ v ∈ P₁, v ∈ K := fun v hv => hmemK v (Or.inl hv)
   have kP₂ : ∀ v ∈ P₂, v ∈ K := fun v hv => hmemK v (Or.inr (Or.inl hv))
   have kQ₁ : ∀ v ∈ Q₁, v ∈ K := fun v hv => hmemK v (Or.inr (Or.inr (Or.inl hv)))
@@ -152,7 +152,7 @@ theorem resolvesKnot_of_saturating [Fintype V] [DecidableEq V]
     -- `V(Q₁) ∪ V(Q₂)`"* — there are exactly eight such edges, and each lies inside one of
     -- the four triangles.
     intro u hu w hw hadj
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hu hw
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hu hw
     have hfin : ∀ S : Set V, (S \ G.neighborSet f).Subsingleton → ∀ p r : V,
         p ∈ S → r ∈ S → p ≠ r → p ∈ K → r ∈ K →
         (p ∈ G.neighborSet f ∩ K ∨ r ∈ G.neighborSet f ∩ K) := by
@@ -500,11 +500,11 @@ theorem case1_saturating_dichotomy [Fintype V] [DecidableEq V]
     · by_cases h₂ : ∃ v ∈ P₂, G.Adj f v
       · exact resolvesKnot_of_saturating G P₁ P₂ Q₁ Q₂ a₁ b₁ a₂ b₂ x₁ y₁ x₂ y₂
           hknot hP₁ hP₂ hQ₁ hQ₂ hQ1len hQ2len K hK f hT₁ hT₂ hT₃ hT₄ h₁ h₂
-      · push_neg at h₂
+      · push Not at h₂
         exact absurd (false_of_saturating_anticomplete_to_P₂ G hG P₁ P₂ Q₁ Q₂
           a₁ b₁ a₂ b₂ x₁ y₁ x₂ y₂ hknot hP₁ hP₂ hQ₁ hQ₂ hQ1len hQ2len hoddP₂ K hK f hfK
           hT₂ hT₄ h₂) (by simp)
-    · push_neg at h₁
+    · push Not at h₁
       exact absurd (false_of_saturating_anticomplete_to_P₁ G hG P₁ P₂ Q₁ Q₂
         a₁ b₁ a₂ b₂ x₁ y₁ x₂ y₂ hknot hP₁ hP₂ hQ₁ hQ₂ hQ1len hQ2len hoddP₁ K hK f hfK
         hT₁ hT₃ h₁) (by simp)

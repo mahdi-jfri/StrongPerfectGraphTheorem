@@ -111,7 +111,7 @@ private theorem not_connectedSet_of_isolated {H : SimpleGraph W} {X : Set W} {a 
 private theorem exists_avoiding {W : Type*} [Fintype W] [DecidableEq W] (l : List W)
     (h : l.length < Fintype.card W) : ∃ q : W, q ∉ l := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : (Finset.univ : Finset W) ⊆ l.toFinset := fun a _ => List.mem_toFinset.mpr (hcon a)
   have h1 := Finset.card_le_card hsub
   rw [Finset.card_univ] at h1
@@ -141,11 +141,11 @@ private theorem key {G : SimpleGraph V} (hB : Berge G)
     intro h
     have hp : p ∈ (({x, y} : Set V)ᶜ) := by
       simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨hpx, hpy⟩
     have hq : q ∈ (({x, y} : Set V)ᶜ) := by
       simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
-      push_neg
+      push Not
       exact ⟨hqx, hqy⟩
     exact hnr (SimpleGraph.Reachable.map (valHom G _) (h ⟨p, hp⟩ ⟨q, hq⟩))
   -- `B = {x,y}` is not anticonnected: `x` has no `Gᶜ`-neighbour inside it
@@ -198,13 +198,13 @@ theorem admitsBalancedSkewPartition_of_not_connected
   -- "G is not connected": two vertices of `G` that are not joined by a walk
   obtain ⟨p₀, q₀, hpq⟩ : ∃ a b : V, ¬ G.Reachable a b := by
     rw [ConnectedSet, SimpleGraph.Preconnected] at hdisc
-    push_neg at hdisc
+    push Not at hdisc
     obtain ⟨a, b, hab⟩ := hdisc
     exact ⟨a.1, b.1, fun h => hab (SimpleGraph.Reachable.map (univHom G) h)⟩
   -- some vertex is outside the component of `u`
   obtain ⟨z, hz⟩ : ∃ z : V, ¬ G.Reachable u z := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hpq ((hcon p₀).symm.trans (hcon q₀))
   have hzu : z ≠ u := by
     intro h; rw [h] at hz; exact hz (SimpleGraph.Reachable.refl u)
@@ -215,7 +215,7 @@ theorem admitsBalancedSkewPartition_of_not_connected
     obtain ⟨w, hw, hwu, hwv⟩ := hcase1
     exact key hB u v huv w z hwu hwv hzu hzv (fun hr => hz (hw.trans hr))
   · -- the component of `u` is exactly `{u,v}`
-    push_neg at hcase1
+    push Not at hcase1
     by_cases hcase2 : ∃ x y : V, G.Adj x y ∧ x ≠ u ∧ x ≠ v ∧ y ≠ u ∧ y ≠ v
     · -- there is an edge `xy` away from `{u,v}`: use `({x,y}ᶜ, {x,y})` instead
       obtain ⟨x, y, hxy, hxu, hxv, hyu, hyv⟩ := hcase2
@@ -226,7 +226,7 @@ theorem admitsBalancedSkewPartition_of_not_connected
       intro hr
       exact hqv (hcase1 q hr hqu)
     · -- no edge avoids `{u,v}`, so every vertex outside `{u,v}` is isolated
-      push_neg at hcase2
+      push Not at hcase2
       obtain ⟨p, hp⟩ := exists_avoiding [u, v] (by simp; omega)
       obtain ⟨q, hq⟩ := exists_avoiding [u, v, p] (by simp; omega)
       simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hp hq

@@ -172,7 +172,7 @@ private theorem stepConnected_adjoin_crossed_path
               · exact Or.inr h
           obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hs, hm₁, hm₂⟩ :=
             hS.2.2.2.2 (X \ {r}) Y (Or.inl hOld)
-              (Set.disjoint_of_subset_left Set.diff_subset hdXY) hXd hYne
+              (Set.disjoint_of_subset_left Set.sdiff_subset hdXY) hXd hYne
           exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hs,
             hm₁.imp (fun h => h.1) (fun h => h.1), hm₂⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hXd
@@ -200,7 +200,7 @@ private theorem stepConnected_adjoin_crossed_path
               · exact Or.inr ⟨h, fun hzr => hQout r hrQ (hzr ▸ Or.inl (Or.inl hzA))⟩
           obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hs, hm₁, hm₂⟩ :=
             hS.2.2.2.2 X (Y \ {r}) (Or.inl hOld)
-              (Set.disjoint_of_subset_right Set.diff_subset hdXY) hXne hYd
+              (Set.disjoint_of_subset_right Set.sdiff_subset hdXY) hXne hYd
           exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hs, hm₁,
             hm₂.imp (fun h => h.1) (fun h => h.1)⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hYd
@@ -227,7 +227,7 @@ private theorem stepConnected_adjoin_crossed_path
               · exact Or.inr h
           obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hs, hm₁, hm₂⟩ :=
             hS.2.2.2.2 (X \ {v}) Y (Or.inr hOld)
-              (Set.disjoint_of_subset_left Set.diff_subset hdXY) hXd hYne
+              (Set.disjoint_of_subset_left Set.sdiff_subset hdXY) hXd hYne
           exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hs,
             hm₁.imp (fun h => h.1) (fun h => h.1), hm₂⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hXd
@@ -255,7 +255,7 @@ private theorem stepConnected_adjoin_crossed_path
               · exact Or.inr ⟨h, fun hzv => hQout v hvQ (hzv ▸ Or.inl (Or.inr hzB))⟩
           obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hs, hm₁, hm₂⟩ :=
             hS.2.2.2.2 X (Y \ {v}) (Or.inr hOld)
-              (Set.disjoint_of_subset_right Set.diff_subset hdXY) hXne hYd
+              (Set.disjoint_of_subset_right Set.sdiff_subset hdXY) hXne hYd
           exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hs, hm₁,
             hm₂.imp (fun h => h.1) (fun h => h.1)⟩
         · rw [Set.not_nonempty_iff_eq_empty] at hYd

@@ -285,7 +285,7 @@ theorem eq_end_of_adj_star (h : Context G m J n H K φ N F P p₁ p₂ c q) (hcq
     x = v₁ ∨ x = v₂ := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hqlen := branch_two_le_length h
   have hq0 : q[0]'(by omega) = v₁ := by
     have hh := hqe.2.1

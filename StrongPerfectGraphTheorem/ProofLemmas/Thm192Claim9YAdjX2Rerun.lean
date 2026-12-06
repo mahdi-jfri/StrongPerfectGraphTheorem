@@ -307,7 +307,7 @@ private theorem interludeChoice {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ 
       z, x 1, u, v, List.mem_cons_self, List.mem_cons_of_mem _ hx1P,
       List.mem_cons_of_mem _ huP, List.mem_cons_of_mem _ hvP,
       hedgeZ (x 1) (Or.inr rfl), hedge, hzu, hzv, h1u, h1v⟩
-  · push_neg at hc0
+  · push Not at hc0
     exact ⟨⟨hhole, hlen6⟩, ⟨hY0ne, hY0anti, hdisj⟩,
       z, x 0, u, v, List.mem_cons_self, List.mem_cons_of_mem _ hx0P,
       List.mem_cons_of_mem _ huP, List.mem_cons_of_mem _ hvP,
@@ -421,7 +421,7 @@ private theorem interludeF {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set
   have htake1 : R.take 1 = [x 2] := by
     rw [List.take_one, hR.2.1]; rfl
   have htake2 : R.take 2 = [x 2, f] := by
-    rw [show (2 : ℕ) = 1 + 1 from rfl, List.take_succ, htake1,
+    rw [show (2 : ℕ) = 1 + 1 from rfl, List.take_add_one, htake1,
       List.getElem?_eq_getElem (show 1 < R.length by omega)]
     rfl
   have hmem1 : ∀ a : V, a ∈ R.drop 1 ↔ (a ∈ R ∧ a ≠ x 2) := by
@@ -561,24 +561,24 @@ private theorem interludeUnique {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ 
         · exfalso
           have heq : A \ {v} = A :=
             Thm192Claim9NotAdjX2.claim9_of_not_x2_adj_y G hG z A₀ hframe x hws Y hHyp ih y hyY hyz hY0 A hA hAmin hcex h2y
-              (A \ {v}) Set.diff_subset hconn h0 h1 h2
+              (A \ {v}) Set.sdiff_subset hconn h0 h1 h2
           have hvv : v ∈ A \ {v} := by rw [heq]; exact hvA
           exact hvv.2 rfl
-        · push_neg at h2
+        · push Not at h2
           obtain ⟨a, haA, hadj⟩ := hA.2.2.2.2.1
           have hav : a = v := by
             by_contra hne
             exact h2 a ⟨haA, by simpa using hne⟩ hadj
           exact Or.inr (Or.inr ⟨hav ▸ hadj, fun b hbA hbadj => by
             by_contra hne; exact h2 b ⟨hbA, by simpa using hne⟩ hbadj⟩)
-      · push_neg at h1
+      · push Not at h1
         obtain ⟨a, haA, hadj⟩ := hA.2.2.2.1
         have hav : a = v := by
           by_contra hne
           exact h1 a ⟨haA, by simpa using hne⟩ hadj
         exact Or.inr (Or.inl ⟨hav ▸ hadj, fun b hbA hbadj => by
           by_contra hne; exact h1 b ⟨hbA, by simpa using hne⟩ hbadj⟩)
-    · push_neg at h0
+    · push Not at h0
       obtain ⟨a, haA, hadj⟩ := hA.2.2.1
       have hav : a = v := by
         by_contra hne

@@ -198,7 +198,7 @@ theorem uniqueNeighbourContradiction (G : SimpleGraph V) (hG : InF7 G) (z : V) (
   rintro Y₀ hsub hyY₀ hanti ⟨v, hvY₀, hv2⟩
   by_contra hneq
   have hcard0 : Y₀.ncard < Y.ncard :=
-    Set.ncard_lt_ncard (HasSubset.Subset.ssubset_of_ne hsub hneq) (Set.toFinite Y)
+    Set.ncard_lt_ncard (LE.le.ssubset_of_ne hsub hneq) (Set.toFinite Y)
   have hx2c : ¬ VertexComplete G (x 2) Y₀ := fun hc => hv2 (hc v hvY₀).symm
   obtain ⟨c, hcA, d, hdA, hcd, hcY, hdY⟩ :=
     Thm192Claim9YAdjX2TwoComplete.two_complete_in_A G hG z A₀ hframe x hws Y hHyp ih y A hA

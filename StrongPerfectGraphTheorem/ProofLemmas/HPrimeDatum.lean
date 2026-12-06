@@ -162,32 +162,36 @@ theorem exists_hprime_datum {H : SimpleGraph W} {P Q R : List W} {i j : ℕ}
       else if ∃ (k : ℕ) (h : k < Q.length), j < k ∧ k < Q.length - 1 ∧ Q[k]'h = x then 5
       else 0, ?_, ?_, ?_, ?_, ?_, ?_⟩
     -- the two "wrong list" refutations, and the two "wrong index range" ones
-    · intro x hx; dsimp only; rw [if_pos hx]
+    · intro x hx; dsimp only; rw [ite_eq_left hx]
     · intro k h h1 h2
       dsimp only
-      rw [if_neg (fun hc => (hRint _ hc).1 (List.getElem_mem h)), if_pos ⟨k, h, h1, h2, rfl⟩]
+      rw [ite_eq_right (fun hc => (hRint _ hc).1 (List.getElem_mem h)), ite_eq_left ⟨k, h, h1, h2, rfl⟩]
     · intro k h h1
       dsimp only
-      rw [if_neg (fun hc => (hRint _ hc).1 (List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
-        if_pos ⟨k, h, h1, rfl⟩]
+      rw [ite_eq_right (fun hc => (hRint _ hc).1 (List.getElem_mem h)),
+        ite_eq_right (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
+        ite_eq_left ⟨k, h, h1, rfl⟩]
     · intro k h h1
       dsimp only
-      rw [if_neg (fun hc => (hRint _ hc).2 (List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', -, -, hc⟩
-                   exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', -, hc⟩
-                   exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
-        if_pos ⟨k, h, h1, rfl⟩]
+      rw [ite_eq_right (fun hc => (hRint _ hc).2 (List.getElem_mem h)),
+        ite_eq_right (by
+          rintro ⟨k', h', -, -, hc⟩
+          exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
+        ite_eq_right (by
+          rintro ⟨k', h', -, hc⟩
+          exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
+        ite_eq_left ⟨k, h, h1, rfl⟩]
     · intro k h h1 h2
       dsimp only
-      rw [if_neg (fun hc => (hRint _ hc).2 (List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', -, -, hc⟩
-                   exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', -, hc⟩
-                   exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
-        if_neg (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
-        if_pos ⟨k, h, h1, h2, rfl⟩]
+      rw [ite_eq_right (fun hc => (hRint _ hc).2 (List.getElem_mem h)),
+        ite_eq_right (by
+          rintro ⟨k', h', -, -, hc⟩
+          exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
+        ite_eq_right (by
+          rintro ⟨k', h', -, hc⟩
+          exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem h)),
+        ite_eq_right (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
+        ite_eq_left ⟨k, h, h1, h2, rfl⟩]
     · intro u
       have hnP : ∀ (a : ℕ) (ha : a < P.length), (P[a]'ha) ∉ trackInterior R :=
         fun a ha hc => (hRint _ hc).1 (List.getElem_mem ha)
@@ -195,34 +199,42 @@ theorem exists_hprime_datum {H : SimpleGraph W} {P Q R : List W} {i j : ℕ}
         fun a ha hc => (hRint _ hc).2 (List.getElem_mem ha)
       fin_cases u <;>
         simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, hι0, hι1, hι2, hι3]
-      · rw [if_neg (hnP i hiP),
-          if_neg (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', ha, hc⟩; have := hPinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', -, hc⟩
-                     exact hPQ _ (List.getElem_mem hiP) (hc ▸ List.getElem_mem h')),
-          if_neg (by rintro ⟨k', h', -, -, hc⟩
-                     exact hPQ _ (List.getElem_mem hiP) (hc ▸ List.getElem_mem h'))]
-      · rw [if_neg (hnQ j hjQ),
-          if_neg (by rintro ⟨k', h', -, -, hc⟩
-                     exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hjQ)),
-          if_neg (by rintro ⟨k', h', -, hc⟩
-                     exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hjQ)),
-          if_neg (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', ha, hb, hc⟩; have := hQinj _ _ _ _ hc; omega)]
-      · rw [if_neg (hnP (P.length - 1) hPlen),
-          if_neg (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', ha, hc⟩; have := hPinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', -, hc⟩
-                     exact hPQ _ (List.getElem_mem hPlen) (hc ▸ List.getElem_mem h')),
-          if_neg (by rintro ⟨k', h', -, -, hc⟩
-                     exact hPQ _ (List.getElem_mem hPlen) (hc ▸ List.getElem_mem h'))]
-      · rw [if_neg (hnQ (Q.length - 1) hQlen),
-          if_neg (by rintro ⟨k', h', -, -, hc⟩
-                     exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hQlen)),
-          if_neg (by rintro ⟨k', h', -, hc⟩
-                     exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hQlen)),
-          if_neg (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
-          if_neg (by rintro ⟨k', h', ha, hb, hc⟩; have := hQinj _ _ _ _ hc; omega)]
+      · rw [ite_eq_right (hnP i hiP),
+          ite_eq_right (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
+          ite_eq_right (by rintro ⟨k', h', ha, hc⟩; have := hPinj _ _ _ _ hc; omega),
+          ite_eq_right (by
+            rintro ⟨k', h', -, hc⟩
+            exact hPQ _ (List.getElem_mem hiP) (hc ▸ List.getElem_mem h')),
+          ite_eq_right (by
+            rintro ⟨k', h', -, -, hc⟩
+            exact hPQ _ (List.getElem_mem hiP) (hc ▸ List.getElem_mem h'))]
+      · rw [ite_eq_right (hnQ j hjQ),
+          ite_eq_right (by
+            rintro ⟨k', h', -, -, hc⟩
+            exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hjQ)),
+          ite_eq_right (by
+            rintro ⟨k', h', -, hc⟩
+            exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hjQ)),
+          ite_eq_right (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
+          ite_eq_right (by rintro ⟨k', h', ha, hb, hc⟩; have := hQinj _ _ _ _ hc; omega)]
+      · rw [ite_eq_right (hnP (P.length - 1) hPlen),
+          ite_eq_right (by rintro ⟨k', h', ha, hb, hc⟩; have := hPinj _ _ _ _ hc; omega),
+          ite_eq_right (by rintro ⟨k', h', ha, hc⟩; have := hPinj _ _ _ _ hc; omega),
+          ite_eq_right (by
+            rintro ⟨k', h', -, hc⟩
+            exact hPQ _ (List.getElem_mem hPlen) (hc ▸ List.getElem_mem h')),
+          ite_eq_right (by
+            rintro ⟨k', h', -, -, hc⟩
+            exact hPQ _ (List.getElem_mem hPlen) (hc ▸ List.getElem_mem h'))]
+      · rw [ite_eq_right (hnQ (Q.length - 1) hQlen),
+          ite_eq_right (by
+            rintro ⟨k', h', -, -, hc⟩
+            exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hQlen)),
+          ite_eq_right (by
+            rintro ⟨k', h', -, hc⟩
+            exact hPQ _ (List.getElem_mem h') (hc ▸ List.getElem_mem hQlen)),
+          ite_eq_right (by rintro ⟨k', h', ha, hc⟩; have := hQinj _ _ _ _ hc; omega),
+          ite_eq_right (by rintro ⟨k', h', ha, hb, hc⟩; have := hQinj _ _ _ _ hc; omega)]
   -- interiors carry their zone code
   have hint0 : ∀ u v : Fin 4, u < v →
       ∀ x ∈ trackInterior (T u v), zid x = code u v ∧ code u v ≠ 0 := by

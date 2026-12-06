@@ -167,9 +167,9 @@ private theorem strip_antistrip_cross {G : SimpleGraph V}
   simp only [stripVertices, leftPart, middlePart, rightPart] at hu hv hmid ⊢
   have hz : Z = ∅ := hmid
   subst Z
-  simp only [Set.union_empty, Set.mem_union, Set.notMem_empty, if_pos, if_neg] at hv
+  simp only [Set.union_empty, Set.mem_union, Set.notMem_empty, ite_eq_left, ite_eq_right] at hv
   rcases hpc with hp | hc
-  · simp only [if_pos hp]
+  · simp only [ite_eq_left hp]
     simp only [ParallelStripAntistrip] at hp
     rcases hu with (huA | huB) | huC <;> rcases hv with hvX | hvY
     · exact Or.inl ⟨huA, hvX⟩
@@ -182,7 +182,7 @@ private theorem strip_antistrip_cross {G : SimpleGraph V}
       intro hp
       exact StrongPerfectGraphTheorem.ProofLemmas.StriationCompl.not_parallel_and_coParallel
         hS hT ⟨hp, hc⟩
-    simp only [if_neg hnp]
+    simp only [ite_eq_right hnp]
     simp only [CoParallel, reverseStrip, ParallelStripAntistrip] at hc
     rcases hu with (huA | huB) | huC <;> rcases hv with hvX | hvY
     · exact absurd hadj.symm (hc.2.2 v hvX u (Or.inl huA))
@@ -255,18 +255,18 @@ theorem proper2Join_of_side
     rcases Set.mem_iUnion.mp hv with ⟨j, hvj⟩
     apply hTY j
     by_cases hp : ParallelStripAntistrip G (S i) (T j)
-    · rw [if_pos hp] at hvj
+    · rw [ite_eq_left hp] at hvj
       exact left_subset_stripVertices _ hvj
-    · rw [if_neg hp] at hvj
+    · rw [ite_eq_right hp] at hvj
       exact right_subset_stripVertices _ hvj
   have hB₂Y : B₂ ⊆ Y := by
     intro v hv
     rcases Set.mem_iUnion.mp hv with ⟨j, hvj⟩
     apply hTY j
     by_cases hp : ParallelStripAntistrip G (S i) (T j)
-    · rw [if_pos hp] at hvj
+    · rw [ite_eq_left hp] at hvj
       exact right_subset_stripVertices _ hvj
-    · rw [if_neg hp] at hvj
+    · rw [ite_eq_right hp] at hvj
       exact left_subset_stripVertices _ hvj
   have hA₁ne : A₁.Nonempty := left_nonempty (hS i)
   have hB₁ne : B₁.Nonempty := right_nonempty (hS i)
@@ -276,12 +276,12 @@ theorem proper2Join_of_side
   obtain ⟨y₀, hy₀⟩ := right_nonempty (hT j₀)
   have hA₂ne : A₂.Nonempty := by
     by_cases hp : ParallelStripAntistrip G (S i) (T j₀)
-    · exact ⟨x₀, Set.mem_iUnion.mpr ⟨j₀, by rw [if_pos hp]; exact hx₀⟩⟩
-    · exact ⟨y₀, Set.mem_iUnion.mpr ⟨j₀, by rw [if_neg hp]; exact hy₀⟩⟩
+    · exact ⟨x₀, Set.mem_iUnion.mpr ⟨j₀, by rw [ite_eq_left hp]; exact hx₀⟩⟩
+    · exact ⟨y₀, Set.mem_iUnion.mpr ⟨j₀, by rw [ite_eq_right hp]; exact hy₀⟩⟩
   have hB₂ne : B₂.Nonempty := by
     by_cases hp : ParallelStripAntistrip G (S i) (T j₀)
-    · exact ⟨y₀, Set.mem_iUnion.mpr ⟨j₀, by rw [if_pos hp]; exact hy₀⟩⟩
-    · exact ⟨x₀, Set.mem_iUnion.mpr ⟨j₀, by rw [if_neg hp]; exact hx₀⟩⟩
+    · exact ⟨y₀, Set.mem_iUnion.mpr ⟨j₀, by rw [ite_eq_left hp]; exact hy₀⟩⟩
+    · exact ⟨x₀, Set.mem_iUnion.mpr ⟨j₀, by rw [ite_eq_right hp]; exact hx₀⟩⟩
   have hA₂B₂ : Disjoint A₂ B₂ := by
     refine Set.disjoint_left.mpr ?_
     intro v hvA hvB
@@ -290,20 +290,20 @@ theorem proper2Join_of_side
     by_cases hjk : j = k
     · subst k
       by_cases hp : ParallelStripAntistrip G (S i) (T j)
-      · rw [if_pos hp] at hvAj hvBk
+      · rw [ite_eq_left hp] at hvAj hvBk
         exact Set.disjoint_left.mp (left_right_disjoint (hT j)) hvAj hvBk
-      · rw [if_neg hp] at hvAj hvBk
+      · rw [ite_eq_right hp] at hvAj hvBk
         exact Set.disjoint_left.mp (left_right_disjoint (hT j)) hvBk hvAj
     · apply Set.disjoint_left.mp (hTT j k hjk)
       · by_cases hp : ParallelStripAntistrip G (S i) (T j)
-        · rw [if_pos hp] at hvAj
+        · rw [ite_eq_left hp] at hvAj
           exact left_subset_stripVertices _ hvAj
-        · rw [if_neg hp] at hvAj
+        · rw [ite_eq_right hp] at hvAj
           exact right_subset_stripVertices _ hvAj
       · by_cases hp : ParallelStripAntistrip G (S i) (T k)
-        · rw [if_pos hp] at hvBk
+        · rw [ite_eq_left hp] at hvBk
           exact right_subset_stripVertices _ hvBk
-        · rw [if_neg hp] at hvBk
+        · rw [ite_eq_right hp] at hvBk
           exact left_subset_stripVertices _ hvBk
   have hA₁B₁ : Disjoint A₁ B₁ := left_right_disjoint (hS i)
   have hcross : ∀ u ∈ X, ∀ v ∈ Y,
@@ -328,12 +328,12 @@ theorem proper2Join_of_side
             rcases strip_antistrip_cross (hS i) (hT j) (hpc i j) (hmid j) huS hvTj hadj with h | h
             · refine Or.inl ⟨h.1, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
               by_cases hp : ParallelStripAntistrip G (S i) (T j)
-              · simpa only [if_pos hp] using h.2
-              · simpa only [if_neg hp] using h.2
+              · simpa only [ite_eq_left hp] using h.2
+              · simpa only [ite_eq_right hp] using h.2
             · refine Or.inr ⟨h.1, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
               by_cases hp : ParallelStripAntistrip G (S i) (T j)
-              · simpa only [if_pos hp] using h.2
-              · simpa only [if_neg hp] using h.2
+              · simpa only [ite_eq_left hp] using h.2
+              · simpa only [ite_eq_right hp] using h.2
         · have hvM : v ∈ M := by rw [hpart]; exact hvL
           obtain ⟨D, hD, hvD⟩ := ComponentsOfSetBasics.exists_isComponent_mem G M hvM
           obtain ⟨k, hDsub⟩ := hassign D hD
@@ -359,16 +359,16 @@ theorem proper2Join_of_side
     · rintro (⟨huA, hvA⟩ | ⟨huB, hvB⟩)
       · rcases Set.mem_iUnion.mp hvA with ⟨j, hvj⟩
         by_cases hp : ParallelStripAntistrip G (S i) (T j)
-        · rw [if_pos hp] at hvj
+        · rw [ite_eq_left hp] at hvj
           exact hp.1.1 u huA v (Set.mem_union_left _ hvj)
-        · rw [if_neg hp] at hvj
+        · rw [ite_eq_right hp] at hvj
           have hc := (hpc i j).resolve_left hp
           exact hc.1.1 u huA v (Set.mem_union_left _ hvj)
       · rcases Set.mem_iUnion.mp hvB with ⟨j, hvj⟩
         by_cases hp : ParallelStripAntistrip G (S i) (T j)
-        · rw [if_pos hp] at hvj
+        · rw [ite_eq_left hp] at hvj
           exact hp.1.2 u huB v (Set.mem_union_left _ hvj)
-        · rw [if_neg hp] at hvj
+        · rw [ite_eq_right hp] at hvj
           have hc := (hpc i j).resolve_left hp
           exact hc.1.2 u huB v (Set.mem_union_left _ hvj)
   have hcompX : ∀ D : Set V, IsComponent G X D →
@@ -428,10 +428,10 @@ theorem proper2Join_of_side
       have hyD : y ∈ D := component_add_adjacent hD htD (hTY k (right_subset_stripVertices _ hy))
         (hTcomplete hjk t htT y (right_subset_stripVertices _ hy))
       by_cases hp : ParallelStripAntistrip G (S i) (T k)
-      · exact ⟨⟨x, hxD, Set.mem_iUnion.mpr ⟨k, by rw [if_pos hp]; exact hx⟩⟩,
-          ⟨y, hyD, Set.mem_iUnion.mpr ⟨k, by rw [if_pos hp]; exact hy⟩⟩⟩
-      · exact ⟨⟨y, hyD, Set.mem_iUnion.mpr ⟨k, by rw [if_neg hp]; exact hy⟩⟩,
-          ⟨x, hxD, Set.mem_iUnion.mpr ⟨k, by rw [if_neg hp]; exact hx⟩⟩⟩
+      · exact ⟨⟨x, hxD, Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_left hp]; exact hx⟩⟩,
+          ⟨y, hyD, Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_left hp]; exact hy⟩⟩⟩
+      · exact ⟨⟨y, hyD, Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_right hp]; exact hy⟩⟩,
+          ⟨x, hxD, Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_right hp]; exact hx⟩⟩⟩
     have fromS : ∀ {k : Fin m} {w : V}, k ≠ i → w ∈ D →
         w ∈ stripVertices (S k) →
         ∃ j : Fin n, ∃ t ∈ D, t ∈ stripVertices (T j) := by
@@ -602,15 +602,15 @@ theorem proper2Join_of_side
     obtain ⟨x, hxT, hxA⟩ : ∃ x, x ∈ stripVertices (T j) ∧ x ∈ A₂ := by
       by_cases hpj : ParallelStripAntistrip G (S i) (T j)
       · exact ⟨xL, left_subset_stripVertices _ hxL,
-          Set.mem_iUnion.mpr ⟨j, by rw [if_pos hpj]; exact hxL⟩⟩
+          Set.mem_iUnion.mpr ⟨j, by rw [ite_eq_left hpj]; exact hxL⟩⟩
       · exact ⟨xR, right_subset_stripVertices _ hxR,
-          Set.mem_iUnion.mpr ⟨j, by rw [if_neg hpj]; exact hxR⟩⟩
+          Set.mem_iUnion.mpr ⟨j, by rw [ite_eq_right hpj]; exact hxR⟩⟩
     obtain ⟨y, hyT, hyA⟩ : ∃ y, y ∈ stripVertices (T k) ∧ y ∈ A₂ := by
       by_cases hpk : ParallelStripAntistrip G (S i) (T k)
       · exact ⟨yL, left_subset_stripVertices _ hyL,
-          Set.mem_iUnion.mpr ⟨k, by rw [if_pos hpk]; exact hyL⟩⟩
+          Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_left hpk]; exact hyL⟩⟩
       · exact ⟨yR, right_subset_stripVertices _ hyR,
-          Set.mem_iUnion.mpr ⟨k, by rw [if_neg hpk]; exact hyR⟩⟩
+          Set.mem_iUnion.mpr ⟨k, by rw [ite_eq_right hpk]; exact hyR⟩⟩
     have hxa : x = a := by rw [haeq] at hxA; exact hxA
     have hya : y = a := by rw [haeq] at hyA; exact hyA
     subst x; subst y

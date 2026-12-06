@@ -168,18 +168,18 @@ theorem isProperHomogeneousPair_compl {A B : Set V} (h : IsProperHomogeneousPair
   refine ⟨hdisj, hAne, hBne, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have e1 : {v : V | VertexComplete Gᶜ v A}
         = {v : V | v ∉ A ∧ VertexAnticomplete G v A} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVC A v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVC A v
     have e2 : {v : V | v ∉ A ∧ VertexAnticomplete Gᶜ v A}
         = {v : V | VertexComplete G v A} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVA2 A v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVA2 A v
     rw [e1, e2, Set.union_comm]
     exact hUA
   · have e1 : {v : V | VertexComplete Gᶜ v B}
         = {v : V | v ∉ B ∧ VertexAnticomplete G v B} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVC B v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVC B v
     have e2 : {v : V | v ∉ B ∧ VertexAnticomplete Gᶜ v B}
         = {v : V | VertexComplete G v B} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVA2 B v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVA2 B v
     rw [e1, e2, Set.union_comm]
     exact hUB
   · obtain ⟨w, hwA, hwB⟩ := h22

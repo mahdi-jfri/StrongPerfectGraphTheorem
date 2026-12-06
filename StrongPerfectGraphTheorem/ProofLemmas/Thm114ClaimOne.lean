@@ -133,7 +133,7 @@ theorem thm114_claim_one {G : SimpleGraph V} (hG : Berge G)
   have hP0 : IsPathFrom G (P.drop 1) (P[1]'(by omega)) b₀ := by
     refine ⟨PathBasics.isPathList_drop hP.1 (by omega), ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem (by omega)]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hP.2.2
   have hPzero : P[0]'(by omega) = q := PathBasics.getElem_zero_of_head? hP.2.1 (by omega)
   have hqP0 : q ∉ P.drop 1 := by
@@ -163,7 +163,7 @@ theorem thm114_claim_one {G : SimpleGraph V} (hG : Berge G)
   have hP2 : IsPathFrom G (R₂.drop i₂) (R₂[i₂]'hi₂) b₂ := by
     refine ⟨PathBasics.isPathList_drop hR₂.1.1 hi₂, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hi₂]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hR₂.1.2.2
   have hP2sub : ∀ x ∈ R₂.drop i₂, x ∈ R₂ := fun x hx => List.mem_of_mem_drop hx
   have hqP2nbr : ∃ x ∈ R₂.drop i₂, G.Adj q x := by

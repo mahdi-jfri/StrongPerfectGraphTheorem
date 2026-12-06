@@ -56,7 +56,7 @@ theorem incidence_dictionary (hJ : IsKConnected J 3) (hSN : IsJStripSystem G J S
       rw [heq]
       exact heinc.2
     have hxK := (phi e).2
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hxK
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hxK
     obtain ⟨v, w, hvw, hx⟩ := hxK
     by_cases huv : u = v
     · subst v
@@ -84,10 +84,10 @@ theorem fork_incident_nontrivial (hSN : IsJStripSystem G J S N)
   have hsEq : s = r u v := Option.some_injective _ (hs.symm.trans (h.path u v huv).2.1)
   have htEq : t = r u w := Option.some_injective _ (ht.symm.trans (h.path u w huw).2.1)
   have hsK : s ∈ ⋃ (a : U) (b : U) (_ : J.Adj a b), {x | x ∈ R a b} := by
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hsEq.symm ▸ h.head_mem huv⟩
   have htK : t ∈ ⋃ (a : U) (b : U) (_ : J.Adj a b), {x | x ∈ R a b} := by
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, w, huw, htEq.symm ▸ h.head_mem huw⟩
   let e := phi.symm ⟨s, hsK⟩
   let f := phi.symm ⟨t, htK⟩

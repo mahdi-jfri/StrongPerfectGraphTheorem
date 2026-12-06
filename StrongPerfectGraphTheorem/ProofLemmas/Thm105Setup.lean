@@ -131,14 +131,14 @@ theorem triangleCompleteCount_replace_left (G : SimpleGraph V) (a₀ a₁ a₂ f
     Matrix.cons_val_two, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   have hnot : a₀ ∉ ({a₁, a₂} : Set V) ∩ {x : V | VertexComplete G x Y} := by
     simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.mem_setOf_eq, not_and_or]
+      Set.mem_ofPred_eq, not_and_or]
     exact Or.inl (by push Not; exact ⟨ha₀a₁, ha₀a₂⟩)
   have hold :
       ({a₀, a₁, a₂} : Set V) ∩ {x : V | VertexComplete G x Y} =
         insert a₀ (({a₁, a₂} : Set V) ∩ {x : V | VertexComplete G x Y}) := by
     ext x
     simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     constructor
     · rintro ⟨rfl | hx, hc⟩
       · exact Or.inl rfl
@@ -151,7 +151,7 @@ theorem triangleCompleteCount_replace_left (G : SimpleGraph V) (a₀ a₁ a₂ f
         ({a₁, a₂} : Set V) ∩ {x : V | VertexComplete G x Y} := by
     ext x
     simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     constructor
     · rintro ⟨rfl | hx, hc⟩
       · exact False.elim (hf hc)

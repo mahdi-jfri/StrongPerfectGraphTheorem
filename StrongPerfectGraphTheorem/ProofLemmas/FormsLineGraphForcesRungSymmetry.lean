@@ -154,9 +154,9 @@ theorem rung_end_unique {U W : Type*} [Fintype U] [Fintype W]
     StripSystemBasics.Nuv_complete hSN huv hux (Ne.symm hxv) z ⟨hzN, hzS⟩ sx ⟨hsxN, hsxS⟩
   -- the three vertices lie in `K`
   have hswK : sw ∈ ⋃ (a : U) (b : U) (_ : J.Adj a b), {q : V | q ∈ R a b} := by
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨u, w, huw, hswMem⟩
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨u, w, huw, hswMem⟩
   have hsxK : sx ∈ ⋃ (a : U) (b : U) (_ : J.Adj a b), {q : V | q ∈ R a b} := by
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨u, x, hux, hsxMem⟩
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨u, x, hux, hsxMem⟩
   -- `φ` sends `E u w` to `sw` and `E u x` to `sx`
   have hEw : (↑(φ ⟨E u w, hEedge u w huw⟩) : V) = sw := hEnd u w huw _ sw tw hpw
   have hEx : (↑(φ ⟨E u x, hEedge u x hux⟩) : V) = sx := hEnd u x hux _ sx tx hpx
@@ -249,12 +249,12 @@ theorem rung_ends_swap {U W : Type*} [Fintype U] [Fintype W]
   constructor
   · -- `t'`, the `u`-end of `R v u`, lies in `K ∩ N_u ∩ S_{uv}`
     refine rung_end_unique G J hJ S N hSN H R hForms u v huv t' ?_ ?_ ?_ s t hst
-    · simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨v, u, huv.symm, ht'Mem⟩
+    · simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨v, u, huv.symm, ht'Mem⟩
     · exact (hNu' t' ht'Mem).mpr ht₁.symm
     · rw [← hSvu]; exact hSsub' t' ht'Mem
   · -- `t`, the `v`-end of `R u v`, lies in `K ∩ N_v ∩ S_{vu}`
     exact (rung_end_unique G J hJ S N hSN H R hForms v u huv.symm t
-      (by simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨u, v, huv, htMem⟩)
+      (by simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨u, v, huv, htMem⟩)
       ((hNv t htMem).mpr ht₀.symm)
       (by rw [hSvu]; exact hSsub t htMem) s' t' hst').symm
 
@@ -274,7 +274,7 @@ theorem strip_inter_eq_union {U W : Type*} [Fintype U] [Fintype W]
   ext z
   constructor
   · rintro ⟨hzK, hzS⟩
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hzK
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hzK
     obtain ⟨a, b, hab, hzab⟩ := hzK
     obtain ⟨-, -, -, hp, hSsub, -, -⟩ := hForms.1 a b hab
     have hzSab : z ∈ S a b := hSsub z hzab
@@ -284,10 +284,10 @@ theorem strip_inter_eq_union {U W : Type*} [Fintype U] [Fintype W]
     · exact Or.inr (by rw [h1, h2]; exact hzab)
   · rintro (hz | hz)
     · obtain ⟨-, -, -, -, hSsub, -, -⟩ := hForms.1 u v huv
-      exact ⟨by simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨u, v, huv, hz⟩,
+      exact ⟨by simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨u, v, huv, hz⟩,
         hSsub z hz⟩
     · obtain ⟨-, -, -, -, hSsub, -, -⟩ := hForms.1 v u huv.symm
-      exact ⟨by simp only [Set.mem_iUnion, Set.mem_setOf_eq]; exact ⟨v, u, huv.symm, hz⟩,
+      exact ⟨by simp only [Set.mem_iUnion, Set.mem_ofPred_eq]; exact ⟨v, u, huv.symm, hz⟩,
         by rw [← hSvu]; exact hSsub z hz⟩
 
 /-- Two induced paths with the same ordered ends and the same vertex set have the same order. -/
@@ -304,7 +304,7 @@ private theorem path_eq_of_same_vertices {G : SimpleGraph V} {p q : List V} {a b
   apply List.ext_getElem hlen
   intro i hip hiq
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
       rcases i with _ | i
       · have hp0 := PathBasics.getElem_zero_of_head? hp.2.1 (by omega : 0 < p.length)
         have hq0 := PathBasics.getElem_zero_of_head? hq.2.1 (by omega : 0 < q.length)
@@ -393,7 +393,7 @@ theorem formsLineGraph_forces_rung_symmetry {U W : Type*} [Fintype U] [Fintype W
   have hsame : R u v = (R v u).reverse := by
     apply path_eq_of_same_vertices hp hqrev
     intro x
-    simpa only [List.mem_reverse, Set.mem_setOf_eq] using (Set.ext_iff.mp hsets x)
+    simpa only [List.mem_reverse, Set.mem_ofPred_eq] using (Set.ext_iff.mp hsets x)
   simpa using (congrArg List.reverse hsame).symm
 
 /-- The membership form of the same fact, as carried by the four statements of

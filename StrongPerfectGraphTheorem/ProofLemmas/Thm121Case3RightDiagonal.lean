@@ -192,7 +192,7 @@ theorem nbr_in_R2 {V : Type*} [Fintype V] [DecidableEq V]
     ∃ y ∈ R₂, G.Adj v y := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hvABC : v ∉ A ∪ B ∪ C := fun h => hv (Set.mem_union_right _ h)
   have hvR0 : v ∉ R₀ := fun h => hv (Set.mem_union_left _ h)
   obtain ⟨hr1, hr2, hdis, hedge⟩ := id hstep
@@ -217,7 +217,7 @@ theorem nbr_in_R2 {V : Type*} [Fintype V] [DecidableEq V]
   have hmemK : ∀ y : V, y ∈ K ↔ (y ∈ R₁ ∨ y ∈ R₀ ∨ y ∈ R₂) := by
     intro y
     rw [hK, hRR0, hRR1, hRR2]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     tauto
   have hvK : v ∉ K := by
     rw [hmemK]
@@ -341,12 +341,12 @@ private theorem adj_b1_b2 {V : Type*} [Fintype V] [DecidableEq V]
   have hp2 : IsPathFrom G (R₁.drop m1) (R₁[m1]'hm1lt) b₁ := by
     refine ⟨PathBasics.isPathList_drop hr1.1.1 hm1lt, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hm1lt]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hr1.1.2.2
   have hp3 : IsPathFrom G (R₂.drop m2) (R₂[m2]'hm2lt) b₂ := by
     refine ⟨PathBasics.isPathList_drop hr2.1.1 hm2lt, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hm2lt]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hr2.1.2.2
   -- the link data
   have hlink : VertexCanBeLinkedOntoTriangle G v b₀ b₁ b₂ := by
@@ -450,7 +450,7 @@ private theorem enlarged_contradiction {V : Type*} [Fintype V] [DecidableEq V]
   have hstretch : IsPathFrom G (R₁.drop m1) (R₁[m1]'hm1lt) b₁ := by
     refine ⟨PathBasics.isPathList_drop hr1.1.1 hm1lt, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hm1lt]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hr1.1.2.2
   have hadjstretch : ∀ y ∈ R₁.drop m1, (G.Adj v y ↔ y = R₁[m1]'hm1lt) := by
     intro y hy
@@ -562,7 +562,7 @@ private theorem enlarged_contradiction {V : Type*} [Fintype V] [DecidableEq V]
                 · exact Or.inr h
             obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hst, h1, h2⟩ :=
               hS.2.2.2.2 (X \ {v}) Y (Or.inl hXA)
-                (Set.disjoint_of_subset_left Set.diff_subset hdXY) hX' hYne
+                (Set.disjoint_of_subset_left Set.sdiff_subset hdXY) hX' hYne
             exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hst, h1.imp (fun h => h.1) (fun h => h.1), h2⟩
           · rw [Set.not_nonempty_iff_eq_empty] at hX'
             have ha₂Y : a₂ ∈ Y := by
@@ -596,7 +596,7 @@ private theorem enlarged_contradiction {V : Type*} [Fintype V] [DecidableEq V]
                 · exact Or.inr ⟨h, fun hzv => hva (hzv ▸ hz)⟩
             obtain ⟨c₁, P₁, d₁, c₂, P₂, d₂, hst, h1, h2⟩ :=
               hS.2.2.2.2 X (Y \ {v}) (Or.inl hYA)
-                (Set.disjoint_of_subset_right Set.diff_subset hdXY) hXne hY'
+                (Set.disjoint_of_subset_right Set.sdiff_subset hdXY) hXne hY'
             exact ⟨c₁, P₁, d₁, c₂, P₂, d₂, step_up hst, h1, h2.imp (fun h => h.1) (fun h => h.1)⟩
           · rw [Set.not_nonempty_iff_eq_empty] at hY'
             have ha₂X : a₂ ∈ X := by
@@ -693,7 +693,7 @@ private theorem body {V : Type*} [Fintype V] [DecidableEq V]
       exact adj_b1_b2 G hG A C B a₀ b₀ R₀ hban v hv ha hb hint c₁ d₁ c₂ d₂ P₁ P₂ hst hn1 hn2
     · -- PAPER: *"If `a₂` is its only neighbour in `R₂`, then the strip `S' = (A ∪ {v}, C, B)` is
       -- step-connected … contrary to the maximality of the staircase."*
-      push_neg at hn2
+      push Not at hn2
       have honly : ∀ z ∈ P₂, G.Adj v z → z = c₂ := by
         intro z hz hadj
         by_contra hne

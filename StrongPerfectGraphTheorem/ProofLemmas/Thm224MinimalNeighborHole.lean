@@ -101,8 +101,8 @@ theorem thm224MinimalNeighborHole
     rw [List.head?_eq_getElem?, List.getElem?_eq_getElem huPos]
   have hprefix : IsPathFrom G (u.take (k + 1)) u₁ uᵢ := by
     refine ⟨PathBasics.isPathList_take hupath (by omega), ?_, ?_⟩
-    · rw [List.head?_take, if_neg (by omega), huHead]
-    · rw [List.getLast?_take, if_neg (by omega)]
+    · rw [List.head?_take, ite_eq_right (by omega), huHead]
+    · rw [List.getLast?_take, ite_eq_right (by omega)]
       simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hkU, Option.some_or]
       rfl
   have hqki : G.Adj q uᵢ := by

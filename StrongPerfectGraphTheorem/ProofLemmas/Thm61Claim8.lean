@@ -156,7 +156,7 @@ theorem thm_6_1_claim8
   -- `Q` has at least two vertices, since its ends are distinct.
   have hQlen : 2 ≤ Q.length := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 : Q.length = 1 := by
       rcases Nat.eq_zero_or_pos Q.length with h0 | h0
       · exact absurd (List.eq_nil_of_length_eq_zero h0) hQ.1.1

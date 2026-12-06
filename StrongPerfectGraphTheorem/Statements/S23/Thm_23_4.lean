@@ -298,8 +298,8 @@ private theorem endgame {G : SimpleGraph V} (hG : InF9 G)
     -- the extended sequence
     set x' : ℕ → V := fun j => if j = t + 1 then p1 else x j with hx'def
     have hx'le : ∀ j, j ≤ t → x' j = x j := by
-      intro j hj; rw [hx'def]; exact if_neg (by omega)
-    have hx'top : x' (t + 1) = p1 := by rw [hx'def]; exact if_pos rfl
+      intro j hj; rw [hx'def]; exact ite_eq_right (by omega)
+    have hx'top : x' (t + 1) = p1 := by rw [hx'def]; exact ite_eq_left rfl
     have hXeq : ∀ i, i ≤ t → wheelSystemX x' i = wheelSystemX x i := by
       intro i hi
       ext v
@@ -432,11 +432,11 @@ private theorem core {G : SimpleGraph V} (hG : InF9 G)
   classical
   -- the height-`1` wheel system `x₀, x₁`
   set xs : ℕ → V := fun j => if j = 0 then x₀ else x₁ with hxs
-  have hxs0 : xs 0 = x₀ := by rw [hxs]; exact if_pos rfl
-  have hxs1 : xs 1 = x₁ := by rw [hxs]; exact if_neg (by omega)
+  have hxs0 : xs 0 = x₀ := by rw [hxs]; exact ite_eq_left rfl
+  have hxs1 : xs 1 = x₁ := by rw [hxs]; exact ite_eq_right (by omega)
   have hX0 : wheelSystemX xs 0 = ({x₀} : Set V) := by
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨j, hj, rfl⟩
       have : j = 0 := by omega
@@ -444,7 +444,7 @@ private theorem core {G : SimpleGraph V} (hG : InF9 G)
     · rintro rfl; exact ⟨0, le_refl 0, hxs0.symm⟩
   have hX1 : wheelSystemX xs 1 = ({x₀, x₁} : Set V) := by
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · rintro ⟨j, hj, rfl⟩
       interval_cases j
@@ -631,7 +631,7 @@ theorem thm_23_4 (G : SimpleGraph V) (hG : InF9 G)
   have hA₀eq : A₀ = {s : V | s ∈ D.drop 3} := by
     ext b
     rw [hA₀iff b]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [mem_drop_iff' D 3 b]
   have hA₀conn : ConnectedSet G A₀ := by
     rw [hA₀eq]

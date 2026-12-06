@@ -97,7 +97,7 @@ private theorem oriented_one (G : SimpleGraph V) (hG : Berge G)
     exact HyperprismRungStructure.isPathList_tail (hp t).1 (hlen t)
   have htailLast : ∀ t : Fin 3, (R t).tail.getLast? = some (b t) := by
     intro t
-    rw [← List.drop_one, List.getLast?_drop, if_neg (by have := hlen t; omega)]
+    rw [← List.drop_one, List.getLast?_drop, ite_eq_right (by have := hlen t; omega)]
     exact (hp t).2.2
   have hRmemK : ∀ t : Fin 3, ∀ z ∈ R t, z ∈ K := by
     intro t z hz
@@ -135,7 +135,7 @@ private theorem oriented_one (G : SimpleGraph V) (hG : Berge G)
   have hqtailPath : IsPathList G q.tail :=
     HyperprismRungStructure.isPathList_tail hq.1 hqlen
   have hqtailLast : q.tail.getLast? = some (b 0) := by
-    rw [← List.drop_one, List.getLast?_drop, if_neg (by omega)]
+    rw [← List.drop_one, List.getLast?_drop, ite_eq_right (by omega)]
     exact hq.2.2
   have hqtailSub : ∀ z ∈ q.tail,
       z ∈ (F \ {v}) ∪ {z : V | z ∈ (R 0).tail} := by

@@ -161,7 +161,7 @@ theorem nbrs_subset {G : SimpleGraph V} (hG : InF8 G)
     have hall : ∀ x : V, x ∈ C → G.Adj v x → x = p₁ ∨ x = p₂ ∨ x = p₃ := by
       intro x hxC hvx
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨hx1, hx2, hx3⟩ := hcon
       refine hnokite ⟨v, hw, hvY, hvC, hvNC,
         four_neighbours h12 h13 h23 hp₁C hp₂C hp₃C hxC hvp₁ hvp₂ hvp₃ hvx hx1 hx2 hx3, ?_⟩

@@ -55,7 +55,7 @@ theorem yEdges_empty {G : SimpleGraph V} {Z : Set V} {q : List V}
     {e : Sym2 V | ∃ u ∈ q, ∃ w ∈ q, e = s(u, w) ∧ EdgeComplete G Z u w}.ncard = 0 := by
   have hset : {e : Sym2 V | ∃ u ∈ q, ∃ w ∈ q, e = s(u, w) ∧ EdgeComplete G Z u w} = ∅ := by
     ext e
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨u, hu, w, hw, -, hE⟩
     exact h u hu w hw hE
   rw [hset, Set.ncard_empty]
@@ -312,7 +312,7 @@ theorem adj_v_succ [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : InF6 G)
   have h136 := StrongPerfectGraphTheorem.Statements.S13.SPGT.thm_13_6 G hG.1 _ (D s) (D c) hP hPodd Y'
     (by
       intro y hy
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
       intro hmem
       exact hPY' y hmem hy)
     hY'anti hcs hcc

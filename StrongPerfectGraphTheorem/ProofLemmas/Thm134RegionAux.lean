@@ -60,7 +60,7 @@ theorem connectedSet_of_isPathList :
         have := PathBasics.path_adj_succ h (i := 0) (by simp; omega)
         simpa using this
       have he : {v : V | v ∈ a :: q} = {v : V | v ∈ q} ∪ ({a} : Set V) := by
-        ext x; simp only [Set.mem_setOf_eq, List.mem_cons, Set.mem_union,
+        ext x; simp only [Set.mem_ofPred_eq, List.mem_cons, Set.mem_union,
           Set.mem_singleton_iff]; tauto
       rw [he]
       exact ConnectedSetUnionAttach.connectedSet_union_singleton (ih hq')
@@ -78,7 +78,7 @@ theorem reachable_mono {X Y : Set V} (hXY : X ⊆ Y) {x y : V} (hx : x ∈ X) (h
 private theorem head_not_mem_tail {p : List V} (hnd : p.Nodup) (hne : p ≠ [])
     {a : V} (ha : p.head? = some a) : a ∉ p.tail := by
   have hh : p.head hne = a := by
-    have := List.head?_eq_head hne
+    have := List.head?_eq_some_head hne
     rw [ha] at this
     exact (Option.some_injective _ this).symm
   have hcons : p.head hne :: p.tail = p := List.cons_head_tail hne
@@ -101,7 +101,7 @@ theorem rung_tail {A C B : Set V} {a b : V} {P : List V}
     intro w hw hwa
     have hcons : P.head hne :: P.tail = P := List.cons_head_tail hne
     have hh : P.head hne = a := by
-      have := List.head?_eq_head hne
+      have := List.head?_eq_some_head hne
       rw [hP.2.1] at this
       exact (Option.some_injective _ this).symm
     rw [← hcons, hh] at hw
@@ -126,7 +126,7 @@ theorem rung_tail {A C B : Set V} {a b : V} {P : List V}
     · simpa using hd
     · have := PathBasics.path_length_pos hP.1
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hlen1 : P.length = 1 := by omega
       obtain ⟨x, hxe⟩ := List.length_eq_one_iff.mp hlen1
       rw [hxe] at hbtail
@@ -146,7 +146,7 @@ theorem stripVertexHasFarNeighbour {A C B : Set V} (h : StepConnected G A C B) :
   have hP := hr.1
   have hlen : 2 ≤ P.length := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hpos := PathBasics.path_length_pos hP.1
     have hlen1 : P.length = 1 := by omega
     obtain ⟨x, hxe⟩ := List.length_eq_one_iff.mp hlen1
@@ -180,7 +180,7 @@ theorem stripFarSideConnected {A C B : Set V} (h : StepConnected G A C B) :
   have hBreach : ∀ (b : V) (hb : b ∈ B),
       (G.induce (B ∪ C)).Reachable ⟨b, Or.inl hb⟩ ⟨b0, hb0S⟩ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨b1, hb1B, hb1n⟩ := hcon
     set X : Set V := {x : V | x ∈ B ∧ ∀ hx : x ∈ B ∪ C,
       (G.induce (B ∪ C)).Reachable ⟨x, hx⟩ ⟨b0, hb0S⟩} with hXdef
@@ -188,7 +188,7 @@ theorem stripFarSideConnected {A C B : Set V} (h : StepConnected G A C B) :
     have hb0X : b0 ∈ X := ⟨hb0, fun _ => SimpleGraph.Reachable.refl _⟩
     have hb1Y : b1 ∈ B \ X := ⟨hb1B, fun hc => hb1n (hc.2 (Or.inl hb1B))⟩
     obtain ⟨a₁, R₁, b₁, a₂, R₂, b₂, hs, h1, h2⟩ :=
-      hpart X (B \ X) (Or.inr (Set.union_diff_cancel hXB))
+      hpart X (B \ X) (Or.inr (Set.union_sdiff_cancel hXB))
         (Set.disjoint_left.mpr fun x hx hx' => hx'.2 hx) ⟨b0, hb0X⟩ ⟨b1, hb1Y⟩
     obtain ⟨hr1, hr2, -, hadjst⟩ := hs
     have ha₁A : a₁ ∈ A := hr1.2.1

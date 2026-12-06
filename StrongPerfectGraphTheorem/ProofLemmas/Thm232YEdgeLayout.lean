@@ -125,20 +125,20 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
       fun h => hprev (cycVert_of_cycEdge hC h)
     have hg3 : g 3 = 2 := by
       have e0 : g 1 = g 0 + 1 := by
-        have h := hgsucc 0; rw [if_pos he0] at h; simpa using h
+        have h := hgsucc 0; rw [ite_eq_left he0] at h; simpa using h
       have e1 : g 2 = g 1 + 1 := by
-        have h := hgsucc 1; rw [if_pos he1] at h; simpa using h
+        have h := hgsucc 1; rw [ite_eq_left he1] at h; simpa using h
       have e2 : g 3 = g 2 := by
-        have h := hgsucc 2; rw [if_neg hne2] at h; simpa using h
+        have h := hgsucc 2; rw [ite_eq_right hne2] at h; simpa using h
       omega
     have hgn1 : g (C.length - 1) = 4 := by
       have e := hgsucc (C.length - 1)
-      rw [if_neg hnelast, show C.length - 1 + 1 = C.length from by omega] at e
+      rw [ite_eq_right hnelast, show C.length - 1 + 1 = C.length from by omega] at e
       omega
     -- the next `Y`-complete edge position after `k + 1`
     have hex : ∃ i : ℕ, 3 ≤ i ∧ i < C.length - 1 ∧ CycEdge G Y C (k + i) := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hconst : ∀ p : ℕ, 3 + p ≤ C.length - 1 → g (3 + p) = 2 := by
         intro p
         induction p with
@@ -146,7 +146,7 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
         | succ q ih =>
             intro hle
             have hqe : ¬ CycEdge G Y C (k + (3 + q)) := hcon (3 + q) (by omega) (by omega)
-            rw [show 3 + (q + 1) = (3 + q) + 1 from by omega, hgsucc, if_neg hqe,
+            rw [show 3 + (q + 1) = (3 + q) + 1 from by omega, hgsucc, ite_eq_right hqe,
               ih (by omega)]
       have hcc := hconst (C.length - 1 - 3) (by omega)
       rw [show 3 + (C.length - 1 - 3) = C.length - 1 from by omega] at hcc
@@ -167,7 +167,7 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
       | succ q ih =>
           intro hle
           have hqe : ¬ CycEdge G Y C (k + (3 + q)) := hlow (3 + q) (by omega) (by omega)
-          rw [show 3 + (q + 1) = (3 + q) + 1 from by omega, hgsucc, if_neg hqe, ih (by omega)]
+          rw [show 3 + (q + 1) = (3 + q) + 1 from by omega, hgsucc, ite_eq_right hqe, ih (by omega)]
     have hgd : g d = 2 := by
       have h := hgconst (d - 3) (by omega)
       rwa [show 3 + (d - 3) = d from by omega] at h
@@ -199,9 +199,9 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
       omega
     have hgd2 : g (d + 2) = 4 := by
       have e0 : g (d + 1) = g d + 1 := by
-        have h := hgsucc d; rwa [if_pos hde] at h
+        have h := hgsucc d; rwa [ite_eq_left hde] at h
       have e1 : g (d + 2) = g (d + 1) + 1 := by
-        have h := hgsucc (d + 1); rw [if_pos hed1] at h
+        have h := hgsucc (d + 1); rw [ite_eq_left hed1] at h
         rwa [show d + 1 + 1 = d + 2 from by omega] at h
       omega
     refine ⟨k, d, by omega, by omega, ?_⟩
@@ -209,12 +209,12 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
     constructor
     · intro hce
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨c0, c1, c2, c3⟩ := hcon
       rcases Nat.lt_or_ge i d with hid | hid
       · exact hlow i (by omega) hid hce
       · have hi2 : d + 2 ≤ i := by omega
-        have h1 : g (i + 1) = g i + 1 := by rw [hgsucc i, if_pos hce]
+        have h1 : g (i + 1) = g i + 1 := by rw [hgsucc i, ite_eq_left hce]
         have h2 : g (d + 2) ≤ g i := hgmono (d + 2) i hi2
         have h3 : g (i + 1) ≤ g C.length := hgmono (i + 1) C.length (by omega)
         omega
@@ -232,23 +232,23 @@ theorem exists_yEdge_layout (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
     have he3 : CycEdge G Y C (k + 3) := cycEdge_of_run hC hall (t := 3) (by omega)
     have hg4 : g 4 = 4 := by
       have e0 : g 1 = g 0 + 1 := by
-        have h := hgsucc 0; rw [if_pos he0] at h; simpa using h
+        have h := hgsucc 0; rw [ite_eq_left he0] at h; simpa using h
       have e1 : g 2 = g 1 + 1 := by
-        have h := hgsucc 1; rw [if_pos he1] at h; simpa using h
+        have h := hgsucc 1; rw [ite_eq_left he1] at h; simpa using h
       have e2 : g 3 = g 2 + 1 := by
-        have h := hgsucc 2; rw [if_pos he2] at h; simpa using h
+        have h := hgsucc 2; rw [ite_eq_left he2] at h; simpa using h
       have e3 : g 4 = g 3 + 1 := by
-        have h := hgsucc 3; rw [if_pos he3] at h; simpa using h
+        have h := hgsucc 3; rw [ite_eq_left he3] at h; simpa using h
       omega
     refine ⟨k, 2, le_rfl, by omega, ?_⟩
     intro i hi
     constructor
     · intro hce
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨c0, c1, c2, c3⟩ := hcon
       have hi4 : 4 ≤ i := by omega
-      have h1 : g (i + 1) = g i + 1 := by rw [hgsucc i, if_pos hce]
+      have h1 : g (i + 1) = g i + 1 := by rw [hgsucc i, ite_eq_left hce]
       have h2 : g 4 ≤ g i := hgmono 4 i hi4
       have h3 : g (i + 1) ≤ g C.length := hgmono (i + 1) C.length (by omega)
       omega

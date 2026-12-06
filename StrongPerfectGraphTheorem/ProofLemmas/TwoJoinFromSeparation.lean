@@ -174,7 +174,7 @@ theorem exists_adj_right {G : SimpleGraph V} {A B : Set V} (h : SquareConnected 
   obtain ⟨⟨hAnt, -⟩, h1, -⟩ := h
   obtain ⟨a', ha', hne⟩ := hAnt.exists_ne a
   obtain ⟨a₁, b₁, b₂, a₂, hsq, hm1, -⟩ :=
-    h1 ({a} : Set V) (A \ ({a} : Set V)) (Set.union_diff_cancel (by simpa using ha))
+    h1 ({a} : Set V) (A \ ({a} : Set V)) (Set.union_sdiff_cancel (by simpa using ha))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨a, rfl⟩ ⟨a', ha', hne⟩
   have hm : a₁ = a := hm1
   refine ⟨b₁, hsq.2.2.2.1, ?_⟩
@@ -187,7 +187,7 @@ theorem exists_adj_left {G : SimpleGraph V} {A B : Set V} (h : SquareConnected G
   obtain ⟨⟨-, hBnt⟩, -, h2⟩ := h
   obtain ⟨b', hb', hne⟩ := hBnt.exists_ne b
   obtain ⟨a₁, b₁, b₂, a₂, hsq, hm1, -⟩ :=
-    h2 ({b} : Set V) (B \ ({b} : Set V)) (Set.union_diff_cancel (by simpa using hb))
+    h2 ({b} : Set V) (B \ ({b} : Set V)) (Set.union_sdiff_cancel (by simpa using hb))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨b, rfl⟩ ⟨b', hb', hne⟩
   have hm : b₁ = b := hm1
   refine ⟨a₁, hsq.2.1, ?_⟩
@@ -203,7 +203,7 @@ theorem exists_adj_right_of_antisquare {G : SimpleGraph V} {C D : Set V}
   obtain ⟨⟨hCnt, -⟩, h1, -⟩ := h
   obtain ⟨c', hc', hne⟩ := hCnt.exists_ne c
   obtain ⟨a₁, b₁, b₂, a₂, hsq, hm1, -⟩ :=
-    h1 ({c} : Set V) (C \ ({c} : Set V)) (Set.union_diff_cancel (by simpa using hc))
+    h1 ({c} : Set V) (C \ ({c} : Set V)) (Set.union_sdiff_cancel (by simpa using hc))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨c, rfl⟩ ⟨c', hc', hne⟩
   have hm : a₁ = c := hm1
   have hb₂ : b₂ ∈ D := hsq.2.2.2.2
@@ -224,7 +224,7 @@ theorem exists_adj_left_of_antisquare {G : SimpleGraph V} {C D : Set V}
   obtain ⟨⟨-, hDnt⟩, -, h2⟩ := h
   obtain ⟨d', hd', hne⟩ := hDnt.exists_ne d
   obtain ⟨a₁, b₁, b₂, a₂, hsq, hm1, -⟩ :=
-    h2 ({d} : Set V) (D \ ({d} : Set V)) (Set.union_diff_cancel (by simpa using hd))
+    h2 ({d} : Set V) (D \ ({d} : Set V)) (Set.union_sdiff_cancel (by simpa using hd))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨d, rfl⟩ ⟨d', hd', hne⟩
   have hm : b₁ = d := hm1
   have ha₂ : a₂ ∈ C := hsq.2.2.1

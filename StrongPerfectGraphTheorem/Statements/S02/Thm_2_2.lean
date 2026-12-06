@@ -51,11 +51,11 @@ private theorem cyc_rhs {n i j : ℕ} (hn : 1 ≤ n) (hi : i ≤ n) (hj : j ≤ 
   have h1 : (i + 1) % (n + 1) = if i = n then 0 else i + 1 := by
     by_cases h : i = n
     · simp [h]
-    · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
   have h2 : (j + 1) % (n + 1) = if j = n then 0 else j + 1 := by
     by_cases h : j = n
     · simp [h]
-    · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
   rw [h1, h2]
   split_ifs <;> omega
 
@@ -158,8 +158,8 @@ theorem thm_2_2 (G : SimpleGraph V) (hG : Berge G) (X : Set V)
           have h1 : p.length ≠ 1 := by omega
           simp [h0, h1]
         · intro j h2 h3 hj
-          simp only [if_neg (show ¬ (j = 0) by omega), if_neg (show ¬ (j = 1) by omega),
-            if_neg (show ¬ (j = p.length) by omega)]
+          simp only [ite_eq_right (show ¬ (j = 0) by omega), ite_eq_right (show ¬ (j = 1) by omega),
+            ite_eq_right (show ¬ (j = p.length) by omega)]
           exact List.getD_eq_getElem p v hj
       have hfcases : ∀ j, j ≤ p.length →
           (j = 0 ∧ f j = v) ∨ (j = 1 ∧ f j = a) ∨ (j = p.length ∧ f j = b) ∨
@@ -320,7 +320,7 @@ theorem thm_2_2 (G : SimpleGraph V) (hG : Berge G) (X : Set V)
           ∀ (k : ℕ) (hk : k < q.length), g k = q[k]'hk := by
         refine ⟨fun k => if k = q.length then v else q.getD k v, by simp, ?_⟩
         intro k hk
-        simp only [if_neg (show ¬ (k = q.length) by omega)]
+        simp only [ite_eq_right (show ¬ (k = q.length) by omega)]
         exact List.getD_eq_getElem q v hk
       have hgcases : ∀ k, k ≤ q.length →
           (k = q.length ∧ g k = v) ∨ (∃ hk : k < q.length, g k = q[k]'hk) := by

@@ -52,7 +52,7 @@ theorem cut_contradiction {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set 
   have hS : IsPathFrom G (P.drop i) (P[i]'(by omega)) (x 1) := by
     refine ⟨PathBasics.isPathList_drop hP.1 (by omega), ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem (by omega)]
-    · rw [List.getLast?_drop, if_neg (by omega)]; exact hP.2.2
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]; exact hP.2.2
   have hSmem : ∀ a ∈ P.drop i, a ∈ P ∧ a ≠ x 0 ∧ ¬ G.Adj (x 0) a := by
     intro a ha
     obtain ⟨j, hj, he⟩ := List.mem_drop_iff_getElem.mp ha

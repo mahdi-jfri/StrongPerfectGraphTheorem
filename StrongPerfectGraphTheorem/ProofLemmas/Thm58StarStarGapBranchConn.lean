@@ -62,7 +62,7 @@ theorem branch_complement_connected {H : SimpleGraph W} (hc3 : CyclicallyThreeCo
       fun h => Thm57Claim2ConnCore.mem_of_trackEdges_eq hTlen hEq.symm h⟩
   have hXiff : ∀ z : W, z ∈ X ↔ z ∉ T a b := by
     intro z
-    simp only [hXdef, Set.mem_compl_iff, Set.mem_setOf_eq]
+    simp only [hXdef, Set.mem_compl_iff, Set.mem_ofPred_eq]
     exact not_congr (hmemq z)
   have hTa : ι a ∈ T a b := List.mem_of_head? (hS.track a b hab).2.1
   have hTb : ι b ∈ T a b := List.mem_of_getLast? (hS.track a b hab).2.2
@@ -179,7 +179,7 @@ theorem branch_complement_connected {H : SimpleGraph W} (hc3 : CyclicallyThreeCo
           exact List.getElem_mem _
       · have hc' : c = a ∨ c = b := by
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           exact hcok ⟨hcon.1, hcon.2⟩
         have hda : d ≠ a := by
           intro hda

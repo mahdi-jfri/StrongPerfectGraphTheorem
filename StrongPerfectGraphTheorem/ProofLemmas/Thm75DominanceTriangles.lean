@@ -71,7 +71,7 @@ theorem subsingleton_diff_iff_triangles {G : SimpleGraph V} {N : Set V} {y : V}
   · intro htri u hu v hv
     by_contra huv
     obtain ⟨w, hwN, hw⟩ : (N \ ({u, v} : Set V)).Nonempty := by
-      rw [Set.diff_nonempty]
+      rw [Set.sdiff_nonempty]
       intro hcon
       have hle := Set.ncard_le_ncard hcon (Set.toFinite _)
       rw [Set.ncard_pair huv] at hle
@@ -103,11 +103,11 @@ theorem three_le_nset_ncard [Finite V] {W : Type*} [Finite W] (G : SimpleGraph V
   obtain ⟨w₁, hw₁⟩ : (H.neighborSet c).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hd1 : (H.neighborSet c \ {w₁}).ncard = (H.neighborSet c).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hw₁
+    Set.ncard_sdiff_singleton_of_mem hw₁
   obtain ⟨w₂, hw₂⟩ : (H.neighborSet c \ {w₁}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hd2 : ((H.neighborSet c \ {w₁}) \ {w₂}).ncard = (H.neighborSet c \ {w₁}).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hw₂
+    Set.ncard_sdiff_singleton_of_mem hw₂
   obtain ⟨w₃, hw₃⟩ : ((H.neighborSet c \ {w₁}) \ {w₂}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have he₁ : s(c, w₁) ∈ H.edgeSet := hw₁
@@ -209,7 +209,7 @@ theorem dominance_after_single_swap (G : SimpleGraph V) (hG : Berge G) (N₁ N�
     (y : V) (hy : IsDominantFor G N₁ N₂ y) :
     ((((N₁ \ {t}) ∪ {t'}) \ G.neighborSet y).Subsingleton) := by
   classical
-  have hsub1 : N₁ \ {t} ⊆ N₁ := Set.diff_subset
+  have hsub1 : N₁ \ {t} ⊆ N₁ := Set.sdiff_subset
   have h3N₁ : 3 ≤ N₁.ncard := le_trans h3 (Set.ncard_le_ncard hsub1 (Set.toFinite _))
   have htri₁ := (subsingleton_diff_iff_triangles (G := G) (N := N₁) (y := y) h3N₁).mp hy.1
   have htri₂ := (subsingleton_diff_iff_triangles (G := G) (N := N₂) (y := y) h3N₂).mp hy.2

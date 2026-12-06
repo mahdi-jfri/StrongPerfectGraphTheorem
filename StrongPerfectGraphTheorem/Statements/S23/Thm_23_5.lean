@@ -81,11 +81,11 @@ theorem hole_adj_index {G : SimpleGraph V} {cl : List V} (hc : IsHoleList G cl)
   have e1 : (i + 1) % cl.length = if i + 1 = cl.length then 0 else i + 1 := by
     by_cases h' : i + 1 = cl.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   have e2 : (j + 1) % cl.length = if j + 1 = cl.length then 0 else j + 1 := by
     by_cases h' : j + 1 = cl.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2] at hres
   split_ifs at hres <;> omega
 
@@ -241,7 +241,7 @@ theorem indep_or_two {G : SimpleGraph V} (hberge : Berge G)
     refine ⟨a, b, ?_, hab, hadjab⟩
     rw [← hset]
     ext w
-    simp only [Set.mem_setOf_eq, and_congr_right_iff]
+    simp only [Set.mem_ofPred_eq, and_congr_right_iff]
     intro _
     rw [hVC w]
     exact ⟨fun h => h.symm, fun h => h.symm⟩
@@ -297,11 +297,11 @@ private theorem shiftm_inj {m : ℕ} {i j : ℕ} (hi : i < m) (hj : j < m)
   have e1 : (i + 1) % m = if i + 1 = m then 0 else i + 1 := by
     by_cases h' : i + 1 = m
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   have e2 : (j + 1) % m = if j + 1 = m then 0 else j + 1 := by
     by_cases h' : j + 1 = m
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2] at h
   split_ifs at h <;> omega
 
@@ -394,8 +394,8 @@ theorem nbrCount_symm (G : SimpleGraph V) (X Y : Finset V) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun x _ => ?_
   by_cases h : G.Adj x y
-  · rw [if_pos h, if_pos h.symm]
-  · rw [if_neg h, if_neg (fun hh : G.Adj y x => h hh.symm)]
+  · rw [ite_eq_left h, ite_eq_left h.symm]
+  · rw [ite_eq_right h, ite_eq_right (fun hh : G.Adj y x => h hh.symm)]
 
 theorem nbrCount_add_compl (G : SimpleGraph V) (v : V) (Y : Finset V) :
     nbrCount G v Y + nbrCount Gᶜ v Y + (if v ∈ Y then 1 else 0) = Y.card := by

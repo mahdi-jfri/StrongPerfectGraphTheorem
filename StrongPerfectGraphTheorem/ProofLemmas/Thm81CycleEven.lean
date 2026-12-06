@@ -64,7 +64,7 @@ theorem even_cycle_sum {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
     by_cases hlast : i + 1 = C.length
     · simp [next, hlast]
     · simp only [next]
-      rw [if_neg hlast, Nat.mod_eq_of_lt (by omega)]
+      rw [ite_eq_right hlast, Nat.mod_eq_of_lt (by omega)]
   have hnext_ne (i : ℕ) (hi : i < C.length) : next i ≠ i := by
     rw [hnext_formula i hi]
     split_ifs <;> omega

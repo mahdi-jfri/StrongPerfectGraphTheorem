@@ -21,7 +21,7 @@ theorem NoAntitwinsInCriticalImperfect
     (hKnonperfect : ¬ SPGT.IsPerfect K)
     (hKproper : ∀ X : Set W, X ≠ Set.univ → SPGT.IsPerfect (K.induce X)) :
     ¬ ∃ u v : W, u ≠ v ∧
-      ∀ z : W, z ≠ u → z ≠ v → Xor' (K.Adj z u) (K.Adj z v) := by
+      ∀ z : W, z ≠ u → z ≠ v → Xor (K.Adj z u) (K.Adj z v) := by
   rintro ⟨u, v, huv, hanti⟩
   obtain ⟨D, hDsub, hDnonempty, hDclique, hDmax⟩ :=
     AntitwinExtremalClique K hKnonperfect hKproper u v huv hanti

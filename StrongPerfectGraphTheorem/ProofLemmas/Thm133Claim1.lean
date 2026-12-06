@@ -46,7 +46,7 @@ theorem thm133_claim1 {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ 
     ∃ w ∈ SPGT.interior P, w ∈ Ws G A C B x := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
 
   have hpos : 0 < P.length := StrongPerfectGraphTheorem.ProofLemmas.PathBasics.path_length_pos hP.1
   have hlast : P.length - 1 < P.length := by omega
@@ -84,7 +84,7 @@ theorem thm133_claim1 {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ 
   have hR : IsPathFrom G R (P[i + 1]'hiNext) b₀ := by
     refine ⟨StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hP.1 hiNext, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hiNext]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hP.2.2
   have hRpos : ∀ w ∈ R, ∃ (k : ℕ) (hk : k < P.length),
       i + 1 ≤ k ∧ k ≤ P.length - 1 ∧ P[k]'hk = w := by
@@ -184,7 +184,7 @@ theorem thm133_claim1 {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ 
         apply rightSequence_snoc c.rseq hvx hvB
         · intro hvA
           rw [VertexComplete] at hvAX
-          push_neg at hvAX
+          push Not at hvAX
           obtain ⟨y, hy, hny⟩ := hvAX
           rcases hy with hyA | hyx
           · exact False.elim (hny (hvA y hyA))
@@ -297,7 +297,7 @@ theorem thm133_claim1 {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ 
       · exact hban.2.2.1.2.1 y hyA
       · exact hscomp y hyX
     rw [VertexComplete] at hsX
-    push_neg at hsX
+    push Not at hsX
     obtain ⟨y, hyx, hsy⟩ := hsX
     have hseq : IsRightSequence G A C B (x ++ [r]) := by
       apply rightSequence_snoc c.rseq hrx hban.2.2.2.1.2.1

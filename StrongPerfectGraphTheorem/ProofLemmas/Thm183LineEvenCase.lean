@@ -82,11 +82,11 @@ private theorem endgame
   -- interior in `X`."*
   have hcex : ∃ x ∈ X, ¬ G.Adj c x := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hcnX hcon
   have hdex : ∃ x ∈ X, ¬ G.Adj d x := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hdnX hcon
   obtain ⟨Q', hQ', hQ'int⟩ :=
     InducedPathExtraction.exists_antipath_interior_in hXa hcX hdX hcex hdex
@@ -169,12 +169,12 @@ theorem line_even_of_both_ends_YComplete
     obtain ⟨b, hb, hbi, hbj, rfl⟩ := (PathBasics.mem_slice_iff p (by omega) hj).mp hv
     have hEa : a = i ∨ a = j := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨h1, h2⟩ := hcon
       exact hint a ha (by omega) (by omega) hcu
     have hEb : b = i ∨ b = j := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨h1, h2⟩ := hcon
       exact hint b hb (by omega) (by omega) hcv
     have hidx := (PathBasics.path_adj_iff hp ha hb).mp hadjuv

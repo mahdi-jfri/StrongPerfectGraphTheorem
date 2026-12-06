@@ -72,7 +72,7 @@ theorem prismVertices_perm (R : Fin 3 → List V) (σ : Equiv.Perm (Fin 3)) :
         {v : V | ∃ i : Fin 3, v ∈ S i} := by
     intro S
     ext x
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     constructor
     · rintro ((h | h) | h)
       exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
@@ -83,7 +83,7 @@ theorem prismVertices_perm (R : Fin 3 → List V) (σ : Equiv.Perm (Fin 3)) :
       · exact Or.inr hi
   rw [key (fun i => R (σ i)), key R]
   ext x
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨i, hi⟩; exact ⟨σ i, hi⟩
   · rintro ⟨i, hi⟩; exact ⟨σ.symm i, by simpa using hi⟩
@@ -93,7 +93,7 @@ interchanging the two triangles does). -/
 theorem prismVertices_reverse (P₁ P₂ P₃ : List V) :
     ({v : V | v ∈ P₁.reverse} ∪ {v : V | v ∈ P₂.reverse} ∪ {v : V | v ∈ P₃.reverse}) =
       ({v : V | v ∈ P₁} ∪ {v : V | v ∈ P₂} ∪ {v : V | v ∈ P₃}) := by
-  ext x; simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+  ext x; simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
 
 /-! ### An index-symmetric reformulation of `FormPrism` -/
 

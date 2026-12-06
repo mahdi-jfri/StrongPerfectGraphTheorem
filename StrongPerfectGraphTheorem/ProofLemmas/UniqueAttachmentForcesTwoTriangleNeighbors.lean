@@ -237,7 +237,7 @@ theorem uniqueAttachmentForcesTwoTriangleNeighbors
           (StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hPl hsnext)
       have hQhead : Q.head? = some b₂ := by
         simp only [Q, List.head?_reverse, List.getLast?_drop]
-        simp only [Nat.not_le.mpr hsnext, if_false]
+        simp only [Nat.not_le.mpr hsnext, ite_false]
         exact hP.2.2
       apply isPathList_cons hQp hQhead
       · intro ha

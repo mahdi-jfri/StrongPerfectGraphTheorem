@@ -122,7 +122,7 @@ theorem subpath_window (G : SimpleGraph V) (X Y : Set V) (P : List V)
       have hPpos : 0 < P.length := by omega
       have hp0 : (P[0]'hPpos) = p₁ := PathBasics.getElem_zero_of_head? hhead hPpos
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · intro hx
         obtain ⟨k, hk, hak, hkb, hEq⟩ := hqmem.mp hx

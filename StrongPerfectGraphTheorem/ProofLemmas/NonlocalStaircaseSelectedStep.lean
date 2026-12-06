@@ -95,7 +95,7 @@ theorem exists_selected_step [Fintype V] [DecidableEq V]
     let Y : Set V := {x : V | x ∈ A ∧ ¬ G.Adj f₁ x}
     have hXY : X ∪ Y = A := by
       ext x
-      simp only [X, Y, Set.mem_union, Set.mem_setOf_eq]
+      simp only [X, Y, Set.mem_union, Set.mem_ofPred_eq]
       tauto
     have hdisj : Disjoint X Y := Set.disjoint_left.2 (by
       intro x hxX hxY

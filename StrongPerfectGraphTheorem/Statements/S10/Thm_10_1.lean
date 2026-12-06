@@ -127,7 +127,7 @@ private theorem case_two_swap (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 �
   · rw [hK]; exact (PrismSymmetry.prismVertices_reverse (R 0) (R 1) (R 2)).symm
   · intro z hz
     have h := hX2 hz
-    simpa only [Set.mem_setOf_eq, List.mem_reverse] using h
+    simpa only [Set.mem_ofPred_eq, List.mem_reverse] using h
 
 /-- Claim (3) of the printed proof.
 
@@ -407,7 +407,7 @@ theorem thm_10_1 (G : SimpleGraph V) (hG : Berge G)
         · exact h
     have hdiff1 : F₀ \ {g₁} = {x : V | x ∈ t} := by
       rw [hgF]; ext x
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact (hmemt x).symm
     have hconn1 : ConnectedSet G (F₀ \ {g₁}) := by
       rw [hdiff1]
@@ -418,7 +418,7 @@ theorem thm_10_1 (G : SimpleGraph V) (hG : Berge G)
     have hg₁F₀ : g₁ ∈ F₀ := by rw [hgF, hyt]; exact List.mem_cons_self ..
     have hloc1 : LocalForPrism a b (R 0) (R 1) (R 2) (attachments G (F₀ \ {g₁}) K) := by
       by_contra hc
-      have heq := hF₀min _ Set.diff_subset hconn1 hc
+      have heq := hF₀min _ Set.sdiff_subset hconn1 hc
       have hmem : g₁ ∈ F₀ \ {g₁} := by rw [heq]; exact hg₁F₀
       exact hmem.2 rfl
     have hgl : g.getLast hgne = gn := by
@@ -430,7 +430,7 @@ theorem thm_10_1 (G : SimpleGraph V) (hG : Berge G)
       rw [PathBasics.mem_dropLast_iff hgnd hgne, hgl]
     have hdiff2 : F₀ \ {gn} = {x : V | x ∈ g.dropLast} := by
       rw [hgF]; ext x
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact (hmemdl x).symm
     have hconn2 : ConnectedSet G (F₀ \ {gn}) := by
       rw [hdiff2]
@@ -441,7 +441,7 @@ theorem thm_10_1 (G : SimpleGraph V) (hG : Berge G)
       rw [hgF]; exact PathBasics.getLast_mem hgpath.2.2
     have hloc2 : LocalForPrism a b (R 0) (R 1) (R 2) (attachments G (F₀ \ {gn}) K) := by
       by_contra hc
-      have heq := hF₀min _ Set.diff_subset hconn2 hc
+      have heq := hF₀min _ Set.sdiff_subset hconn2 hc
       have hmem : gn ∈ F₀ \ {gn} := by rw [heq]; exact hgnF₀
       exact hmem.2 rfl
     have hXu : attachments G F₀ K ⊆

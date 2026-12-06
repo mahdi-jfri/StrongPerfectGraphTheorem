@@ -112,7 +112,7 @@ theorem inductive_wheel_with_rim_in_A (G : SimpleGraph V) (hG : InF7 G)
     ⟨fun i => if h : x i ∈ S then ⟨x i, h⟩ else ⟨z, hzS⟩, by
       intro j hj
       show (if h : x j ∈ S then (⟨x j, h⟩ : ↥S) else ⟨z, hzS⟩).val = x j
-      rw [dif_pos (hxS j hj)]⟩
+      rw [dite_eq_left (hxS j hj)]⟩
   set z' : ↥S := ⟨z, hzS⟩ with hz'def
   set A' : Set ↥S := Subtype.val ⁻¹' A with hA'def
   set Y' : Set ↥S := Subtype.val ⁻¹' Y₀ with hY'def

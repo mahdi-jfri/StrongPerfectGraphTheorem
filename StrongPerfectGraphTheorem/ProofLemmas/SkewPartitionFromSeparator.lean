@@ -133,7 +133,7 @@ theorem notMem_of_vertexComplete {X : Set V} {u : V} (hu : VertexComplete G u X)
 /-- Membership in `A := (X ∪ {X-complete vertices})ᶜ` decoded. -/
 theorem mem_compl_separator_iff {X : Set V} {w : V} :
     w ∈ (X ∪ {z : V | VertexComplete G z X})ᶜ ↔ (w ∉ X ∧ ¬ VertexComplete G w X) := by
-  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_setOf_eq, not_or]
+  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq, not_or]
 
 /-- The empty set is anticonnected (the paper counts `∅` as connected). -/
 private theorem anticonnectedSet_empty (G : SimpleGraph V) :
@@ -221,7 +221,7 @@ theorem admitsSkewPartition_of_isolated {X : Set V} {u : V}
     (X ∪ {z : V | VertexComplete G z X}) \ {u}, ?_, ?_, ?_, ?_⟩
   -- the two sides cover `V(G)`
   · ext y
-    simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_diff,
+    simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_sdiff,
       Set.mem_univ, iff_true]
     by_cases hyB : y ∈ X ∪ {z : V | VertexComplete G z X}
     · by_cases hyu : y = u

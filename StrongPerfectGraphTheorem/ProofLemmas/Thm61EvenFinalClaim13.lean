@@ -260,7 +260,7 @@ theorem fourth_end_incident
   have hsplit : incidentEdges H b₄ = (incidentEdges H b₄ ∩ completeEdges G H K φ Y) ∪
       (incidentEdges H b₄ \ completeEdges G H K φ Y) := by
     ext e
-    simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_diff]
+    simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]
     tauto
   have hdeg₄ : (H.neighborSet b₄).ncard = 3 := by
     have hn := Set.ncard_union_le (incidentEdges H b₄ ∩ completeEdges G H K φ Y)

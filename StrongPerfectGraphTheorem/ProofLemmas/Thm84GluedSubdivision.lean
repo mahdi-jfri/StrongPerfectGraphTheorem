@@ -144,7 +144,7 @@ theorem getLast_notMem_dropLast {α : Type*} {l : List α} (hnd : l.Nodup) {x : 
     (hh : l.getLast? = some x) : x ∉ l.dropLast := by
   have hne : l ≠ [] := by rintro rfl; simp at hh
   have hx : l.getLast hne = x := by
-    rw [List.getLast?_eq_getLast hne] at hh
+    rw [List.getLast?_eq_some_getLast hne] at hh
     exact Option.some_injective _ hh
   have heq : l.dropLast ++ [l.getLast hne] = l := List.dropLast_append_getLast hne
   rw [hx] at heq
@@ -166,7 +166,7 @@ theorem mem_dropLast_of_ne {α : Type*} {l : List α} {x y : α} (hx : x ∈ l)
     (hh : l.getLast? = some y) (hne : x ≠ y) : x ∈ l.dropLast := by
   have hne' : l ≠ [] := by rintro rfl; simp at hh
   have hy : l.getLast hne' = y := by
-    rw [List.getLast?_eq_getLast hne'] at hh
+    rw [List.getLast?_eq_some_getLast hne'] at hh
     exact Option.some_injective _ hh
   have heq : l.dropLast ++ [l.getLast hne'] = l := List.dropLast_append_getLast hne'
   rw [hy] at heq
@@ -227,11 +227,11 @@ variable {G : SimpleGraph V} {J : SimpleGraph U} {S : U → U → Set V} {N : U 
 
 theorem mem_rungUnion {u v : U} (huv : J.Adj u v) {x : V} (hx : x ∈ R u v) :
     x ∈ rungUnion J R := by
-  simp only [rungUnion, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [rungUnion, Set.mem_iUnion, Set.mem_ofPred_eq]
   exact ⟨u, v, huv, hx⟩
 
 theorem rungUnion_elim {x : V} (hx : x ∈ rungUnion J R) : ∃ u v : U, J.Adj u v ∧ x ∈ R u v := by
-  simp only [rungUnion, Set.mem_iUnion, Set.mem_setOf_eq] at hx
+  simp only [rungUnion, Set.mem_iUnion, Set.mem_ofPred_eq] at hx
   obtain ⟨a, b, hab, hxab⟩ := hx
   exact ⟨a, b, hab, hxab⟩
 
@@ -250,13 +250,13 @@ theorem rung_length_pos (hR : ∀ u v : U, J.Adj u v → IsUVRung G J S N u v (R
   List.length_pos_of_ne_nil (rung_ne_nil hR huv)
 
 theorem emb_eq_inr {x : V} (h : x ∈ rungUnion J R ∧ ¬ IsChosenHead J R x) :
-    emb J R u₀ x = Sum.inr ⟨x, h⟩ := dif_pos h
+    emb J R u₀ x = Sum.inr ⟨x, h⟩ := dite_eq_left h
 
 theorem interiorRung_pos {u v : U} (hor : Orient u v) :
-    interiorRung R u v = (R u v).tail := if_pos hor
+    interiorRung R u v = (R u v).tail := ite_eq_left hor
 
 theorem interiorRung_neg {u v : U} (hor : ¬ Orient u v) :
-    interiorRung R u v = (R u v).dropLast := if_neg hor
+    interiorRung R u v = (R u v).dropLast := ite_eq_right hor
 
 theorem interiorRung_subset {u v : U} {x : V} (hx : x ∈ interiorRung R u v) : x ∈ R u v := by
   by_cases hor : Orient (U := U) u v
@@ -329,7 +329,7 @@ theorem mem_interiorRung_of_not_chosenHead
   · have hor' : Orient (U := U) v u := (orient_total u v).resolve_left hor
     rw [interiorRung_neg hor]
     obtain ⟨y, hy⟩ : ∃ y, (R u v).getLast? = some y :=
-      ⟨(R u v).getLast (rung_ne_nil hR huv), List.getLast?_eq_getLast _⟩
+      ⟨(R u v).getLast (rung_ne_nil hR huv), List.getLast?_eq_some_getLast _⟩
     refine mem_dropLast_of_ne hx hy ?_
     rintro rfl
     refine hnot ⟨v, u, huv.symm, hor', ?_⟩
@@ -501,7 +501,7 @@ theorem gluedTrack_disjoint (hSN : IsJStripSystem G J S N)
 
 theorem gluedDict_spec {x₀ : V} {e : Sym2 (GluedVertex J R)}
     (h : ∃ x : V, DictPred J R u₀ e x) : DictPred J R u₀ e (gluedDict J R u₀ x₀ e) := by
-  have hd : gluedDict J R u₀ x₀ e = h.choose := dif_pos h
+  have hd : gluedDict J R u₀ x₀ e = h.choose := dite_eq_left h
   rw [hd]
   exact h.choose_spec
 
@@ -665,7 +665,7 @@ theorem exists_glued_subdivision {U : Type*} [Fintype U]
       = ⋃ (u : U) (v : U) (_ : J.Adj u v), trackEdges (Glue.gluedTrack J R u₀ u v) := by
     rw [Glue.gluedGraph, SimpleGraph.edgeSet_fromEdgeSet]
     ext e
-    simp only [Set.mem_diff, Set.mem_setOf_eq]
+    simp only [Set.mem_sdiff, Set.mem_ofPred_eq]
     refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
     simp only [Set.mem_iUnion] at h
     obtain ⟨u, v, huv, i, hi, rfl⟩ := h

@@ -116,12 +116,12 @@ theorem step1 {G : SimpleGraph V} (hG : Berge G) {A B : Set V}
       obtain ⟨x, hx, y, hy, hadj, hxc, hyc⟩ := hc1
       have hxend : x = u ∨ x = v := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hnotcomp x ((PathBasics.mem_interior_iff_of_pathFrom hP).mpr
           ⟨hx, hcon.1, hcon.2⟩) B' hB' hxc
       have hyend : y = u ∨ y = v := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hnotcomp y ((PathBasics.mem_interior_iff_of_pathFrom hP).mpr
           ⟨hy, hcon.1, hcon.2⟩) B' hB' hyc
       rcases hxend with rfl | rfl

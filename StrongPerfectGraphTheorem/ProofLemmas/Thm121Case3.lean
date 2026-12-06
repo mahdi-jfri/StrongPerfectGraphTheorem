@@ -99,11 +99,11 @@ theorem thm121Case3 {V : Type*} [Fintype V] [DecidableEq V]
     · by_cases hBC : ∃ x ∈ B ∪ C, G.Adj v x
       · -- PAPER: the main stretch of case (3) — *"it follows that `v` is right-diagonal, and the
         -- claim follows from (1)"*
-        exact StrongPerfectGraphTheorem.ProofLemmas.Thm121Case1.thm121Case1 G hG hK4 hprism hbreaker A C B a₀ b₀ R₀ hK v hv (Or.inr (StrongPerfectGraphTheorem.ProofLemmas.Thm121Case3RightDiagonal.thm121Case3RightDiagonal G hG hK4 hprism hbreaker A C B a₀ b₀ R₀ hK v hv ha hb (by push_neg at hR0; exact hR0) hBC))
+        exact StrongPerfectGraphTheorem.ProofLemmas.Thm121Case1.thm121Case1 G hG hK4 hprism hbreaker A C B a₀ b₀ R₀ hK v hv (Or.inr (StrongPerfectGraphTheorem.ProofLemmas.Thm121Case3RightDiagonal.thm121Case3RightDiagonal G hG hK4 hprism hbreaker A C B a₀ b₀ R₀ hK v hv ha hb (by push Not at hR0; exact hR0) hBC))
       · -- PAPER: *"We may assume it has a neighbour in `B ∪ C`, for otherwise it is minor and
         -- statement 1 of the theorem holds"*
-        exact Or.inl (StrongPerfectGraphTheorem.ProofLemmas.Thm121MinorCriteria.thm121AltOneOfNoNeighbourInBC G A C B a₀ b₀ R₀ hS hban v hv (by push_neg at hBC; exact hBC) (by push_neg at hR0; exact hR0) hb)
+        exact Or.inl (StrongPerfectGraphTheorem.ProofLemmas.Thm121MinorCriteria.thm121AltOneOfNoNeighbourInBC G A C B a₀ b₀ R₀ hS hban v hv (by push Not at hBC; exact hBC) (by push Not at hR0; exact hR0) hb)
   · -- PAPER: *"For we may assume `v` has a neighbour in `V(S)`."*
-    exact Or.inl (StrongPerfectGraphTheorem.ProofLemmas.Thm121MinorCriteria.thm121AltOneOfNoStripNeighbour G A C B a₀ b₀ R₀ hS v hv (by push_neg at hVS; exact hVS))
+    exact Or.inl (StrongPerfectGraphTheorem.ProofLemmas.Thm121MinorCriteria.thm121AltOneOfNoStripNeighbour G A C B a₀ b₀ R₀ hS v hv (by push Not at hVS; exact hVS))
 
 end StrongPerfectGraphTheorem.ProofLemmas.Thm121Case3

@@ -31,7 +31,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 private theorem staircaseVertices_swap (A C B : Set V) (R : List V) :
     staircaseVertices B C A R.reverse = staircaseVertices A C B R := by
   ext z
-  simp only [staircaseVertices, Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+  simp only [staircaseVertices, Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
   tauto
 
 theorem leftDiagonal_swap
@@ -131,7 +131,7 @@ theorem case3
   · obtain ⟨a, haA, hka⟩ := hkA
     exact (oriented_contra G hG hprism h2breaker A C B a₀ b₀ R₀ hK
       q q₁ qk hq hqint hq₁ hqk hqa₀ hqkb₀ a haA hka).elim
-  push_neg at hkA
+  push Not at hkA
   by_cases h₁B : ∃ b ∈ B, G.Adj q₁ b
   · obtain ⟨b, hbB, h₁b⟩ := h₁B
     have hKswap :=
@@ -153,7 +153,7 @@ theorem case3
     exact (oriented_contra G hG hprism h2breaker B C A b₀ a₀ R₀.reverse hKswap
       q.reverse qk q₁ hqrev hqintSwap hqkSwap hq₁Swap hqkb₀ hqa₀
       b hbB h₁b).elim
-  push_neg at h₁B
+  push Not at h₁B
   have hleft : IsLeftStar G A C B q₁ := by
     obtain ⟨j, hj, -⟩ := StrongPerfectGraphTheorem.Statements.S12.SPGT.thm_12_1 G hG hK4 hprism
       hbreaker A C B a₀ b₀ R₀ hK.1 q₁ hq₁.1.1

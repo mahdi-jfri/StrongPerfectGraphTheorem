@@ -136,7 +136,7 @@ theorem thm_13_1 (G : SimpleGraph V) (hG : Berge G)
         TrajectoryConclusion G c P d z := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro y hylen hy d hd c P hP z hz
       have hS : StepConnected G A C B := hK.1.1.1
       have hIH : ∀ (q : List V), q.length < y.length →

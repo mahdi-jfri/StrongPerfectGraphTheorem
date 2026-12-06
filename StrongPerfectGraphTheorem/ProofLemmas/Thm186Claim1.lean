@@ -96,7 +96,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
     ∃ f ∈ F, VertexComplete G f X := by
   classical
   by_contra hcon0
-  push_neg at hcon0
+  push Not at hcon0
   obtain ⟨⟨hXY, hXne, hYne, hXanti, hYanti, hcompl⟩, q₁, q₂, qₙ,
     ⟨hPfrom, hq₂h, hPXY, hPlen⟩, hXuniq0, hq₁Y, hother, hq₂Y, hqₙY0⟩ := hopt.1
   have hP : IsPathList G P := hPfrom.1
@@ -253,7 +253,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hFeq : F = {z : V | z ∈ SPGT.interior Q} := by
     by_contra hne
     exact hstraddle _ hIsub hQconn
-      (Set.ncard_lt_ncard (HasSubset.Subset.ssubset_of_ne hIsub (fun h => hne h.symm))
+      (Set.ncard_lt_ncard (LE.le.ssubset_of_ne hIsub (fun h => hne h.symm))
         (Set.toFinite F))
       a c b halen hclen hblt hQatta hQattc hab hbc hbY
   -- ### *"From 18.5, `|F| ≥ 2`"*, so the path `p_a-f₁-⋯-f_k-p_c` has at least four vertices
@@ -274,7 +274,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
       ∃ (m : ℕ) (hm : m < Q.length), 1 ≤ m ∧ m + 2 ≤ Q.length ∧ (Q[m]'hm) = z := by
     intro z
     rw [hFeq]
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · exact fun hz => PathBasics.exists_getElem_of_mem_interior hQl hz
     · rintro ⟨m, hm, h1, h2, rfl⟩
@@ -300,7 +300,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hset1 : {z : V | z ∈ SPGT.interior ((Q.drop 0).take (Q.length - 2 - 0 + 1))}
       = F \ {Q[Q.length - 2]'hQklt} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_singleton_iff]
     rw [PathBasics.mem_interior_slice_iff hQl (show (0 : ℕ) < Q.length - 2 by omega) hQklt]
     constructor
     · rintro ⟨m, hm, h1, h2, rfl⟩
@@ -320,7 +320,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hset2 : {z : V | z ∈ SPGT.interior ((Q.drop 1).take (Q.length - 1 - 1 + 1))}
       = F \ {Q[1]'hQ1lt} := by
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_singleton_iff]
     rw [PathBasics.mem_interior_slice_iff hQl (show (1 : ℕ) < Q.length - 1 by omega)
       (show Q.length - 1 < Q.length by omega)]
     constructor
@@ -337,11 +337,11 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hconnA : ConnectedSet G (F \ {Q[Q.length - 2]'hQklt}) := hset1 ▸ hconn1
   have hconnB : ConnectedSet G (F \ {Q[1]'hQ1lt}) := hset2 ▸ hconn2
   have hcardA : (F \ {Q[Q.length - 2]'hQklt}).ncard < F.ncard :=
-    Set.ncard_diff_singleton_lt_of_mem hfkF (Set.toFinite F)
+    Set.ncard_sdiff_singleton_lt_of_mem hfkF (Set.toFinite F)
   have hcardB : (F \ {Q[1]'hQ1lt}).ncard < F.ncard :=
-    Set.ncard_diff_singleton_lt_of_mem hf1F (Set.toFinite F)
-  have hsubA : F \ {Q[Q.length - 2]'hQklt} ⊆ F := Set.diff_subset
-  have hsubB : F \ {Q[1]'hQ1lt} ⊆ F := Set.diff_subset
+    Set.ncard_sdiff_singleton_lt_of_mem hf1F (Set.toFinite F)
+  have hsubA : F \ {Q[Q.length - 2]'hQklt} ⊆ F := Set.sdiff_subset
+  have hsubB : F \ {Q[1]'hQ1lt} ⊆ F := Set.sdiff_subset
   have hadj_af1 : G.Adj (P[a]'halen) (Q[1]'hQ1lt) := by
     rw [← hQ0]
     exact (PathBasics.path_adj_iff hQl hQpos hQ1lt).mpr (Or.inl rfl)

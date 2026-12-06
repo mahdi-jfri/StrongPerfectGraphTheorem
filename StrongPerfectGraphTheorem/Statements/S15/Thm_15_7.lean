@@ -67,7 +67,7 @@ private theorem succ_mod_eq157 {n i : ℕ} (hi : i < n) :
     (i + 1) % n = if i + 1 = n then 0 else i + 1 := by
   by_cases h : i + 1 = n
   · simp [h]
-  · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
 
 /-- A cycle of length `≥ 4` has no triangle: three pairwise distinct indices cannot be
 pairwise cyclically consecutive. -/
@@ -247,7 +247,7 @@ private theorem core (G : SimpleGraph V) (hG : InF6 G) (C D : List V)
     have hu' : u ∈ SPGT.interior Q := List.dropLast_subset _ hu
     obtain ⟨-, hune, hunadj⟩ := hQint u hu'
     rw [SimpleGraph.compl_adj] at hunadj
-    push_neg at hunadj
+    push Not at hunadj
     exact hunadj (Ne.symm hune)
   -- "contrary to 15.6"
   obtain ⟨-, h2⟩ :=

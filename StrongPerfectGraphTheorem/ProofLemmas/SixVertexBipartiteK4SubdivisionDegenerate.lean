@@ -148,7 +148,7 @@ private theorem bipartite_six_four_branches_cycle
     have hNyS : H.neighborSet y ⊆ S := by
       intro w hw
       have hp := hproper hw
-      simp only [S, Set.mem_setOf_eq, Fin.ext_iff] at hxy hp ⊢
+      simp only [S, Set.mem_ofPred_eq, Fin.ext_iff] at hxy hp ⊢
       omega
     have hT3 : 3 ≤ T.ncard := le_trans hx (Set.ncard_le_ncard hNxT (Set.toFinite _))
     have hS3 : 3 ≤ S.ncard := le_trans hy (Set.ncard_le_ncard hNyS (Set.toFinite _))

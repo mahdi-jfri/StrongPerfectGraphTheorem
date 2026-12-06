@@ -301,12 +301,12 @@ theorem branchVertices_eq {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) :
   have hml : ((Fin.last m : Fin (m + 1)) : ℕ) = m := rfl
   have hnl : ((Fin.last n : Fin (n + 1)) : ℕ) = n := rfl
   ext w
-  simp only [branchVertices, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+  simp only [branchVertices, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
     c1, c2, c3, c4]
   constructor
   · intro hw
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨h1, h2, h3, h4⟩ := hcon
     have hle : ((host m n).neighborSet w).ncard ≤ 2 := by
       rcases w with i | i

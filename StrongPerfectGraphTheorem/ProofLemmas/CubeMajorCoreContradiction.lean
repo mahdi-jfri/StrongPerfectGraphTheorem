@@ -105,11 +105,11 @@ theorem CubeMajorCoreContradiction [Fintype V] [DecidableEq V] (hB : Berge G) {A
   -- `B₂` and `D₂` are nonempty
   obtain ⟨bout, hboutB, hboutX⟩ : ∃ u, u ∈ B ∧ u ∉ X := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hB2 fun u hu => hcon u hu
   obtain ⟨dout, hdoutD, hdoutX⟩ : ∃ u, u ∈ D ∧ u ∉ X := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hD2 fun u hu => hcon u hu
   -- the partition `(D₁, D₂)` of `D`
   have hDpart : (D ∩ X) ∪ (D \ X) = D := by
@@ -226,7 +226,7 @@ theorem CubeMajorCoreContradiction [Fintype V] [DecidableEq V] (hB : Berge G) {A
   -- *"Hence there is a square `a₁-b₁-b₂-a₂-a₁` with `a₁ ∈ A₁` and `a₂ ∈ A₂`."*
   obtain ⟨aout, haoutA, haoutX⟩ : ∃ u, u ∈ A ∧ u ∉ X := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hA2 fun u hu => hcon u hu
   have hApart : (A ∩ X) ∪ (A \ X) = A := by
     ext u

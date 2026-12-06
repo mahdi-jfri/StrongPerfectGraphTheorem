@@ -274,19 +274,19 @@ theorem IntV_which (h0R : 0 < R) (hRP : R < P) (hPQ : P < Q) (hQn : Q < n)
   unfold IntV at h
   unfold whichE
   rcases h with ⟨hp, hk⟩ | ⟨hp, hk⟩ | ⟨hp, hk⟩ | ⟨hp, hk⟩
-  · rw [if_pos (by omega : k < R)]
+  · rw [ite_eq_left (by omega : k < R)]
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · rfl
     · exact Sym2.eq_swap
-  · rw [if_neg (by omega : ¬ k < R), if_pos (by omega : k < P)]
+  · rw [ite_eq_right (by omega : ¬ k < R), ite_eq_left (by omega : k < P)]
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · rfl
     · exact Sym2.eq_swap
-  · rw [if_neg (by omega : ¬ k < R), if_neg (by omega : ¬ k < P), if_pos (by omega : k < Q)]
+  · rw [ite_eq_right (by omega : ¬ k < R), ite_eq_right (by omega : ¬ k < P), ite_eq_left (by omega : k < Q)]
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · rfl
     · exact Sym2.eq_swap
-  · rw [if_neg (by omega : ¬ k < R), if_neg (by omega : ¬ k < P), if_neg (by omega : ¬ k < Q)]
+  · rw [ite_eq_right (by omega : ¬ k < R), ite_eq_right (by omega : ¬ k < P), ite_eq_right (by omega : ¬ k < Q)]
     rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · rfl
     · exact Sym2.eq_swap

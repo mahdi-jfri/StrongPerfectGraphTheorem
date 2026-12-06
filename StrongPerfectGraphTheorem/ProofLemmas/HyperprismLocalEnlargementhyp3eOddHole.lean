@@ -200,7 +200,7 @@ theorem primeCompleteB
     (hCnone : ∀ z ∈ f, ∀ (i : Fin 3) (c : V), c ∈ C i → ¬ G.Adj z c) :
     ∀ i : Fin 3, Complete G (Q i) (B i \ Q i) := by
   have hswap : IsRungSplit G B A C (fun k => B k \ Q k) (fun k => A k \ P k) := by
-    refine ⟨fun m => Set.diff_subset, fun m => Set.diff_subset, ?_⟩
+    refine ⟨fun m => Set.sdiff_subset, fun m => Set.sdiff_subset, ?_⟩
     intro m p a b hp
     have hrev : IsRungFrom G A B C m p.reverse b a := by
       refine ⟨hp.2.1, hp.1, PathBasics.isPathFrom_reverse hp.2.2.1, ?_⟩

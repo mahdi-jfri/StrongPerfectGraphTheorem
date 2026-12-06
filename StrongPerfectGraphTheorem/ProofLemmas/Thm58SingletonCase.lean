@@ -297,7 +297,7 @@ theorem thm58SingletonCase (G : SimpleGraph V) (hG : Berge G)
     have hNb₁ : N b₁ ∩ {x : V | x ∈ TrackToRungPath.trackRung φ q hqt} =
         {(↑(φ ⟨s(q[0]'(by omega), q[0 + 1]'(by omega)), hE0⟩) : V)} := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hx1, hx2⟩
         rw [hN b₁] at hx1
@@ -321,7 +321,7 @@ theorem thm58SingletonCase (G : SimpleGraph V) (hG : Berge G)
       have hidx : q[q.length - 2 + 1]'(by omega) = q[q.length - 1]'(by omega) :=
         SubdivisionCounting.getElem_eq_of_index_eq q (by omega) _ _
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hx1, hx2⟩
         rw [hN b₂] at hx1
@@ -445,7 +445,7 @@ theorem thm58SingletonCase (G : SimpleGraph V) (hG : Berge G)
     have hNb₁ : N b₁ ∩ {x : V | x ∈ TrackToRungPath.trackRung φ q hqt} =
         {(↑(φ ⟨s(q[0]'(by omega), q[0 + 1]'(by omega)), hE0⟩) : V)} := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hx1, hx2⟩
         rw [hN b₁] at hx1
@@ -463,7 +463,7 @@ theorem thm58SingletonCase (G : SimpleGraph V) (hG : Berge G)
     have hNb₂ : N b₂ ∩ {x : V | x ∈ TrackToRungPath.trackRung φ q hqt} =
         {(↑(φ ⟨s(q[q.length - 2]'(by omega), q[q.length - 2 + 1]'(by omega)), hEl⟩) : V)} := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hx1, hx2⟩
         rw [hN b₂] at hx1

@@ -56,7 +56,7 @@ theorem even_line_ends (A B : ℕ → Prop)
   classical
   intro a b
   induction b using Nat.strong_induction_on generalizing a with
-  | h b ih =>
+  | ind b ih =>
     intro hl
     have hablt := hl.2.1
     have finish (C D : ℕ → Prop) (hD0 : D 0)

@@ -133,11 +133,11 @@ theorem q_has_nbr_in_A3 {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
     rwa [he] at h
   have hqnn : ∃ w ∈ wheelSystemX x (t - 2), ¬ G.Adj q w := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hqnc fun w hw => hcon w hw
   have hx1nn : ∃ w ∈ wheelSystemX x (t - 2), ¬ G.Adj (x (t - 1)) w := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hx1nc fun w hw => hcon w hw
   have hX2anti : AnticonnectedSet G (wheelSystemX x (t - 2)) :=
     Thm203Prelim.anticonnected_wheelSystemX hws (t - 2) (by omega)
@@ -265,7 +265,7 @@ theorem q_has_nbr_in_A3 {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
     exfalso
     have hXP : S ⊆ {v : V | v ∈ z :: (Q ++ [x t])}ᶜ := by
       intro s hs hmem
-      simp only [Set.mem_setOf_eq, PathAttach.mem_cons_append_singleton] at hmem
+      simp only [Set.mem_ofPred_eq, PathAttach.mem_cons_append_singleton] at hmem
       rcases hmem with h | h | h
       · exact hzS (h ▸ hs)
       · exact hQnotS s h hs
@@ -301,7 +301,7 @@ theorem q_has_nbr_in_A3 {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
     exact ⟨k - 1, by omega⟩
   -- ### PAPER: "The antipath `x_t-x_{t−1}-Q-q` is therefore odd"
   by_contra hqno
-  push_neg at hqno
+  push Not at hqno
   have hQr : IsPathFrom Gᶜ Q.reverse (x (t - 1)) q := PathBasics.isPathFrom_reverse hQp
   have hP2 : IsPathFrom Gᶜ (x t :: Q.reverse) (x t) q := by
     refine PathAttach.isPathFrom_cons hQr ?_ (by simpa using hxtQ) ?_

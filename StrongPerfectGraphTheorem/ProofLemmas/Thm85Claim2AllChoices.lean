@@ -84,10 +84,10 @@ theorem allChoices
   obtain ⟨phi⟩ := hForms.2.2
   let K : Set V := ⋃ (a : U) (b : U) (_ : J.Adj a b), {z : V | z ∈ R a b}
   have hc1K : c1 ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨v, e1, he1, hc1R⟩
   have hc2K : c2 ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨v, e2, he2, hc2R⟩
   have hFormsK : FormsLineGraph G J S N R H := hForms
   have hphiK : H.lineGraph ≃g G.induce K := phi

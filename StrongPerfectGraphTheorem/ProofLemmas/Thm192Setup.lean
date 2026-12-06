@@ -86,7 +86,7 @@ private theorem reachable_induce_mono {G : SimpleGraph V} {A B : Set V} (hAB : A
 theorem wheelSystemX_one (x : ℕ → V) :
     wheelSystemX x 1 = ({x 0, x 1} : Set V) := by
   ext v
-  simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨j, hj, rfl⟩
     interval_cases j
@@ -288,7 +288,7 @@ theorem wheel_complete_vertex_in_A1 {G : SimpleGraph V} {z : V} {A₀ : Set V}
     ∃ a ∈ wheelSystemA G z A₀ x 1, VertexComplete G a W := by
   obtain ⟨-, -, a, b, c, d, ha, hb, hc, hd, hab, hcd, hac, had, hbc, hbd⟩ := hW
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have step : ∀ w : V, w ∈ C → VertexComplete G w W → w = x 0 ∨ w = x 1 ∨ w = z := by
     intro w hw hwW
     rcases hCsub hw with h | h

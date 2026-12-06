@@ -70,9 +70,9 @@ theorem window_transport (H : SimpleGraph W) {B : List W} (hB : IsBranch H B)
   have hmem : ∀ t ∈ Pᶜ, π t ∈ Outside C \ P := by
     intro t ht
     by_cases hti : t ∈ trackInterior C
-    · simpa only [hπ, if_pos hti] using hw₀
-    · exact ⟨by simpa only [hπ, if_neg hti, Outside, Set.mem_setOf_eq] using hti,
-        by simpa only [hπ, if_neg hti, Set.mem_compl_iff] using ht⟩
+    · simpa only [hπ, ite_eq_left hti] using hw₀
+    · exact ⟨by simpa only [hπ, ite_eq_right hti, Outside, Set.mem_ofPred_eq] using hti,
+        by simpa only [hπ, ite_eq_right hti, Set.mem_compl_iff] using ht⟩
   have hstep : ∀ c ∈ Pᶜ, ∀ t ∈ Pᶜ, H.Adj c t →
       π c = π t ∨ (H.deleteEdges (trackEdges C)).Adj (π c) (π t) := by
     intro c hc t ht hadj
@@ -82,10 +82,10 @@ theorem window_transport (H : SimpleGraph W) {B : List W} (hB : IsBranch H B)
       have hedge : s(c, t) ∈ trackEdges C := hsub ⟨hadj, Sym2.mem_mk_left _ _⟩
       have htC : t ∈ C := mem_slice_of_mem_trackEdges hedge (Sym2.mem_mk_right _ _)
       by_cases hti : t ∈ trackInterior C
-      · left; simp only [hπ, if_pos hci, if_pos hti]
+      · left; simp only [hπ, ite_eq_left hci, ite_eq_left hti]
       · left
         have hte := hends t (end_of_mem_slice hB.1.2.1 hij hj htC hti) ht
-        simp only [hπ, if_pos hci, if_neg hti]
+        simp only [hπ, ite_eq_left hci, ite_eq_right hti]
         exact hte.symm
     · by_cases hti : t ∈ trackInterior C
       · have hsub := internal_incident_subset hB hij hj hti
@@ -93,10 +93,10 @@ theorem window_transport (H : SimpleGraph W) {B : List W} (hB : IsBranch H B)
         have hcC : c ∈ C := mem_slice_of_mem_trackEdges hedge (Sym2.mem_mk_left _ _)
         left
         have hce := hends c (end_of_mem_slice hB.1.2.1 hij hj hcC hci) hc
-        simp only [hπ, if_neg hci, if_pos hti]
+        simp only [hπ, ite_eq_right hci, ite_eq_left hti]
         exact hce
       · right
-        simp only [hπ, if_neg hci, if_neg hti]
+        simp only [hπ, ite_eq_right hci, ite_eq_right hti]
         refine SimpleGraph.deleteEdges_adj.mpr ⟨hadj, ?_⟩
         intro hedge
         have hcC : c ∈ C := mem_slice_of_mem_trackEdges hedge (Sym2.mem_mk_left _ _)
@@ -107,7 +107,7 @@ theorem window_transport (H : SimpleGraph W) {B : List W} (hB : IsBranch H B)
   have hrun := rchIn_map (H := H) (G := H.deleteEdges (trackEdges C)) π hmem hstep h
   have hai : a ∉ trackInterior C := ha.1
   have hbi : b ∉ trackInterior C := hb.1
-  simpa only [hπ, if_neg hai, if_neg hbi] using hrun
+  simpa only [hπ, ite_eq_right hai, ite_eq_right hbi] using hrun
 
 /-! ### The exceptional piece lies inside the window -/
 

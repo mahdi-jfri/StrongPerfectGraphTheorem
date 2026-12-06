@@ -51,7 +51,7 @@ theorem thm75Separation (G : SimpleGraph V) (Z S T : Set V)
     have hLsub : L ⊆ Zᶜ := by
       rintro x ⟨C, hC, -, hxC⟩
       exact hC.1 hxC
-    rw [Set.union_diff_cancel' (le_refl L) hLsub]
+    rw [Set.union_sdiff_cancel' (le_refl L) hLsub]
   · exact Set.disjoint_sdiff_right
   · -- no edge between `L` and `Zᶜ \ L`
     rintro x ⟨C, hC, hCS, hxC⟩ y ⟨hyZ, hyL⟩ hadj

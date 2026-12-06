@@ -52,7 +52,7 @@ theorem exists_birth {G : SimpleGraph V} {A C B : Set V} {x : List V} {a : V}
   classical
   have hex : ∃ i : ℕ, ∃ hi : i < x.length, ¬ G.Adj a (x[i]'hi) := by
     rw [VertexComplete] at hanc
-    push_neg at hanc
+    push Not at hanc
     obtain ⟨v, hv, hnav⟩ := hanc
     obtain ⟨i, hi, hiv⟩ := List.mem_iff_getElem.mp hv
     exact ⟨i, hi, by simpa [hiv] using hnav⟩

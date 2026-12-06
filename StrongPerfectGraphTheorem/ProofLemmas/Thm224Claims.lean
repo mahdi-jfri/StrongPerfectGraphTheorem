@@ -189,7 +189,7 @@ theorem exists_uPath {G : SimpleGraph V} (hG : InF8 G) {C : List V} {Y : Set V}
     ⟨Nat.find hQex, Nat.find_spec hQex, fun m hm => Nat.find_min hQex hm⟩
   have hkle : k ≤ R.length - 2 := by
     by_contra hgt
-    push_neg at hgt
+    push Not at hgt
     exact hkmin (R.length - 2) hgt hwit
   have hklt : k < R.length := by omega
   obtain ⟨vk, hvkq, hvknbr⟩ := hk
@@ -210,7 +210,7 @@ theorem exists_uPath {G : SimpleGraph V} (hG : InF8 G) {C : List V} {Y : Set V}
       rw [List.getLast?_eq_getElem?, List.length_take,
         show min (k + 1) R.length = k + 1 by omega]
       simp only [Nat.add_sub_cancel]
-      rw [List.getElem?_take, if_pos (Nat.lt_succ_self k)]
+      rw [List.getElem?_take, ite_eq_left (Nat.lt_succ_self k)]
     rw [hlast, hvkq] at hun
     have hune : un = vk := by
       simpa only [Option.mem_def, Option.some.injEq] using hun.symm

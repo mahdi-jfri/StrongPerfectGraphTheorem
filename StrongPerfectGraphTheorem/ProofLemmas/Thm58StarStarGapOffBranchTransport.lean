@@ -71,7 +71,7 @@ theorem incidentEdges_del {c : W} (hc : c ∈ S) :
   ext e
   induction e using Sym2.ind with
   | _ x y =>
-    simp only [incidentEdges, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_diff,
+    simp only [incidentEdges, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_sdiff,
       Sym2.map_mk, SimpleGraph.mem_edgeSet]
     constructor
     · rintro ⟨hadj, hmem⟩

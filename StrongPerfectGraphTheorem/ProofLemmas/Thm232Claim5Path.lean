@@ -276,7 +276,7 @@ theorem exists_claim5_path (G : SimpleGraph V) (C : List V) (Y : Set V)
     rw [List.dropLast_eq_take]
     exact isPathList_take hpath.1 (by omega)
   have hdropHead : (T.dropLast).head? = some z := by
-    rw [List.dropLast_eq_take, List.head?_take, if_neg (by omega)]
+    rw [List.dropLast_eq_take, List.head?_take, ite_eq_right (by omega)]
     exact hpath.2.1
   have hdropA : ∀ v ∈ T.dropLast, v ∉ A₀ := by
     intro v hv hvA

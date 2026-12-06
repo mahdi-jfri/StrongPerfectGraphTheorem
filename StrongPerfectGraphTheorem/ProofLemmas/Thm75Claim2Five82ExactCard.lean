@@ -935,8 +935,8 @@ theorem replacement_dominance {V U : Type*} [Fintype V] [DecidableEq V] [Fintype
       ctx.K ctx.Rset ctx.T ctx.F Y rep.appearance d
       (ctx.clique_subset_K ctx.c₁) (ctx.clique_subset_K ctx.c₂) ctx.hFK
       (fun _ hx => ctx.not_complete hx) ctx.hYne ctx.hYanti ctx.hYmax
-      (fun _ hx => by simpa only [ctx.hX, Set.mem_setOf_eq] using hc₁ hx)
-      (fun _ hx => by simpa only [ctx.hX, Set.mem_setOf_eq] using hc₂ hx)
+      (fun _ hx => by simpa only [ctx.hX, Set.mem_ofPred_eq] using hc₁ hx)
+      (fun _ hx => by simpa only [ctx.hX, Set.mem_ofPred_eq] using hc₂ hx)
 
 /-- The old attachment on the retained side remains an attachment, and `F` meets the
 opposite new side. All new forbidden vertices are in `X`, which `F` avoids. -/

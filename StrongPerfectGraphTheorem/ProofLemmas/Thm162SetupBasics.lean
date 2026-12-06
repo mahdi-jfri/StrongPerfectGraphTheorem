@@ -138,12 +138,12 @@ theorem fk_adj_range (hs : Setup G C Y P q f b a c k) (hp : 0 < C.length) {d : �
     (hd : d < C.length) (hadj : G.Adj (f k) (q d)) : a ≤ d ∧ d ≤ c := by
   constructor
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     rcases Nat.eq_zero_or_pos d with rfl | hd0
     · exact hs.notAdjLstBase hadj
     · exact hs.minSpec d hd0 hcon hadj
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hs.maxSpec d hcon hd hadj
 
 theorem f_ne (hs : Setup G C Y P q f b a c k) {s t : ℕ} (hsl : s < P.length) (htl : t < P.length)

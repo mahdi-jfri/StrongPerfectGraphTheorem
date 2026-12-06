@@ -88,7 +88,7 @@ private theorem side_three_le
   have hsupport : {v : V | v ∈ Q} = X := by
     rw [← hX]
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · intro hx
       have hxX := hQX x hx

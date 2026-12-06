@@ -83,7 +83,7 @@ theorem mem_R_iff {e : Sym2 (Fin n)} (he : e ∈ H.edgeSet) :
     (φ ⟨e, he⟩ : V) ∈ R ↔ e ∈ trackEdges q := by
   have : ((φ ⟨e, he⟩ : V) ∈ {x : V | x ∈ R}) ↔ (φ ⟨e, he⟩ : V) ∈ edgeImage φ (trackEdges q) := by
     rw [hc.rungSet]
-  rw [Set.mem_setOf_eq] at this
+  rw [Set.mem_ofPred_eq] at this
   rw [this, image_mem_iff he]
 
 theorem a₁_mem_star₁ : hc.a₁ ∈ N c₁ :=

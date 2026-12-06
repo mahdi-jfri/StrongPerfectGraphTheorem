@@ -106,13 +106,13 @@ theorem DoubleSplitUniversalColorClique
     refine ⟨fun w => if K.Adj w (c j0) then Sum.inr () else Sum.inl j0, ?_⟩
     intro w
     by_cases h : K.Adj w (c j0)
-    · exact Or.inl ⟨if_pos h, h⟩
-    · exact Or.inr ⟨if_neg h, h⟩
+    · exact Or.inl ⟨ite_eq_left h, h⟩
+    · exact Or.inr ⟨ite_eq_right h, h⟩
   obtain ⟨dc, hdc0, hdcne⟩ : ∃ dc : Fin n → Fin n ⊕ Unit,
       dc j0 = Sum.inr () ∧ ∀ j, j ≠ j0 → dc j = Sum.inl j := by
     refine ⟨fun j => if j = j0 then Sum.inr () else Sum.inl j, ?_, ?_⟩
-    · exact if_pos rfl
-    · intro j hj; exact if_neg hj
+    · exact ite_eq_left rfl
+    · intro j hj; exact ite_eq_right hj
   -- ## the coloring, valued in `Fin n ⊕ Unit`
   obtain ⟨colu, hcolu_a, hcolu_b, hcolu_c, hcolu_d⟩ :
       ∃ colu : W → Fin n ⊕ Unit,
@@ -248,7 +248,7 @@ theorem DoubleSplitUniversalColorClique
     refine ⟨fun j => if h : j ∈ J then ⟨j, h⟩ else ⟨j0, hj0⟩, ?_⟩
     intro j hj
     dsimp only
-    rw [dif_pos hj]
+    rw [dite_eq_left hj]
   have hmapne : ∀ u v : Fin n ⊕ Unit,
       (∀ j, u = Sum.inl j → j ∈ J) → (∀ j, v = Sum.inl j → j ∈ J) →
       u ≠ v → Sum.map mk id u ≠ Sum.map mk id v := by
@@ -284,7 +284,7 @@ theorem DoubleSplitUniversalColorClique
     intro j hj
     have h : ∃ y : W, y ∈ X ∧ (y = c j ∨ y = d j) ∧ K.Adj z y := hzall j hj
     dsimp only
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact h.choose_spec
   obtain ⟨ridx, hridx_c, hridx_d⟩ :
       ∃ r : W → Fin n, (∀ j, r (c j) = j) ∧ (∀ j, r (d j) = j) := by

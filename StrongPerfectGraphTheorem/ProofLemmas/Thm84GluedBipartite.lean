@@ -121,7 +121,7 @@ theorem cycle_case (L : U → U → ℕ)
     · rw [hcc] at hclen; simp at hclen; omega
     · exact ⟨x, t, rfl⟩
   have h1 : x :: (t ++ [a]) = a :: w.support.tail := by
-    rw [← SimpleGraph.Walk.support_eq_cons w, ← hsplit, hct]
+    rw [SimpleGraph.Walk.cons_tail_support w, ← hsplit, hct]
     rfl
   rw [List.cons.injEq] at h1
   obtain ⟨hxa, hta⟩ := h1
@@ -153,7 +153,7 @@ theorem split_of_not_nodup [DecidableEq U] (L : U → U → ℕ) {b a : U} (p : 
       p'.length + C.length = p.length ∧ 1 ≤ C.length ∧
       walkSum L p' + walkSum L C = walkSum L p := by
   rw [List.nodup_iff_count_le_one] at hnd
-  push_neg at hnd
+  push Not at hnd
   obtain ⟨x, hx2⟩ := hnd
   have hxmem : x ∈ p.support := List.count_pos_iff.mp (by omega)
   obtain ⟨p1, p2, hspec, hcount1⟩ :
@@ -212,7 +212,7 @@ theorem closed_even [DecidableEq U] (L : U → U → ℕ)
     intro a w hw
     by_cases hle : w.length ≤ n
     · exact ih a w hle
-    push_neg at hle
+    push Not at hle
     have hwn : w.length = n + 1 := by omega
     cases w with
     | nil => rw [walkSum_nil]; exact ⟨0, rfl⟩
@@ -320,7 +320,7 @@ theorem gcol_spec (J : SimpleGraph U) (T : U → U → List Wt) (f : U → ZMod 
   have hex : ∃ p : U × U, J.Adj p.1 p.2 ∧ ∃ i : ℕ, (T p.1 p.2)[i]? = some w :=
     ⟨(a, b), hab, j, hj⟩
   unfold gcol
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact huniq _ _ hex.choose_spec.1 _ hex.choose_spec.2.choose_spec
 
 end Colour
@@ -445,7 +445,7 @@ theorem glued_isBipartite {U : Type*} [Fintype U] {Wt : Type*} [Finite Wt]
         hdisjint a b u v hab huv (Ne.symm hsame) w hc hwq
       have hicase : i = 0 ∨ i = (T u v).length - 1 := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         obtain ⟨hc0, hc1⟩ := hc
         apply hnq
         have hmem := mem_trackInterior_getElem' (T u v) (i - 1) (by omega)
@@ -453,7 +453,7 @@ theorem glued_isBipartite {U : Type*} [Fintype U] {Wt : Type*} [Finite Wt]
         exact hmem
       have hjcase : j = 0 ∨ j = (T a b).length - 1 := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         obtain ⟨hc0, hc1⟩ := hc
         apply hnp
         have hmem := mem_trackInterior_getElem' (T a b) (j - 1) (by omega)

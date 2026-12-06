@@ -352,7 +352,7 @@ theorem thm_3_3 (G : SimpleGraph V) (hG : Berge G)
     have hset : {x : V | x ∈ q.dropLast} =
         {x : V | x ∈ (Q.drop 1).take (n - 1 - 1 + 1)} := by
       ext y
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [hZ1 y, PathBasics.mem_slice_iff Q (show 1 ≤ n - 1 by omega)
         (show n - 1 < Q.length by omega)]
       constructor
@@ -368,7 +368,7 @@ theorem thm_3_3 (G : SimpleGraph V) (hG : Berge G)
     have hset : {x : V | x ∈ q.tail} =
         {x : V | x ∈ (Q.drop 2).take (n - 2 + 1)} := by
       ext y
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [hZ2 y, PathBasics.mem_slice_iff Q (show 2 ≤ n by omega)
         (show n < Q.length by omega)]
     rw [hset]
@@ -421,7 +421,7 @@ theorem thm_3_3 (G : SimpleGraph V) (hG : Berge G)
   have hZ0anti : AnticonnectedSet G {x : V | x ∈ q} := by
     have hset : {x : V | x ∈ q} = {x : V | x ∈ (Q.drop 1).take (n - 1 + 1)} := by
       ext y
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [hZ0 y, PathBasics.mem_slice_iff Q (show 1 ≤ n by omega)
         (show n < Q.length by omega)]
     rw [hset]

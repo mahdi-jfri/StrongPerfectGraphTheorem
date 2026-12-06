@@ -90,17 +90,17 @@ private noncomputable def pairInd (w : ℕ → Prop) (t : ℕ) : ℕ := if w t �
 
 private theorem pairInd_eq_zero_left {w : ℕ → Prop} {t : ℕ} (h : ¬ w t) : pairInd w t = 0 := by
   simp only [pairInd]
-  exact if_neg (fun hc => h hc.1)
+  exact ite_eq_right (fun hc => h hc.1)
 
 private theorem pairInd_eq_zero_right {w : ℕ → Prop} {t : ℕ} (h : ¬ w (t + 1)) :
     pairInd w t = 0 := by
   simp only [pairInd]
-  exact if_neg (fun hc => h hc.2)
+  exact ite_eq_right (fun hc => h hc.2)
 
 private theorem pairInd_eq_one {w : ℕ → Prop} {t : ℕ} (h1 : w t) (h2 : w (t + 1)) :
     pairInd w t = 1 := by
   simp only [pairInd]
-  exact if_pos ⟨h1, h2⟩
+  exact ite_eq_left ⟨h1, h2⟩
 
 private theorem pair_parity_aux (w : ℕ → Prop) :
     ∀ (d a b : ℕ), b - a ≤ d → a ≤ b → ¬ w a → ¬ w b →
@@ -529,10 +529,10 @@ private theorem pairInd_cycVert (hC : IsHoleList G C) (W : Set V) (m : ℕ) :
     pairInd (SegmentBasics.CycVert G W C) m = if WheelParity.CycEdge G W C m then 1 else 0 := by
   by_cases h : WheelParity.CycEdge G W C m
   · obtain ⟨h1, h2⟩ := (YEdgeConfiguration.cycEdge_iff hC).mp h
-    rw [pairInd_eq_one h1 h2, if_pos h]
+    rw [pairInd_eq_one h1 h2, ite_eq_left h]
   · have hn : ¬ (SegmentBasics.CycVert G W C m ∧ SegmentBasics.CycVert G W C (m + 1)) :=
       fun hc => h ((YEdgeConfiguration.cycEdge_iff hC).mpr hc)
-    simp only [pairInd, if_neg hn, if_neg h]
+    simp only [pairInd, ite_eq_right hn, ite_eq_right h]
 
 /-- **Steps 3 and 4 of the printed paragraph.**
 
@@ -623,8 +623,8 @@ private theorem exists_odd_line
         exact WheelParity.cycEdge_periodic (kS + s)
       rw [pairInd_cycVert hC]
       by_cases h : WheelParity.CycEdge G (Y ∪ {v}) C (kS + s)
-      · rw [if_pos (hiff.mpr h), if_pos h]
-      · rw [if_neg (fun hc => h (hiff.mp hc)), if_neg h]
+      · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
+      · rw [ite_eq_right (fun hc => h (hiff.mp hc)), ite_eq_right h]
     rw [Finset.sum_congr rfl e1, e0, e2]
     simp
   -- hence an odd number of edges of `S` are not `Y ∪ {v}`-complete
@@ -639,8 +639,8 @@ private theorem exists_odd_line
             + (if WheelParity.CycEdge G (Y ∪ {v}) C (kS + s) then 1 else 0) = 1 := by
         intro s _
         by_cases h : WheelParity.CycEdge G (Y ∪ {v}) C (kS + s)
-        · rw [if_neg (not_not_intro h), if_pos h]
-        · rw [if_pos h, if_neg h]
+        · rw [ite_eq_right (not_not_intro h), ite_eq_left h]
+        · rw [ite_eq_left h, ite_eq_right h]
       rw [← Finset.sum_add_distrib, Finset.sum_congr rfl hone]
       simp
     have hWeven : Even (∑ s ∈ Finset.range LS',
@@ -665,8 +665,8 @@ private theorem exists_odd_line
       and_congr h1 (not_congr h2)
     simp only [lineWeight]
     by_cases h : SegEdge C kS (LS' + 1) t ∧ ¬ WheelParity.CycEdge G (Y ∪ {v}) C t
-    · rw [if_pos (hb.mpr h), if_pos h]
-    · rw [if_neg (fun hc => h (hb.mp hc)), if_neg h]
+    · rw [ite_eq_left (hb.mpr h), ite_eq_left h]
+    · rw [ite_eq_right (fun hc => h (hb.mp hc)), ite_eq_right h]
   -- summing the weight over one full period recovers the count over `S`
   have hwin : ∑ t ∈ Finset.Ico ia (ia + C.length), lineWeight G C Y v kS (LS' + 1) t
       = ∑ s ∈ Finset.range LS',
@@ -682,7 +682,7 @@ private theorem exists_odd_line
       rw [Finset.mem_range] at hxn
       push Not at hxn
       simp only [lineWeight]
-      refine if_neg ?_
+      refine ite_eq_right ?_
       rintro ⟨⟨s, hs, hseq⟩, -⟩
       have hcancel : s % C.length = x % C.length := Nat.ModEq.add_left_cancel' kS hseq
       rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hcancel
@@ -694,8 +694,8 @@ private theorem exists_odd_line
     have hse : SegEdge C kS (LS' + 1) (kS + s) := ⟨s, by omega, rfl⟩
     simp only [lineWeight]
     by_cases h : WheelParity.CycEdge G (Y ∪ {v}) C (kS + s)
-    · rw [if_neg (fun hc => hc.2 h), if_neg (not_not_intro h)]
-    · rw [if_pos ⟨hse, h⟩, if_pos h]
+    · rw [ite_eq_right (fun hc => hc.2 h), ite_eq_right (not_not_intro h)]
+    · rw [ite_eq_left ⟨hse, h⟩, ite_eq_left h]
   -- Engine 2: some line carries an odd weight
   have hodd : ¬ Even (∑ t ∈ Finset.Ico ia (ia + C.length),
       lineWeight G C Y v kS (LS' + 1) t) := by rw [hwin]; exact hnonW
@@ -719,7 +719,7 @@ private theorem exists_odd_line
     rw [hIco, Finset.sum_singleton] at hoddline
     have hcase : SegEdge C kS (LS' + 1) c ∧ ¬ WheelParity.CycEdge G (Y ∪ {v}) C c := by
       by_contra hcw
-      simp only [lineWeight, if_neg hcw] at hoddline
+      simp only [lineWeight, ite_eq_right hcw] at hoddline
       exact hoddline ⟨0, rfl⟩
     obtain ⟨hse, hnce⟩ := hcase
     obtain ⟨hy0, hy1⟩ := hsegY c hse
@@ -745,8 +745,8 @@ private theorem exists_odd_line
       exact hint 1 (by omega) (by omega) (by simpa using hb2)
     simp only [lineWeight, segEdgeInd]
     by_cases h : SegEdge C kS (LS' + 1) t
-    · rw [if_pos ⟨h, hnoW⟩, if_pos h]
-    · rw [if_neg (fun hc => h hc.1), if_neg h]
+    · rw [ite_eq_left ⟨h, hnoW⟩, ite_eq_left h]
+    · rw [ite_eq_right (fun hc => h hc.1), ite_eq_right h]
   exact ⟨c, M, hM2, line_length_lt hn hNc hint hia hib hres, hNc, hNcM, hint,
     by rw [← hsumeq]; exact hoddline⟩
 
@@ -1020,7 +1020,7 @@ theorem no_bad_vertex_of_no_odd_ext_segment
       intro t ht
       rw [Finset.mem_Ico] at ht
       simp only [segEdgeInd]
-      exact if_neg (hcon t ht.1 ht.2)
+      exact ite_eq_right (hcon t ht.1 ht.2)
     rw [Finset.sum_congr rfl hz]
     simp
   -- a `Y`-complete edge of the line that is not an edge of `S`
@@ -1039,9 +1039,9 @@ theorem no_bad_vertex_of_no_odd_ext_segment
           (YEdgeConfiguration.cycEdge_iff hhole).mpr
             (((segEdge_iff_inSeg hn hSle).mp hse).imp (cycVert_of_inSeg hallS)
               (cycVert_of_inSeg hallS))
-        rw [if_pos hse, if_pos hce]
+        rw [ite_eq_left hse, ite_eq_left hce]
       · have hce : ¬ WheelParity.CycEdge G Y C t := fun hcc => hse (hcon t ht.1 ht.2 hcc)
-        rw [if_neg hse, if_neg hce]
+        rw [ite_eq_right hse, ite_eq_right hce]
     rw [Finset.sum_congr rfl hz]
     exact hYeven
   -- the two edges are disjoint
@@ -1150,12 +1150,12 @@ theorem no_bad_vertex_of_no_odd_ext_segment
       simp only [pairInd, segEdgeInd]
       by_cases hse : SegEdge C kS S.length (c + i)
       · have hin := (segEdge_iff_inSeg hn hSle).mp hse
-        rw [if_pos ⟨hP.mpr hin.1, hQ.mpr hin.2⟩, if_pos hse]
+        rw [ite_eq_left ⟨hP.mpr hin.1, hQ.mpr hin.2⟩, ite_eq_left hse]
       · have hnot : ¬ (OnSegH C kS S.length c M (M + 1 + (i + 1)) ∧
             OnSegH C kS S.length c M (M + 1 + (i + 1) + 1)) := by
           rintro ⟨h1, h2⟩
           exact hse ((segEdge_iff_inSeg hn hSle).mpr ⟨hP.mp h1, hQ.mp h2⟩)
-        rw [if_neg hnot, if_neg hse]
+        rw [ite_eq_right hnot, ite_eq_right hse]
     rw [Finset.sum_congr rfl e1, e0, e2, Finset.sum_Ico_eq_sum_range,
       show c + M - c = M from by omega]
     simp

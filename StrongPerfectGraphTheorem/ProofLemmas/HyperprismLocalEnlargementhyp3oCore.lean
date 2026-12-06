@@ -67,7 +67,7 @@ theorem endAttachmentB (hG : Berge G) (hH : IsHyperprism G A B C)
     (hCnone : ∀ z ∈ f, ∀ (m : Fin 3) (c : V), c ∈ C m → ¬ G.Adj z c) :
     ∃ z ∈ f, G.Adj z b₀ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxBnf : xB ∉ f := fun h =>
     hfout xB h (mem_hyperVerts_iff.mpr ⟨j, Or.inl (Or.inr hxBB)⟩)
   have hP : IsPathFrom G (f ++ [xB]) f₁ xB :=
@@ -137,7 +137,7 @@ theorem endAttachmentA (hG : Berge G) (hH : IsHyperprism G A B C)
     (hCnone : ∀ z ∈ f, ∀ (m : Fin 3) (c : V), c ∈ C m → ¬ G.Adj z c) :
     ∃ z ∈ f, G.Adj z a₁ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxAnf : xA ∉ f := fun h =>
     hfout xA h (mem_hyperVerts_iff.mpr ⟨i, Or.inl (Or.inl hxAA)⟩)
   have hfrev : IsPathFrom G f.reverse fn f₁ := PathBasics.isPathFrom_reverse hf

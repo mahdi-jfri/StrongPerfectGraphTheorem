@@ -122,7 +122,7 @@ theorem claim_two
     let Y : Set V := {z : V | z ∈ A ∧ ¬ G.Adj last z}
     have hXYunion : X ∪ Y = A := by
       ext z
-      simp only [X, Y, Set.mem_union, Set.mem_setOf_eq]
+      simp only [X, Y, Set.mem_union, Set.mem_ofPred_eq]
       tauto
     have hXYdis : Disjoint X Y := Set.disjoint_left.mpr fun z hzX hzY => hzY.2 hzX.2
     have hXne : X.Nonempty := ⟨c₀, hc₀A, hc₀adj⟩

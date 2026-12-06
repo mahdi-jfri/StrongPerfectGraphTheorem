@@ -130,7 +130,7 @@ theorem CubeAttachmentsCDComplete {V : Type*} [Fintype V] [DecidableEq V]
   obtain ⟨a₁, b₁, b₂, a₂, hsq, -, -⟩ :=
     hsq1 {x} (A \ {x}) (by
         ext u
-        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_diff]
+        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_sdiff]
         constructor
         · rintro (rfl | ⟨hu, -⟩)
           · exact hxA
@@ -203,7 +203,7 @@ theorem CubeAttachmentsCDComplete {V : Type*} [Fintype V] [DecidableEq V]
   -- the prism is long: `P` has length `≥ 2` because `c` and `d` are nonadjacent and distinct
   have hlong : 1 < pathLength P := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     interval_cases h : (pathLength P)
     · have hlen : P.length = 1 := by
         have := PathBasics.length_eq_pathLength_add_one hP.1

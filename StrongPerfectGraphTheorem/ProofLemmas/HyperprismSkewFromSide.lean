@@ -158,7 +158,7 @@ theorem connectedSet_side (hH : IsHyperprism G A B C) {i j : Fin 3} (hji : j ≠
       InducedPathExtraction.connectedSet_setOf_mem_of_isPathList
         (PathBasics.isPathList_pair hadj), by simp, by simp⟩
     intro z hz
-    simp only [Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil, or_false] at hz
+    simp only [Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false] at hz
     rcases hz with rfl | rfl
     · exact Or.inl (Or.inl hw)
     · exact Or.inr rfl

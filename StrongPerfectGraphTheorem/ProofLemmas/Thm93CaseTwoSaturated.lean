@@ -173,7 +173,7 @@ theorem saturated_common_sets (G : SimpleGraph V) (hG : Berge G)
         mem_of_missed_triangle ht4 (by simp) hyX (by simp) (fun h => d2q2 _ hb2 (h ▸ hy2))⟩
   refine ⟨?_, ?_⟩
   · intro v hv
-    simp only [hpair1, hpair2, Set.mem_union, Set.mem_setOf_eq, List.mem_cons,
+    simp only [hpair1, hpair2, Set.mem_union, Set.mem_ofPred_eq, List.mem_cons,
       List.not_mem_nil, or_false] at hv
     rcases hv with (rfl | rfl) | (rfl | rfl)
     exacts [hfour.1, hfour.2.1, hfour.2.2.1, hfour.2.2.2]

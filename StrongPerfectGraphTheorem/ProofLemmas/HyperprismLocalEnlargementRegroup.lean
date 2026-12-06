@@ -38,11 +38,11 @@ private theorem mem_regroupA_old
     (hx : x ∈ regroupA A P r) : ∃ i : Fin 3, x ∈ A i := by
   rcases fin3_cases r with rfl | rfl | rfl
   · exact ⟨0, hs.PA 0 (by simpa [regroupA] using hx)⟩
-  · simp only [regroupA, if_false, if_true, Set.mem_union] at hx
+  · simp only [regroupA, ite_false, ite_true, Set.mem_union] at hx
     rcases hx with hx | hx
     · exact ⟨1, hs.PA 1 hx⟩
     · exact ⟨2, hs.PA 2 hx⟩
-  · simp only [regroupA, if_false, Set.mem_union, Set.mem_diff] at hx
+  · simp only [regroupA, ite_false, Set.mem_union, Set.mem_sdiff] at hx
     rcases hx with (hx | hx) | hx
     · exact ⟨0, hx.1⟩
     · exact ⟨1, hx.1⟩
@@ -54,11 +54,11 @@ private theorem mem_regroupB_old
     (hx : x ∈ regroupB B Q r) : ∃ i : Fin 3, x ∈ B i := by
   rcases fin3_cases r with rfl | rfl | rfl
   · exact ⟨0, hs.QB 0 (by simpa [regroupB] using hx)⟩
-  · simp only [regroupB, if_false, if_true, Set.mem_union] at hx
+  · simp only [regroupB, ite_false, ite_true, Set.mem_union] at hx
     rcases hx with hx | hx
     · exact ⟨1, hs.QB 1 hx⟩
     · exact ⟨2, hs.QB 2 hx⟩
-  · simp only [regroupB, if_false, Set.mem_union, Set.mem_diff] at hx
+  · simp only [regroupB, ite_false, Set.mem_union, Set.mem_sdiff] at hx
     rcases hx with (hx | hx) | hx
     · exact ⟨0, hx.1⟩
     · exact ⟨1, hx.1⟩
@@ -70,11 +70,11 @@ private theorem mem_regroupC_old
     ∃ i : Fin 3, x ∈ C i := by
   rcases fin3_cases r with rfl | rfl | rfl
   · exact ⟨0, Cp_subset_C 0 (by simpa [regroupC] using hx)⟩
-  · simp only [regroupC, if_false, Fin.reduceFinMk, if_true, Set.mem_union] at hx
+  · simp only [regroupC, ite_false, Fin.reduceFinMk, ite_true, Set.mem_union] at hx
     rcases hx with hx | hx
     · exact ⟨1, Cp_subset_C 1 hx⟩
     · exact ⟨2, Cp_subset_C 2 hx⟩
-  · simp only [regroupC, if_false, Set.mem_union] at hx
+  · simp only [regroupC, ite_false, Set.mem_union] at hx
     rcases hx with (hx | hx) | hx
     · exact ⟨0, Cpp_subset_C 0 hx⟩
     · exact ⟨1, Cpp_subset_C 1 hx⟩
@@ -233,7 +233,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try { exact absurd rfl hrs }
-    all_goals simp only [A', regroupA, if_true, if_false, Set.mem_union, Set.mem_diff] at hr hsx
+    all_goals simp only [A', regroupA, ite_true, ite_false, Set.mem_union, Set.mem_sdiff] at hr hsx
     · rcases hsx with hsx | hsx
       · exact Set.disjoint_left.mp (hH.2.2.2.2.1 0 1 (by decide)) (hs.PA 0 hr) (hs.PA 1 hsx)
       · exact Set.disjoint_left.mp (hH.2.2.2.2.1 0 2 (by decide)) (hs.PA 0 hr) (hs.PA 2 hsx)
@@ -256,7 +256,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try { exact absurd rfl hrs }
-    all_goals simp only [B', regroupB, if_true, if_false, Set.mem_union, Set.mem_diff] at hr hsx
+    all_goals simp only [B', regroupB, ite_true, ite_false, Set.mem_union, Set.mem_sdiff] at hr hsx
     · rcases hsx with hsx | hsx
       · exact Set.disjoint_left.mp (hH.2.2.2.2.2.1 0 1 (by decide)) (hs.QB 0 hr) (hs.QB 1 hsx)
       · exact Set.disjoint_left.mp (hH.2.2.2.2.2.1 0 2 (by decide)) (hs.QB 0 hr) (hs.QB 2 hsx)
@@ -279,7 +279,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try { exact absurd rfl hrs }
-    all_goals simp only [C', regroupC, if_true, if_false, Set.mem_union] at hr hsx
+    all_goals simp only [C', regroupC, ite_true, ite_false, Set.mem_union] at hr hsx
     · rcases hsx with hsx | hsx
       · exact Set.disjoint_left.mp (hH.2.2.2.2.2.2.1 0 1 (by decide))
           (Cp_subset_C 0 hr) (Cp_subset_C 1 hsx)
@@ -304,7 +304,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try omega
-    all_goals simp only [A', regroupA, if_true, if_false, Set.mem_union, Set.mem_diff] at hx hy
+    all_goals simp only [A', regroupA, ite_true, ite_false, Set.mem_union, Set.mem_sdiff] at hx hy
     · rcases hy with hy | hy
       · exact complete_A hH (show (0 : Fin 3) ≠ 1 by decide) x (hs.PA 0 hx) y (hs.PA 1 hy)
       · exact complete_A hH (show (0 : Fin 3) ≠ 2 by decide) x (hs.PA 0 hx) y (hs.PA 2 hy)
@@ -326,7 +326,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try omega
-    all_goals simp only [B', regroupB, if_true, if_false, Set.mem_union, Set.mem_diff] at hx hy
+    all_goals simp only [B', regroupB, ite_true, ite_false, Set.mem_union, Set.mem_sdiff] at hx hy
     · rcases hy with hy | hy
       · exact complete_B hH (show (0 : Fin 3) ≠ 1 by decide) x (hs.QB 0 hx) y (hs.QB 1 hy)
       · exact complete_B hH (show (0 : Fin 3) ≠ 2 by decide) x (hs.QB 0 hx) y (hs.QB 2 hy)
@@ -450,9 +450,9 @@ theorem regroupIsHyperprism
         (∀ z ∈ Cp G A B C P Q i, z ∈ C' r) := by
     intro r x hr hx
     rcases fin3_cases r with rfl | rfl | rfl
-    · simp only [A', B', C', regroupA, regroupB, regroupC, if_true, Set.mem_union] at hx ⊢
+    · simp only [A', B', C', regroupA, regroupB, regroupC, ite_true, Set.mem_union] at hx ⊢
       exact ⟨0, hx, fun _ h => h, fun _ h => h, fun _ h => h⟩
-    · simp only [A', B', C', regroupA, regroupB, regroupC, if_false, if_true,
+    · simp only [A', B', C', regroupA, regroupB, regroupC, ite_false, ite_true,
         Set.mem_union] at hx ⊢
       rcases hx with ((hx | hx) | (hx | hx)) | (hx | hx)
       · exact ⟨1, Or.inl (Or.inl hx), fun _ h => Or.inl h, fun _ h => Or.inl h,
@@ -473,7 +473,7 @@ theorem regroupIsHyperprism
         (∀ z ∈ A j \ P j, z ∈ A' 2) ∧ (∀ z ∈ B j \ Q j, z ∈ B' 2) ∧
         (∀ z ∈ Cpp G A B C P Q j, z ∈ C' 2) := by
     intro y hy
-    simp only [A', B', C', regroupA, regroupB, regroupC, if_false, Set.mem_union] at hy ⊢
+    simp only [A', B', C', regroupA, regroupB, regroupC, ite_false, Set.mem_union] at hy ⊢
     rcases hy with (((hy | hy) | hy) | ((hy | hy) | hy)) | ((hy | hy) | hy)
     · exact ⟨0, Or.inl (Or.inl hy), fun _ h => Or.inl (Or.inl h), fun _ h => Or.inl (Or.inl h),
         fun _ h => Or.inl (Or.inl h)⟩
@@ -527,7 +527,7 @@ theorem regroupIsHyperprism
     rcases fin3_cases r with rfl | rfl | rfl <;>
       rcases fin3_cases s with rfl | rfl | rfl
     all_goals try omega
-    · simp only [A', B', C', regroupA, regroupB, regroupC, if_true, if_false,
+    · simp only [A', B', C', regroupA, regroupB, regroupC, ite_true, ite_false,
         Set.mem_union] at hx hy ⊢
       rcases hy with ((hyA | hyA) | (hyB | hyB)) | (hyC | hyC)
       · rcases hcrossPP (i := 0) (j := 1) (by decide) hx

@@ -155,10 +155,10 @@ theorem thm_24_6 (G : SimpleGraph V) (hG : InF11 G)
       exact htw
     -- its two ends
     have hphead : (cyc.take (M - 2)).head? = some (cyc[0]'(by omega)) := by
-      rw [List.head?_take, if_neg (by omega), List.head?_eq_getElem?,
+      rw [List.head?_take, ite_eq_right (by omega), List.head?_eq_getElem?,
         List.getElem?_eq_getElem (by omega)]
     have hplast : (cyc.take (M - 2)).getLast? = some (cyc[M - 3]'(by omega)) := by
-      rw [List.getLast?_take, if_neg (by omega)]
+      rw [List.getLast?_take, ite_eq_right (by omega)]
       have h3 : M - 2 - 1 = M - 3 := by omega
       rw [h3, List.getElem?_eq_getElem (by omega), Option.some_or]
     -- `u` and `v` are distinct, and distinct from every vertex of the path

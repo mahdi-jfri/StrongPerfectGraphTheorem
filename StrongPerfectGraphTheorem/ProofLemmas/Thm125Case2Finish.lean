@@ -117,7 +117,7 @@ theorem case2
     let A₂ : Set V := {x : V | x ∈ A ∧ ¬ G.Adj qk x}
     have hAunion : A₁ ∪ A₂ = A := by
       ext x
-      simp only [A₁, A₂, Set.mem_union, Set.mem_setOf_eq]
+      simp only [A₁, A₂, Set.mem_union, Set.mem_ofPred_eq]
       by_cases hx : G.Adj qk x <;> simp [hx]
     have hAdisj : Disjoint A₁ A₂ := by
       rw [Set.disjoint_left]

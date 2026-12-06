@@ -304,7 +304,7 @@ theorem thm224LeapExclusion
     have hbY : VertexComplete G b Y := hXY b hbX
     have hYP : Y ⊆ {v : V | v ∈ (a :: (M ++ [b]))}ᶜ := by
       intro w hw hmem
-      simp only [Set.mem_setOf_eq] at hmem
+      simp only [Set.mem_ofPred_eq] at hmem
       rcases List.mem_cons.mp hmem with rfl | hm
       · exact G.irrefl (haY w hw)
       · rcases List.mem_append.mp hm with hm' | hm'

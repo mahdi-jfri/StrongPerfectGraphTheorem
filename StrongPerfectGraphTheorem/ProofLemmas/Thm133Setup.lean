@@ -312,7 +312,7 @@ theorem exists_chain_from_vertex {G : SimpleGraph V} {A C B : Set V} {x : List V
   -- the earliest nonneighbour of `v` in `X`
   have hex : ∃ k : ℕ, ∃ hk : k < x.length, ¬ G.Adj v (x[k]'hk) := by
     rw [VertexComplete] at hvnc
-    push_neg at hvnc
+    push Not at hvnc
     obtain ⟨y, hy, hny⟩ := hvnc
     obtain ⟨k, hk, hkv⟩ := List.mem_iff_getElem.mp hy
     exact ⟨k, hk, by rw [hkv]; exact hny⟩

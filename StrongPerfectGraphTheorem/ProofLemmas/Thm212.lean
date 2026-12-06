@@ -980,7 +980,7 @@ theorem goodPath_suffix_connected {G : SimpleGraph V} {Y : Set V} {z : V}
       have hh := PathBasics.isPathList_drop hp.1 (k := k + 1) (by simp; omega)
       simpa using hh
     have hlast : (p.drop k).getLast? = some (p[p.length - 1]'(by omega)) := by
-      rw [List.getLast?_drop, if_neg (by omega), List.getLast?_eq_getElem?,
+      rw [List.getLast?_drop, ite_eq_right (by omega), List.getLast?_eq_getElem?,
         List.getElem?_eq_getElem (by omega)]
     obtain ⟨a, ha, hadj⟩ := (hp.2.2.2 (p.length - 1) (by omega)).mpr (by omega)
     exact ConnectedSetUnionAttach.connectedSet_union hA
@@ -1601,7 +1601,7 @@ theorem goodPath_prepend_suffix {G : SimpleGraph V} {Y : Set V} {z : V}
   have hPfrom : IsPathFrom G (p.drop k) p[k] p[p.length - 1] := by
     refine ⟨hP, ?_, ?_⟩
     · simp only [List.head?_drop, List.getElem?_eq_getElem hk]
-    · rw [List.getLast?_drop, if_neg (by omega), List.getLast?_eq_getElem?,
+    · rw [List.getLast?_drop, ite_eq_right (by omega), List.getLast?_eq_getElem?,
         List.getElem?_eq_getElem (by omega)]
   have hffrom : IsPathFrom G (f :: p.drop k) f p[p.length - 1] := by
     apply PathAttach.isPathFrom_cons hPfrom hfk (fun hm => hfp (List.mem_of_mem_drop hm))
@@ -2664,7 +2664,7 @@ theorem claim4_hat_outcome {G : SimpleGraph V} {Y : Set V} {z : V}
     congr 1
     simp only [List.getElem_drop]
   have hRlast : (W.drop 1).getLast? = some y := by
-    rw [List.getLast?_drop, if_neg (by omega), List.getLast?_eq_getElem?,
+    rw [List.getLast?_drop, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show W.length - 1 < W.length by omega), hWlast]
   have hR : IsPathFrom G (W.drop 1) (W[1]'(by omega)) y := ⟨hRpath, hRhead, hRlast⟩
   have hRidx : ∀ v ∈ W.drop 1, ∃ (n : ℕ) (hn : n < W.length), 1 ≤ n ∧ W[n]'hn = v := by
@@ -3038,14 +3038,14 @@ theorem claim4_hat_outcome {G : SimpleGraph V} {Y : Set V} {z : V}
     · intro v hv
       exact hBAt (hWint v hv)
     · refine ⟨W[1]'(by omega), ?_, ?_⟩
-      · simp only [Set.mem_setOf_eq]
+      · simp only [Set.mem_ofPred_eq]
         rw [PathBasics.mem_interior_iff_of_pathFrom hW]
         refine ⟨List.getElem_mem _, ?_, ?_⟩
         · rw [← hW0]; exact fun he => by have := hWnd.getElem_inj_iff.mp he; omega
         · rw [← hWlast]; exact fun he => by have := hWnd.getElem_inj_iff.mp he; omega
       · rw [← hW0]; exact hWadj01
     · refine ⟨W[W.length - 2]'(by omega), ?_, ?_⟩
-      · simp only [Set.mem_setOf_eq]
+      · simp only [Set.mem_ofPred_eq]
         rw [PathBasics.mem_interior_iff_of_pathFrom hW]
         refine ⟨List.getElem_mem _, ?_, ?_⟩
         · rw [← hW0]; exact fun he => by have := hWnd.getElem_inj_iff.mp he; omega
@@ -3622,7 +3622,7 @@ theorem endgame_claim4_hub_complete_gap {G : SimpleGraph V} {Y : Set V} {z : V}
     have hXP : wheelSystemX x t ⊆
         {v : V | v ∈ (a :: (((x (t + 1) :: q).take (i + 1)) ++ [b]))}ᶜ := by
       rintro u ⟨j, hj, rfl⟩ hmem
-      simp only [Set.mem_setOf_eq] at hmem
+      simp only [Set.mem_ofPred_eq] at hmem
       rcases List.mem_cons.mp hmem with he | hmem
       · exact G.irrefl (he ▸ hhub.2.2.2.2.2.1 j (by omega) a haY)
       rcases List.mem_append.mp hmem with hmem | hmem
@@ -3759,7 +3759,7 @@ theorem claim5_even_middle_in_path {G : SimpleGraph V} {Y : Set V} {z : V} {A₀
   have hYcmem : Yc = {v : V | v ∈ (z :: x (t + 1) :: p.take n)} := by
     ext w
     simp only [hYcdef, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.mem_setOf_eq, List.mem_cons]
+      Set.mem_ofPred_eq, List.mem_cons]
     tauto
   have hYccon : ConnectedSet G Yc := by
     rw [hYcmem]
@@ -3769,7 +3769,7 @@ theorem claim5_even_middle_in_path {G : SimpleGraph V} {Y : Set V} {z : V} {A₀
     intro a ha w hw
     have haAt : a ∈ wheelSystemA G z A₀ x t := WheelSystemBasics.wheelSystemA_mono (by omega) ha
     simp only [hYcdef, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.mem_setOf_eq] at hw
+      Set.mem_ofPred_eq] at hw
     rcases hw with (rfl | rfl) | hw
     · exact ⟨fun he => hzA1 (he ▸ ha),
         fun hadj => WheelSystemBasics.wheelSystemA_no_nbr haAt hadj.symm⟩
@@ -3886,7 +3886,7 @@ theorem claim5_even_middle_in_path {G : SimpleGraph V} {Y : Set V} {z : V} {A₀
     · rintro rfl
       intro w hw
       simp only [hYcdef, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff,
-        Set.mem_setOf_eq] at hw
+        Set.mem_ofPred_eq] at hw
       rcases hw with (rfl | rfl) | hw
       · exact SimpleGraph.compl_adj .. |>.mpr
           ⟨fun he => hzAt (he ▸ hpmAt),
@@ -4082,7 +4082,7 @@ theorem claim5_even_middle_in_A_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A�
   have hRmem : ∀ w ∈ R, w = x t ∨ w = z ∨ w = x (t + 1) ∨ w ∈ p := by
     intro w hw
     have := hRS w hw
-    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at this
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq] at this
     tauto
   have hRpos : 0 < R.length := PathBasics.path_length_pos hR.1
   have hRlt : R.length - 1 < R.length := by omega
@@ -4242,7 +4242,7 @@ theorem claim5_even_middle_in_A_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A�
       ({w : V | w ∈ ([qm] ++ R)} ∩ {w : V | w ∈ ([z] ++ (Q.reverse ++ [pm]))}) := by
     intro w hw
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hw
-    refine ⟨?_, ?_⟩ <;> simp only [Set.mem_setOf_eq, List.mem_append, List.mem_singleton,
+    refine ⟨?_, ?_⟩ <;> simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_singleton,
       List.mem_reverse] <;> rcases hw with rfl | rfl | rfl
     · exact Or.inr hxtR
     · exact Or.inl rfl
@@ -4313,7 +4313,7 @@ theorem claim5_odd_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A₀ : Set V}
     obtain ⟨d, hd⟩ := heven; exact ⟨d, by omega⟩
   have hXP : wheelSystemX x (t - 1) ⊆ {v : V | v ∈ (z :: R)}ᶜ := by
     rintro u ⟨j, hj, rfl⟩ hmem
-    simp only [Set.mem_setOf_eq] at hmem
+    simp only [Set.mem_ofPred_eq] at hmem
     rcases List.mem_cons.mp hmem with he | hmem
     · exact (hws.2.2.1 j (by omega)).2 he
     · rcases eq_or_ne (x j) (x t) with he | hne
@@ -5324,7 +5324,7 @@ theorem claim8_count {G : SimpleGraph V} {Y : Set V} {z : V} {A₀ : Set V}
         ∃ v ∈ (S ++ (x (t + 1) :: p.take (k - 1)).reverse), e = s(u, v) ∧
         EdgeComplete G (wheelSystemX x (t - 1)) u v} := by
     ext e
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨u, hu, v, hv, rfl, hedge⟩
       have hune : u ≠ z := by
@@ -6005,7 +6005,7 @@ theorem claim8_hole_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A₀ : Set V}
   -- by (5), some internal vertex of `S` is `X_{t-1}`-complete
   have hSc : ∃ v ∈ SPGT.interior S, VertexComplete G v (wheelSystemX x (t - 1)) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have huniq : ∀ v ∈ S, VertexComplete G v (wheelSystemX x (t - 1)) ↔
         v = (p[k - 1]'hk1) := by
       intro v hv
@@ -6145,7 +6145,7 @@ theorem parity_oddRun_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A₀ : Set V}
       exact hkeven
     · have hempty : {e : Sym2 V | ∃ u ∈ P, ∃ v ∈ P, e = s(u, v) ∧ EdgeComplete G Y u v} = ∅ := by
         ext e
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨u, hu, v, hv, rfl, hE⟩
         have hu' := honly u hu hE.2.1
         have hv' := honly v hv hE.2.2
@@ -6267,7 +6267,7 @@ theorem parity_oddRun_gap {G : SimpleGraph V} {Y : Set V} {z : V} {A₀ : Set V}
   have hsplitQ := Thm212RunParity.runEdges_split g (a := 1) (b := k - J) (by omega)
   have hg1 : Thm212RunParity.runEdges g 1 = 0 := by
     rw [show (1 : ℕ) = 0 + 1 from rfl, Thm212RunParity.runEdges_succ,
-      Thm212RunParity.runEdges_zero, if_neg (fun hc => hgn1 hc.2)]
+      Thm212RunParity.runEdges_zero, ite_eq_right (fun hc => hgn1 hc.2)]
   rw [hg1, hIco.symm, Nat.zero_add] at hsplitQ
   have hoddJ : Odd (Thm212RunParity.runEdges f (J + 2)) := by
     rw [Nat.odd_iff]

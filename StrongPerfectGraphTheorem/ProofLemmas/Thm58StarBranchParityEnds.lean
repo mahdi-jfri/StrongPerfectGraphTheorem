@@ -72,7 +72,7 @@ theorem end_mem_ends {p p' : List V} (hp : IsPathList G p) (hp' : IsPathList G p
     {x : V} (hx : x = p[0]'hlen ∨ x = p[p.length - 1]'(by omega)) :
     x = p'[0]'hlen' ∨ x = p'[p'.length - 1]'(by omega) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hxp : x ∈ p := by
     rcases hx with rfl | rfl <;> exact List.getElem_mem _
   obtain ⟨y, hy, z, hz, hyz, hxy, hxz⟩ :=

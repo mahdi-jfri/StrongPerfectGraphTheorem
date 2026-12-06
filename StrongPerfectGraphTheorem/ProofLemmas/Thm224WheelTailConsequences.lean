@@ -241,12 +241,12 @@ theorem thm224WheelTailConsequences
       KiteTailBasics.tail_exists_yEdge hT
     have haA₀ : a ∈ A₀ := by
       rw [hA₀]
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_insert_iff,
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_insert_iff,
         Set.mem_singleton_iff, not_or]
       exact ⟨haC, haout.2.1, haout.1, haout.2.2⟩
     have hbA₀ : b ∈ A₀ := by
       rw [hA₀]
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_insert_iff,
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_insert_iff,
         Set.mem_singleton_iff, not_or]
       exact ⟨hbC, hbout.2.1, hbout.1, hbout.2.2⟩
     exact ⟨ht1, hframe, hA₀sub, hAne, hAconn, hzA, hAnoX, hxNbr,

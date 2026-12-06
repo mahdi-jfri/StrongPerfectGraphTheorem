@@ -62,7 +62,7 @@ theorem claim2A {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ : List
   set Y : Set V := {a ∈ A | ¬ VertexComplete G a Q} with hYdef
   have hXY : X ∪ Y = A := by
     ext x
-    simp only [hXdef, hYdef, Set.mem_union, Set.mem_setOf_eq]
+    simp only [hXdef, hYdef, Set.mem_union, Set.mem_ofPred_eq]
     constructor
     · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
     · intro hx; by_cases hq : VertexComplete G x Q

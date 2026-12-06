@@ -302,9 +302,9 @@ theorem core_of_B₁_nonempty (H : SimpleGraph W) (c₁ c₂ : W)
     · exact adj_of_mem_endpoints hpart₁' (show p₁ ∈ endsAt c₁ B₁ by exact hp₁Y)
     · exact (adj_of_mem_endpoints hpart₂
         (show pₙ ∈ endsAt c₂ A₂ by exact hpₙX₂)).symm
-    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_setOf_eq] using hx₁
+    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_ofPred_eq] using hx₁
     · exact hp₁Y
-    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_setOf_eq] using hpₙX₂
+    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_ofPred_eq] using hpₙX₂
   have hpₙY₂ : pₙ ∈ Y₂ := hpₙZ.1.resolve_left hpₙX₂
   by_cases hPX₁ : ∃ r ∈ P, r ∈ X₁
   · obtain ⟨r, hrP, hrX₁⟩ := hPX₁
@@ -325,9 +325,9 @@ theorem core_of_B₁_nonempty (H : SimpleGraph W) (c₁ c₂ : W)
     · exact (adj_of_mem_endpoints hpart₂ (show x₂ ∈ endsAt c₂ A₂ by exact hx₂)).symm
     · exact adj_of_mem_endpoints hpart₂' (show pₙ ∈ endsAt c₂ B₂ by exact hpₙY₂)
     · exact (adj_of_mem_endpoints hpart₁ (show r ∈ endsAt c₁ A₁ by exact hrX₁)).symm
-    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_setOf_eq] using hx₂
+    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_ofPred_eq] using hx₂
     · exact hpₙY₂
-    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_setOf_eq] using hrX₁
+    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_ofPred_eq] using hrX₁
   have hPavoidX : ∀ z ∈ P, z ∉ X₁ ∪ X₂ := by
     intro z hzP hzX
     rcases hzX with hzX₁ | hzX₂
@@ -396,9 +396,9 @@ theorem core_of_B₁_nonempty (H : SimpleGraph W) (c₁ c₂ : W)
     · exact (adj_of_mem_endpoints hpart₂ (show x₂ ∈ endsAt c₂ A₂ by exact hx₂)).symm
     · exact adj_of_mem_endpoints hpart₂' (show pₙ ∈ endsAt c₂ B₂ by exact hpₙY₂)
     · exact (adj_of_mem_endpoints hpart₁ (show q ∈ endsAt c₁ A₁ by exact hqX₁)).symm
-    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_setOf_eq] using hx₂
+    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_ofPred_eq] using hx₂
     · exact hpₙY₂
-    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_setOf_eq] using hqX₁
+    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_ofPred_eq] using hqX₁
   · obtain ⟨R, hR, hRmem⟩ := glue_from_first hP hQ hrP hQmeet
     have hx₁R : x₁' ∉ R := by
       intro hxR
@@ -426,9 +426,9 @@ theorem core_of_B₁_nonempty (H : SimpleGraph W) (c₁ c₂ : W)
         (show x₁' ∈ endsAt c₁ A₁ by exact hx₁')).symm
     · exact adj_of_mem_endpoints hpart₁' (show p₁ ∈ endsAt c₁ B₁ by exact hp₁Y)
     · exact (adj_of_mem_endpoints hpart₂ (show q ∈ endsAt c₂ A₂ by exact hqX₂)).symm
-    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_setOf_eq] using hx₁'
+    · simpa only [Sym2.eq_swap, X₁, endsAt, Set.mem_ofPred_eq] using hx₁'
     · exact hp₁Y
-    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_setOf_eq] using hqX₂
+    · simpa only [Sym2.eq_swap, X₂, endsAt, Set.mem_ofPred_eq] using hqX₂
 
 /-- The full path argument, using symmetry when `B₂` rather than `B₁` is known to be
 nonempty. -/

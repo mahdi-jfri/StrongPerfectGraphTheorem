@@ -796,13 +796,13 @@ theorem endgame (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : Fin 
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hKR : ∀ x : V, x ∈ K → ∃ i : Fin 3, x ∈ R i := by
     intro x hx
     rw [hK] at hx
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hx
     rcases hx with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   have hfK : ∀ x ∈ f, ∀ i : Fin 3, x ∉ R i := by

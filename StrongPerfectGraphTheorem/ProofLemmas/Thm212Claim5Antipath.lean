@@ -76,7 +76,7 @@ theorem exists_odd_antipath {G : SimpleGraph V} (hG : InF5 G) {X : Set V}
   have hodd : Odd (pathLength ([z, a, b, c] : List V)) := ⟨1, rfl⟩
   have hXP : X ⊆ {v : V | v ∈ ([z, a, b, c] : List V)}ᶜ := by
     intro u hu hmem
-    simp only [Set.mem_setOf_eq, List.mem_cons, List.mem_singleton,
+    simp only [Set.mem_ofPred_eq, List.mem_cons, List.mem_singleton,
       List.not_mem_nil, or_false] at hmem
     rcases hmem with rfl | rfl | rfl | rfl
     · exact hzmem hu

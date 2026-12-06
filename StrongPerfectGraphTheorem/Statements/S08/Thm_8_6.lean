@@ -50,7 +50,7 @@ theorem thm_8_6 {U : Type*} [Fintype U] (G : SimpleGraph V) (hG : Berge G)
     AdmitsBalancedSkewPartition G := by
   classical
   by_contra hgoal
-  push_neg at hgoal
+  push Not at hgoal
   obtain ⟨hnotLine, hnotTwoJoin, hnotBalanced⟩ := hgoal
   obtain ⟨S₀, N₀, R₀, hS₀, hS₀K₀, hForms₀, hCover, hNatural, hS₀nondeg⟩ :=
     StrongPerfectGraphTheorem.ProofLemmas.NaturalAppearanceStripSystem.naturalAppearanceStripSystem
@@ -59,7 +59,7 @@ theorem thm_8_6 {U : Type*} [Fintype U] (G : SimpleGraph V) (hG : Berge G)
     rw [← hS₀K₀]
     ext x
     rw [StrongPerfectGraphTheorem.ProofLemmas.StripSystemBasics.mem_stripSystemVertices_iff]
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨u, v, huv, hx⟩
       rcases hForms₀.1 u v huv with ⟨-, s, t, hp, hsub, -, -⟩
@@ -113,13 +113,13 @@ theorem thm_8_6 {U : Type*} [Fintype U] (G : SimpleGraph V) (hG : Berge G)
     refine Set.disjoint_left.2 ?_
     intro x hxZ hxS
     exact hxZ.2 hxS
-  have hZeq : Z = (stripSystemVertices J S)ᶜ := (Set.compl_eq_univ_diff _).symm
+  have hZeq : Z = (stripSystemVertices J S)ᶜ := (Set.compl_eq_univ_sdiff _).symm
   have hLocal : ∀ F : Set V, IsComponent G Z F →
       LocalForStripSystem J S N (attachments G F (stripSystemVertices J S)) := by
     intro F hF
     apply hLocalWithMajor F
     change IsComponent G (stripSystemVertices J S ∪ Y)ᶜ F
-    rw [hYempty, Set.union_empty, Set.compl_eq_univ_diff]
+    rw [hYempty, Set.union_empty, Set.compl_eq_univ_sdiff]
     exact hF
   have hOutside : ∀ F : Set V, IsComponent G Z F →
       ∀ f ∈ F, ∀ x : V, x ∉ F → G.Adj f x → x ∈ stripSystemVertices J S := by

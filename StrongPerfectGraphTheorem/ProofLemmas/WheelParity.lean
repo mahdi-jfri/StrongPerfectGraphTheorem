@@ -93,8 +93,8 @@ theorem cycCount_add_length (k : ℕ) :
       have e : k + 1 + C.length = (k + C.length) + 1 := by ring
       rw [e, cycCount_succ, ih, cycCount_succ]
       by_cases hc : CycEdge G Y C k
-      · rw [if_pos hc, if_pos ((cycEdge_periodic k).mpr hc)]; ring
-      · rw [if_neg hc, if_neg (fun h => hc ((cycEdge_periodic k).mp h))]; ring
+      · rw [ite_eq_left hc, ite_eq_left ((cycEdge_periodic k).mpr hc)]; ring
+      · rw [ite_eq_right hc, ite_eq_right (fun h => hc ((cycEdge_periodic k).mp h))]; ring
 
 theorem cycCount_add_mul_length (k q : ℕ) :
     cycCount G Y C (k + q * C.length) = cycCount G Y C k + q * cycCount G Y C C.length := by
@@ -146,11 +146,11 @@ theorem hole_adj_index (hC : IsHoleList G C) {i j : ℕ} (hi : i < C.length) (hj
   have e1 : (i + 1) % C.length = if i + 1 = C.length then 0 else i + 1 := by
     by_cases h' : i + 1 = C.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   have e2 : (j + 1) % C.length = if j + 1 = C.length then 0 else j + 1 := by
     by_cases h' : j + 1 = C.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2] at hres
   split_ifs at hres <;> omega
 
@@ -235,7 +235,7 @@ theorem arc_count (hC : IsHoleList G C) {k L : ℕ} {Q : List V}
   have hsetimg : {i : ℕ | ∃ h : i + 1 < Q.length, EdgeComplete G Y Q[i] Q[i + 1]}
       = ↑((Finset.range (L - 1)).filter (fun t => CycEdge G Y C (k + t))) := by
     ext t
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_range]
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_range]
     constructor
     · rintro ⟨h, hE⟩
       exact ⟨by omega, (hstep t h).mp hE⟩
@@ -256,7 +256,7 @@ theorem ncard_yEdges_eq_cycCount (hC : IsHoleList G C) :
           (fun m => s(C[m % C.length]'(Nat.mod_lt _ hn),
             C[(m + 1) % C.length]'(Nat.mod_lt _ hn)))) := by
     ext e
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_image, Finset.mem_filter,
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_image, Finset.mem_filter,
       Finset.mem_range]
     constructor
     · rintro ⟨u, huC, v, hvC, rfl, hE⟩
@@ -315,11 +315,11 @@ theorem ncard_yEdges_eq_cycCount (hC : IsHoleList G C) :
     have ma1 : (a + 1) % C.length = if a + 1 = C.length then 0 else a + 1 := by
       by_cases h' : a + 1 = C.length
       · simp [h']
-      · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+      · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
     have mb1 : (b + 1) % C.length = if b + 1 = C.length then 0 else b + 1 := by
       by_cases h' : b + 1 = C.length
       · simp [h']
-      · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+      · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
     simp only at hab
     rcases Sym2.eq_iff.mp hab with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · have i1 := (List.Nodup.getElem_inj_iff hnd).mp h1
@@ -477,9 +477,9 @@ theorem sameWheelParity_succ_iff (hC : IsHoleList G C)
     rw [cycEdge_iff_getElem hn]
     simp only [Nat.mod_eq_of_lt (show i < C.length by omega), Nat.mod_eq_of_lt hi]
   by_cases hE : EdgeComplete G Y (C[i]'(by omega)) (C[i + 1]'hi)
-  · rw [if_pos (hce.mpr hE)]
+  · rw [ite_eq_left (hce.mpr hE)]
     exact iff_of_false (by omega) (not_not_intro hE)
-  · rw [if_neg (fun h => hE (hce.mp h))]
+  · rw [ite_eq_right (fun h => hE (hce.mp h))]
     exact iff_of_true (by omega) hE
 
 /-- The wrap-around case of `sameWheelParity_succ_iff`. -/
@@ -503,9 +503,9 @@ theorem sameWheelParity_wrap_iff (hC : IsHoleList G C)
     omega
   obtain ⟨r, hr⟩ := heven
   by_cases hE : EdgeComplete G Y (C[C.length - 1]'(by omega)) (C[0]'(by omega))
-  · rw [if_pos (hce.mpr hE)] at hsum
+  · rw [ite_eq_left (hce.mpr hE)] at hsum
     exact iff_of_false (by omega) (not_not_intro hE)
-  · rw [if_neg (fun h => hE (hce.mp h))] at hsum
+  · rw [ite_eq_right (fun h => hE (hce.mp h))] at hsum
     exact iff_of_true (by omega) hE
 
 end StrongPerfectGraphTheorem.ProofLemmas.WheelParity

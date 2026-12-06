@@ -229,7 +229,7 @@ private theorem other_rung_neighbor (G : SimpleGraph V) (hG : Berge G)
     intro x hx hxS
     exact hPavoid x (hFmem x hx) (Or.inl hxS)
   have hvF : v ∈ F := by
-    simp only [F, Set.mem_setOf_eq, mem_take_iff]
+    simp only [F, Set.mem_ofPred_eq, mem_take_iff]
     exact ⟨0, hPlen, by omega, hPzero⟩
   have hFint : ∀ x ∈ P.take (j + 1), x ≠ v → x ∈ interior P := by
     intro x hx hxv
@@ -246,7 +246,7 @@ private theorem other_rung_neighbor (G : SimpleGraph V) (hG : Berge G)
   have hFK : F ⊆ Kᶜ := by
     intro x hx
     change x ∈ P.take (j + 1) at hx
-    simp only [K, Set.mem_compl_iff, Set.mem_union, Set.mem_setOf_eq]
+    simp only [K, Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq]
     rintro ((hx₁ | hx₀) | hx₂)
     · exact hFnotS x hx (rung_mem_strip hr₁ x hx₁)
     · exact hFnotR₀ x hx hx₀
@@ -261,14 +261,14 @@ private theorem other_rung_neighbor (G : SimpleGraph V) (hG : Berge G)
   have hxb₁ : x ≠ b₁ := fun he => hvB b₁ hb₁B (he ▸ hvx)
   have hzatt : P[j + 1]'hk' ∈ attachments G F K := by
     refine ⟨?_, P[j]'(by omega), ?_, ?_⟩
-    · simp only [K, Set.mem_union, Set.mem_setOf_eq]
+    · simp only [K, Set.mem_union, Set.mem_ofPred_eq]
       exact Or.inl (Or.inr hkR₀)
-    · simp only [F, Set.mem_setOf_eq, mem_take_iff]
+    · simp only [F, Set.mem_ofPred_eq, mem_take_iff]
       exact ⟨j, by omega, by omega, rfl⟩
     · exact (StrongPerfectGraphTheorem.ProofLemmas.PathBasics.path_adj_succ hP.1 (i := j) hk').symm
   have hxatt : x ∈ attachments G F K := by
     refine ⟨?_, v, hvF, hvx.symm⟩
-    simp only [K, Set.mem_union, Set.mem_setOf_eq]
+    simp only [K, Set.mem_union, Set.mem_ofPred_eq]
     exact Or.inl (Or.inl hxR₁)
   have hznea₀ : P[j + 1]'hk' ≠ a₀ := by
     intro he
@@ -312,7 +312,7 @@ private theorem other_rung_neighbor (G : SimpleGraph V) (hG : Berge G)
       · exact (hvB b₂ hb₂B (hyv ▸ hyb)).elim
       · exact (hFanti y hy hyv b₂ (Or.inl (Or.inr hb₂B)) hyb).elim
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   have hR₃ : ∀ y ∈ attachments G F K, y ∉ R₂ := by
     intro y hy hyR₂
     obtain ⟨-, f, hf, hyf⟩ := hy
@@ -366,7 +366,7 @@ private theorem extra_neighbor_contradiction (G : SimpleGraph V) (hG : Berge G)
   have hPtail : IsPathList G (P.drop 1) :=
     StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hP.1 (by omega)
   have hPtailLast : (P.drop 1).getLast? = some b₀ := by
-    rw [List.getLast?_drop, if_neg (by omega)]
+    rw [List.getLast?_drop, ite_eq_right (by omega)]
     exact hP.2.2
   have hPtailSub : ∀ x ∈ P.drop 1, x ∈ P :=
     fun x hx => List.mem_of_mem_drop hx

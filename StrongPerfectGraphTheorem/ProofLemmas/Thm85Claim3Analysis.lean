@@ -59,7 +59,7 @@ theorem common_end_of_local_choice
     intro a b hab hactive
     obtain ⟨z, hzX, hzR⟩ := hmeet a b hab hactive
     have hzK : z ∈ K := by
-      simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨a, b, hab, hzR⟩
     let fe : H.edgeSet := phi.symm ⟨z, hzK⟩
     let f : Sym2 W := fe.1
@@ -101,7 +101,7 @@ theorem common_end_of_local_choice
     intro a b hab hactive
     obtain ⟨z, hzX, hzR⟩ := hmeet a b hab hactive
     have hzK : z ∈ K := by
-      simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨a, b, hab, hzR⟩
     let fe : H.edgeSet := phi.symm ⟨z, hzK⟩
     let f : Sym2 W := fe.1

@@ -85,7 +85,7 @@ theorem lineGraph_neighborSet_infinite_left {a b : W} (hab : s(a, b) ∈ H.edgeS
     intro x _ y _ hxy
     exact Sym2.congr_right.mp hxy
   have h1 : ((fun x => s(a, x)) '' (H.neighborSet a \ {b})).Infinite :=
-    ((hinf.diff (Set.finite_singleton b)).image hinj)
+    ((hinf.sdiff (Set.finite_singleton b)).image hinj)
   have hsub : (fun x => s(a, x)) '' (H.neighborSet a \ {b}) ⊆
       Subtype.val '' (H.lineGraph.neighborSet ⟨s(a, b), hab⟩) := by
     rintro _ ⟨x, ⟨hx, hxb⟩, rfl⟩
@@ -115,7 +115,7 @@ theorem two_le_degree_of_isSubdivision {U : Type*} [Fintype U] {J : SimpleGraph 
       rcases hcover x with ⟨u, rfl⟩ | ⟨u, v, huv, hx⟩
       · exact Or.inl ⟨u, rfl⟩
       · refine Or.inr ?_
-        simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+        simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
         exact ⟨u, v, List.tail_subset _ (List.dropLast_subset _ hx)⟩
     have hfin : (Set.univ : Set W).Finite := by
       refine Set.Finite.subset ?_ hsubset
@@ -151,7 +151,7 @@ theorem two_le_degree_of_isSubdivision {U : Type*} [Fintype U] {J : SimpleGraph 
       SubdivisionCounting.three_le_degree_of_three_connected J hJ u
     have hex : ∃ v₁ ∈ J.neighborSet u, ∃ v₂ ∈ J.neighborSet u, v₁ ≠ v₂ := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have hle : (J.neighborSet u).ncard ≤ 1 := by
         rw [Set.ncard_le_one (Set.toFinite _)]
         intro x hx y hy
@@ -217,12 +217,12 @@ theorem three_le_lineGraph_degree_of_branch {a b : W} (hab : s(a, b) ∈ H.edgeS
   -- two neighbours of `a` other than `b`
   have hbmem : b ∈ H.neighborSet a := hAdj
   have hcarda : (H.neighborSet a \ {b}).ncard = (H.neighborSet a).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hbmem
+    Set.ncard_sdiff_singleton_of_mem hbmem
   have hex2 : ∃ x₁ ∈ H.neighborSet a \ {b}, ∃ x₂ ∈ H.neighborSet a \ {b}, x₁ ≠ x₂ := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hle : (H.neighborSet a \ {b}).ncard ≤ 1 := by
-      rw [Set.ncard_le_one hfa.diff]
+      rw [Set.ncard_le_one hfa.sdiff]
       intro x hx y hy
       exact hno x hx y hy
     omega
@@ -230,7 +230,7 @@ theorem three_le_lineGraph_degree_of_branch {a b : W} (hab : s(a, b) ∈ H.edgeS
   -- a neighbour of `b` other than `a`
   have hamem : a ∈ H.neighborSet b := hAdj.symm
   have hcardb : (H.neighborSet b \ {a}).ncard = (H.neighborSet b).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hamem
+    Set.ncard_sdiff_singleton_of_mem hamem
   have hexy : (H.neighborSet b \ {a}).Nonempty :=
     Set.nonempty_of_ncard_ne_zero (by omega)
   obtain ⟨y, hy⟩ := hexy
@@ -303,14 +303,14 @@ theorem lineGraph_degree_le_two_of_not_branch {a b : W} (hab : s(a, b) ∈ H.edg
       have hbmem : b ∈ H.neighborSet a := hAdj
       have hamem : a ∈ H.neighborSet b := hAdj.symm
       have hcarda : (H.neighborSet a \ {b}).ncard = (H.neighborSet a).ncard - 1 :=
-        Set.ncard_diff_singleton_of_mem hbmem
+        Set.ncard_sdiff_singleton_of_mem hbmem
       have hcardb : (H.neighborSet b \ {a}).ncard = (H.neighborSet b).ncard - 1 :=
-        Set.ncard_diff_singleton_of_mem hamem
+        Set.ncard_sdiff_singleton_of_mem hamem
       have hAsub : ∀ x ∈ H.neighborSet a \ {b}, ∀ y ∈ H.neighborSet a \ {b}, x = y := by
-        rw [← Set.ncard_le_one hfa.diff]
+        rw [← Set.ncard_le_one hfa.sdiff]
         omega
       have hBsub : ∀ x ∈ H.neighborSet b \ {a}, ∀ y ∈ H.neighborSet b \ {a}, x = y := by
-        rw [← Set.ncard_le_one hfb.diff]
+        rw [← Set.ncard_le_one hfb.sdiff]
         omega
       -- split the neighbourhood into the edges through `a` and the edges through `b`
       set A : Set H.edgeSet :=
@@ -405,7 +405,7 @@ theorem three_le_lineGraph_degree_iff {U : Type*} [Fintype U] {J : SimpleGraph U
     constructor
     · intro h3
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have hna : a ∉ branchVertices H := fun hh => hno a hh (by simp)
       have hnb : b ∉ branchVertices H := fun hh => hno b hh (by simp)
       have ha2 : (H.neighborSet a).ncard ≤ 2 := by
@@ -446,7 +446,7 @@ theorem rungVertices_eq (J : SimpleGraph U) (R : U → U → List V) :
 
 theorem mem_rungVertices_iff {R : U → U → List V} {x : V} :
     x ∈ rungVertices J R ↔ ∃ u v : U, J.Adj u v ∧ x ∈ R u v := by
-  simp only [rungVertices, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+  simp only [rungVertices, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
 
 /-! ### Helpers for the `G|K` side -/
 
@@ -739,13 +739,13 @@ theorem rung_degree_le_two_of_interior (hSN : IsJStripSystem G J S N) {R : U →
     rcases (hpf.1.2.2 i j hi hj).mp hadj' with h | h
     · right
       have hij : i + 1 < (R c d).length := by omega
-      simp only [Set.mem_singleton_iff, hy₂, dif_pos hij]
+      simp only [Set.mem_singleton_iff, hy₂, dite_eq_left hij]
       rw [← hzj]
       congr 1
       omega
     · left
       have hi0 : 0 < i := by omega
-      simp only [hy₁, dif_pos hi0]
+      simp only [hy₁, dite_eq_left hi0]
       rw [← hzj]
       congr 1
       omega

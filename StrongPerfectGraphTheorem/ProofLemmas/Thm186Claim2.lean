@@ -619,9 +619,9 @@ private theorem exists_frame (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
     exact PathBasics.isPathList_take hTl (by omega)
   have hQfrom : IsPathFrom G Q (P[a]'halen) (T[k]'hklen) := by
     refine ⟨hQl, ?_, ?_⟩
-    · rw [hQdef, List.head?_take, if_neg (by omega)]
+    · rw [hQdef, List.head?_take, ite_eq_right (by omega)]
       exact hTfrom.2.1
-    · rw [hQdef, List.getLast?_take, if_neg (by omega)]
+    · rw [hQdef, List.getLast?_take, ite_eq_right (by omega)]
       simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hklen, Option.some_or]
   have hQtailPath : IsPathList G Q.tail := by
     simpa only [List.drop_one] using PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
@@ -732,7 +732,7 @@ private theorem exists_frame (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
       · exact hbY
   have hQtailF : ∀ z, z ∈ Q.tail ↔ z ∈ F := by
     intro z
-    simp only [hTailEq, Set.mem_setOf_eq]
+    simp only [hTailEq, Set.mem_ofPred_eq]
   have hQlen3 : 3 ≤ Q.length := by
     have hcard : F.ncard ≤ Q.tail.length := by
       rw [hTailEq, ← List.coe_toFinset, Set.ncard_coe_finset]
@@ -1662,7 +1662,7 @@ private theorem zero_exception_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : S
     have ht : IsPathList G Q.tail := by
       simpa only [List.drop_one] using PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
     refine ⟨ht, tail_head?_getElem (by omega), ?_⟩
-    rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+    rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show Q.length - 1 < Q.length by omega)]
   have hmemPrefix : ∀ z : V, z ∈ P.take (α + 1) ↔
       ∃ (j : ℕ) (hj : j < P.length), j ≤ α ∧ P[j]'hj = z := by
@@ -1987,7 +1987,7 @@ private theorem left_clear (G : SimpleGraph V) (X Y : Set V) (P : List V) (p₁ 
     have htailPath : IsPathList G Q.tail := by
       simpa only [List.drop_one] using PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
     refine ⟨htailPath, tail_head?_getElem (by omega), ?_⟩
-    rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+    rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show Q.length - 1 < Q.length by omega)]
   have hLfrom : IsPathFrom G ((P.drop 0).take (α - 0 + 1))
       (P[0]'h0lt) (P[α]'hαlt) := isPathFrom_slice_le hP (Nat.zero_le α) hαlt
@@ -2385,7 +2385,7 @@ private theorem last_nonempty_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : Se
     have ht : IsPathList G Q.tail := by
       simpa only [List.drop_one] using PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
     refine ⟨ht, tail_head?_getElem (by omega), ?_⟩
-    rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+    rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show Q.length - 1 < Q.length by omega)]
   let S : List V := (P.drop β).take (γ - β + 1)
   have hSfrom : IsPathFrom G S (P[β]'hβlt) (P[γ]'hγlt) := by
@@ -2618,14 +2618,14 @@ private theorem suffix_path_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
     have ht : IsPathList G Q.tail := by
       simpa only [List.drop_one] using PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
     refine ⟨ht, tail_head?_getElem (by omega), ?_⟩
-    rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+    rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show Q.length - 1 < Q.length by omega)]
   have hTailRev : IsPathFrom G Q.tail.reverse (Q[Q.length - 1]'(by omega))
       (Q[1]'(by omega)) := PathBasics.isPathFrom_reverse hTailFrom
   have hDropFrom : IsPathFrom G (P.drop β) (P[β]'hβlt) pₙ := by
     refine ⟨PathBasics.isPathList_drop hP hβlt, ?_, ?_⟩
     · rw [List.head?_drop, List.getElem?_eq_getElem hβlt]
-    · rw [List.getLast?_drop, if_neg (by omega)]
+    · rw [List.getLast?_drop, ite_eq_right (by omega)]
       exact hlast
   have hmemTail : ∀ x : V, x ∈ Q.tail.reverse ↔
       ∃ (m : ℕ) (hm : m < Q.length), 1 ≤ m ∧ Q[m]'hm = x := by
@@ -2780,7 +2780,7 @@ private theorem suffix_path_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
   have hendempty : {w : V | (w = Q[Q.length - 1]'(by omega) ∨ w = pₙ) ∧
       VertexComplete G w Y} = ∅ := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨rfl | rfl, hwY⟩
     · exact hFY _ ((htailF _).mp (by
           have hi : Q.length - 1 - 1 < Q.tail.length := by simp; omega
@@ -2917,7 +2917,7 @@ private theorem zero_nonempty_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : Se
           simpa only [List.drop_one] using
             PathBasics.isPathList_drop hQl (show 1 < Q.length by omega)
         refine ⟨ht, tail_head?_getElem (by omega), ?_⟩
-        rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+        rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
           List.getElem?_eq_getElem (show Q.length - 1 < Q.length by omega)]
       have hmemPrefix : ∀ z : V, z ∈ P.take (α + 1) ↔
           ∃ (j : ℕ) (hj : j < P.length), j ≤ α ∧ P[j]'hj = z := by
@@ -3071,7 +3071,7 @@ private theorem zero_nonempty_contra (G : SimpleGraph V) (hG : InF7 G) (X Y : Se
         · exact h0k (h.trans h'.symm)
     · have hEmpty : Eleft = ∅ := by
         ext k
-        simp only [Eleft, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Eleft, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨⟨hk, hkY, hk1Y⟩, hkα⟩
         have hk0 : k = 0 := by omega
         subst k

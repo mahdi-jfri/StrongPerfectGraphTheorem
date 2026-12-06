@@ -98,7 +98,7 @@ theorem yEdges_append_reverse [Fintype V] [DecidableEq V] {G : SimpleGraph V} {Y
     {S Q : List V} (hS : ∀ z ∈ S, ¬ VertexComplete G z Y) :
     HoleYEdgeParity.yEdges G Y (S ++ Q.reverse) = HoleYEdgeParity.yEdges G Y Q := by
   ext e
-  simp only [HoleYEdgeParity.yEdges, Set.mem_setOf_eq, List.mem_append, List.mem_reverse]
+  simp only [HoleYEdgeParity.yEdges, Set.mem_ofPred_eq, List.mem_append, List.mem_reverse]
   constructor
   · rintro ⟨u, hu, v, hv, rfl, hE⟩
     have hu' : u ∈ Q := by
@@ -135,7 +135,7 @@ theorem arc_yEdges_ncard [Fintype V] [DecidableEq V] {G : SimpleGraph V} {D : Li
       = ↑((Finset.range (L - 1)).filter
           (fun t => EdgeComplete G Y (cyc D hpos (b + t)) (cyc D hpos (b + (t + 1))))) := by
     ext t
-    simp only [Thm183EdgeCount.YEdgeIdx, Set.mem_setOf_eq, Finset.mem_coe, Finset.mem_filter,
+    simp only [Thm183EdgeCount.YEdgeIdx, Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter,
       Finset.mem_range]
     constructor
     · rintro ⟨ht, h1, h2⟩
@@ -339,7 +339,7 @@ theorem odd_YY_path_contradiction [Fintype V] [DecidableEq V] {G : SimpleGraph V
   have hends : ∀ z : V, z ∈ W → VertexComplete G z Y → z = p₁ ∨ z = x := by
     intro z hzW hzY
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hintnc z ((PathBasics.mem_interior_iff_of_pathFrom hW).mpr ⟨hzW, hcon.1, hcon.2⟩) hzY
   have hnoedge : ¬ ∃ u ∈ W, ∃ v ∈ W, EdgeComplete G Y u v := by
     rintro ⟨u, huW, v, hvW, hadj, huY, hvY⟩

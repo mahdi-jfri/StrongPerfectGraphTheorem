@@ -146,7 +146,7 @@ theorem componentSplit (G : SimpleGraph V) (F : Set V) (a b : V)
   have hF₁aConn : ConnectedSet G (F₁ \ {a}) := by
     have heq : F₁ \ {a} = (C \ {a}) ∪ {b} := by
       ext x
-      simp only [F₁, Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [F₁, Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hxC | hxb, hxa⟩
         · exact Or.inl ⟨hxC, hxa⟩
@@ -252,7 +252,7 @@ theorem componentSplit (G : SimpleGraph V) (F : Set V) (a b : V)
     · exact hb
   · have heq : F₁ \ {b} = C := by
       ext x
-      simp only [F₁, Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [F₁, Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hxC | hxb, hxne⟩
         · exact hxC
@@ -301,7 +301,7 @@ private theorem attachedPathWithoutEndpoint (G : SimpleGraph V) (A : Set V)
     exact StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_take hq.1 (by omega)
   have hphead : p.head? = some u := by
     change q.dropLast.head? = some u
-    rw [List.head?_dropLast, if_pos (by omega), hq.2.1]
+    rw [List.head?_dropLast, ite_eq_left (by omega), hq.2.1]
   have hpmem : ∀ x ∈ p, x ∈ A \ {v} ∨ x = u := by
     intro x hx
     have hxq : x ∈ q ∧ x ≠ q.getLast hq.1.1 :=

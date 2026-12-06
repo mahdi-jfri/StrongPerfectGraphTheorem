@@ -146,7 +146,7 @@ theorem exists_nonlocal_pair (G : SimpleGraph V) (a b : Fin 3 → V) (R : Fin 3 
     intro z hz
     have hzK := hXK hz
     rw [hK] at hzK
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hzK
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hzK
     rcases hzK with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   -- the five consequences of `X` not being local

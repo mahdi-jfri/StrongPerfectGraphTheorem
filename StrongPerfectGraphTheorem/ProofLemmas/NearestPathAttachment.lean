@@ -38,10 +38,10 @@ private theorem chain_take {V : Type*} {G : SimpleGraph V} {F : Set V}
     {i : ℕ} (hi : i < p.length) (hiQ : p[i]'hi ∈ Q) :
     IsChainToList G F Q (p.take (i + 1)) x ∧ (p.take (i + 1)).length = i + 1 := by
   refine ⟨⟨?_, ?_, ?_, h.2.2.2.take _⟩, by rw [List.length_take]; omega⟩
-  · rw [List.head?_take, if_neg (by omega)]
+  · rw [List.head?_take, ite_eq_right (by omega)]
     exact h.1
   · refine ⟨p[i]'hi, ?_, hiQ⟩
-    rw [List.getLast?_take, if_neg (by omega)]
+    rw [List.getLast?_take, ite_eq_right (by omega)]
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hi, Option.some_or]
   · exact fun z hz => h.2.2.1 z (List.take_subset _ _ hz)
 
@@ -56,11 +56,11 @@ private theorem chain_splice {V : Type*} {G : SimpleGraph V} {F : Set V}
     rw [List.length_append, List.length_take, List.length_drop]
     omega
   refine ⟨⟨?_, ?_, ?_, ?_⟩, by omega⟩
-  · rw [List.head?_append, List.head?_take, if_neg (by omega), h.1]
+  · rw [List.head?_append, List.head?_take, ite_eq_right (by omega), h.1]
     rfl
   · obtain ⟨z, hzlast, hzQ⟩ := h.2.1
     refine ⟨z, ?_, hzQ⟩
-    rw [List.getLast?_append, List.getLast?_drop, if_neg (by omega), hzlast]
+    rw [List.getLast?_append, List.getLast?_drop, ite_eq_right (by omega), hzlast]
     rfl
   · intro z hz
     rcases List.mem_append.mp hz with hz | hz
@@ -68,7 +68,7 @@ private theorem chain_splice {V : Type*} {G : SimpleGraph V} {F : Set V}
     · exact h.2.2.1 z (List.drop_subset _ _ hz)
   · refine List.IsChain.append (h.2.2.2.take _) (h.2.2.2.drop _) ?_
     intro a ha b hb
-    rw [List.getLast?_take, if_neg (by omega)] at ha
+    rw [List.getLast?_take, ite_eq_right (by omega)] at ha
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hip, Option.some_or,
       Option.mem_some_iff] at ha
     rw [List.head?_drop, List.getElem?_eq_getElem hk, Option.mem_some_iff] at hb
@@ -82,7 +82,7 @@ private theorem chain_attach {V : Type*} {G : SimpleGraph V} {F : Set V}
     IsChainToList G F Q (p.take (i + 1) ++ [q]) x ∧
       (p.take (i + 1) ++ [q]).length = i + 2 := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, by simp [List.length_take]; omega⟩
-  · rw [List.head?_append, List.head?_take, if_neg (by omega), h.1]
+  · rw [List.head?_append, List.head?_take, ite_eq_right (by omega), h.1]
     rfl
   · exact ⟨q, by simp, hqQ⟩
   · intro z hz
@@ -94,7 +94,7 @@ private theorem chain_attach {V : Type*} {G : SimpleGraph V} {F : Set V}
     intro a ha b hb
     simp only [List.head?_cons, Option.mem_some_iff] at hb
     subst b
-    rw [List.getLast?_take, if_neg (by omega)] at ha
+    rw [List.getLast?_take, ite_eq_right (by omega)] at ha
     simp only [Nat.add_sub_cancel, List.getElem?_eq_getElem hi, Option.some_or,
       Option.mem_some_iff] at ha
     rw [← ha]
@@ -192,7 +192,7 @@ theorem nearestPathAttachment
     exact hzQ
   have hinter : {w : V | w ∈ R} ∩ {w : V | w ∈ Q} = {z} := by
     ext w
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hwR, hwQ⟩
       obtain ⟨i, hi, hiw⟩ := List.getElem_of_mem hwR

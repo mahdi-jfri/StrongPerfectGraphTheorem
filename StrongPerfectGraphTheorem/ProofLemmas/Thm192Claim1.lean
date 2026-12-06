@@ -85,7 +85,7 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
   · -- *"For if `|Y| = 1`, let `Y = {y}` …"*
     refine ⟨ystar, hystarY, (hnb ystar hystarY hystar2).2, hAY ystar hystarY hystar2, Or.inl ?_⟩
     ext w
-    simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false, not_and,
+    simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false, not_and,
       not_not]
     exact fun hw => hsub hw hystarY
   · -- *"So assume `|Y| > 1`, and choose distinct `y₁, y₂ ∈ Y` such that `Y \ {yᵢ}`
@@ -99,14 +99,14 @@ theorem claim1 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
     -- Both `y₁, y₂` are adjacent to `x₂`, so `ystar ∉ {y₁, y₂}` and `x₂` is not
     -- `Y \ {y₂}`-complete.  *"By the minimality of `|Y|`, `z` is `Y \ {y₂}`-complete
     -- and there is a `Y \ {y₂}`-complete vertex in `A`."*
-    push_neg at hc1 hc2
+    push Not at hc1 hc2
     have hstar1 : ystar ≠ y1 := fun h => hystar2 (h ▸ hc1)
     have hstar2 : ystar ≠ y2 := fun h => hystar2 (h ▸ hc2)
     set Y' : Set V := Y \ {y2} with hY'
     have hstarY' : ystar ∈ Y' := ⟨hystarY, hstar2⟩
     have hY'sub : Y' ⊆ Y := fun w hw => hw.1
     have hcard : Y'.ncard < Y.ncard := by
-      have h1 : Y'.ncard = Y.ncard - 1 := Set.ncard_diff_singleton_of_mem hy2
+      have h1 : Y'.ncard = Y.ncard - 1 := Set.ncard_sdiff_singleton_of_mem hy2
       have h2 : 0 < Y.ncard := (Set.ncard_pos (Set.toFinite Y)).mpr ⟨y2, hy2⟩
       omega
     have hHyp' : Hyp192 G z A₀ x Y' :=

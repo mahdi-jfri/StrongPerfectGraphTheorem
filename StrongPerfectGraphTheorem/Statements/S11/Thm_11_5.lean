@@ -399,7 +399,7 @@ theorem bc_connected [Fintype V] {G : SimpleGraph V} {A C B : Set V}
     obtain ⟨a₁, R₁, b₁, a₂, R₂, b₂, hstep, h1, h2⟩ :=
       hpart (B ∩ K) (B \ K) (Or.inr (by
           ext x
-          simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_diff]
+          simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]
           constructor
           · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
           · intro hx; by_cases h : x ∈ K
@@ -512,7 +512,7 @@ theorem core {G : SimpleGraph V} (hG : Berge G)
   have claim1 : ∀ x ∈ N, ∃ y ∈ A ∪ B ∪ C, G.Adj x y := by
     intro x hx
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hxF : x ∉ F := hx.1
     have hxS : x ∉ A ∪ B ∪ C := hNnotS x hx
     have hxQ : x ∉ Q := by
@@ -620,7 +620,7 @@ theorem core {G : SimpleGraph V} (hG : Berge G)
   -- ==================================================================================
   have claim3 : ∃ s ∈ N₁, IsLeftStar G A C B s ∨ IsRightStar G A C B s := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hnoLS₁ : ∀ s ∈ N₁, ¬ IsLeftStar G A C B s := fun s hs => (hcon s hs).1
     have hu₀N₁ : u₀ ∉ N₁ := fun hc => (hcon u₀ hc).1 hu₀LS
     have hBCsub : B ∪ C ⊆ A ∪ B ∪ C := by
@@ -649,7 +649,7 @@ theorem core {G : SimpleGraph V} (hG : Berge G)
     have hN₁B : ∀ x ∈ N₁, ∃ b ∈ B, G.Adj x b := by
       intro x hx
       by_contra hcb
-      push_neg at hcb
+      push Not at hcb
       have hxN : x ∈ N := hN₁.1 hx
       have hxS : x ∉ A ∪ B ∪ C := hNnotS x hxN
       have hxu₀ : x ≠ u₀ := fun hc => hu₀N₁ (hc ▸ hx)
@@ -717,7 +717,7 @@ theorem core {G : SimpleGraph V} (hG : Berge G)
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ hN₂ne hN₁ne hFne hYne hFY ?_
       (Or.inr (Or.inr hbalF)))
     · ext x
-      simp only [Set.mem_union, Set.mem_univ, iff_true, hN₂def, hYpdef, Set.mem_diff,
+      simp only [Set.mem_union, Set.mem_univ, iff_true, hN₂def, hYpdef, Set.mem_sdiff,
         Set.mem_compl_iff, not_or]
       by_cases hxF : x ∈ F
       · exact Or.inl (Or.inr hxF)

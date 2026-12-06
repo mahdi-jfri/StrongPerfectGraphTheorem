@@ -40,7 +40,7 @@ theorem rungUnion_subset_stripSystemVertices
     (⋃ (u : U) (v : U) (_ : J.Adj u v), {x : V | x ∈ R u v}) ⊆
       stripSystemVertices J S := by
   intro x hx
-  simp only [stripSystemVertices, Set.mem_iUnion, Set.mem_setOf_eq] at hx ⊢
+  simp only [stripSystemVertices, Set.mem_iUnion, Set.mem_ofPred_eq] at hx ⊢
   obtain ⟨u, v, huv, hxR⟩ := hx
   obtain ⟨-, -, -, -, hsub, -, -⟩ := hR u v huv
   exact ⟨u, v, huv, hsub x hxR⟩
@@ -67,10 +67,10 @@ theorem exists_nonlocal_preimage_pair
   classical
   let K : Set V := ⋃ (a : U) (b : U) (_ : J.Adj a b), {z : V | z ∈ R a b}
   have hxK : x ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hxR⟩
   have hx'K : x' ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u', v', hu'v', hx'R⟩
   let ee : H.edgeSet := phi.symm ⟨x, hxK⟩
   let ee' : H.edgeSet := phi.symm ⟨x', hx'K⟩

@@ -87,7 +87,7 @@ theorem exists_nonadj_of_squareConnected {G : SimpleGraph V} {A B : Set V}
   obtain ⟨a₀, ha₀⟩ := hAnt.nonempty
   obtain ⟨a', ha', hne⟩ := hAnt.exists_ne a₀
   obtain ⟨a₁, b₁, b₂, a₂, hsq, -, -⟩ :=
-    h1 ({a₀} : Set V) (A \ ({a₀} : Set V)) (Set.union_diff_cancel (by simpa using ha₀))
+    h1 ({a₀} : Set V) (A \ ({a₀} : Set V)) (Set.union_sdiff_cancel (by simpa using ha₀))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨a₀, rfl⟩ ⟨a', ha', hne⟩
   exact ⟨a₁, hsq.2.1, b₂, hsq.2.2.2.2, square_ends hsq⟩
 
@@ -99,7 +99,7 @@ theorem exists_nonadj_of_antisquareConnected {G : SimpleGraph V} {C D : Set V}
   obtain ⟨c₀, hc₀⟩ := hCnt.nonempty
   obtain ⟨c', hc', hne⟩ := hCnt.exists_ne c₀
   obtain ⟨a₁, b₁, b₂, a₂, hsq, -, -⟩ :=
-    h1 ({c₀} : Set V) (C \ ({c₀} : Set V)) (Set.union_diff_cancel (by simpa using hc₀))
+    h1 ({c₀} : Set V) (C \ ({c₀} : Set V)) (Set.union_sdiff_cancel (by simpa using hc₀))
       (Set.disjoint_left.mpr (fun x hx hy => hy.2 hx)) ⟨c₀, rfl⟩ ⟨c', hc', hne⟩
   exact ⟨a₁, hsq.2.1, b₁, hsq.2.2.2.1, (square_adj hsq).2⟩
 

@@ -87,13 +87,13 @@ theorem thm85PathStructure {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
       have hx'Nw : x' ∈ N w := hw hx'F₁
       have hwuv : w = u ∨ w = v := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have h0 : x ∈ S u v ∩ N w := ⟨hxS, hxNw⟩
         rw [StripSystemBasics.strip_inter_N_eq_empty hSN huv hc.1 hc.2] at h0
         exact h0
       have hwu'v' : w = u' ∨ w = v' := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have h0 : x' ∈ S u' v' ∩ N w := ⟨hx'S, hx'Nw⟩
         rw [StripSystemBasics.strip_inter_N_eq_empty hSN hu'v' hc.1 hc.2] at h0
         exact h0

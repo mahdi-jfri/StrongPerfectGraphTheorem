@@ -45,7 +45,7 @@ theorem DisconnectedSetAnticompleteSplit
     intro z hzP hzY
     exact hzY.2 hzP
   · ext z
-    simp only [Set.mem_union, Set.mem_diff]
+    simp only [Set.mem_union, Set.mem_sdiff]
     constructor
     · rintro (hzP | ⟨hzA, _⟩)
       · exact hP.1 hzP

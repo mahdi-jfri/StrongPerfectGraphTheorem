@@ -224,7 +224,7 @@ private theorem square_core {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Se
     intro y hy
     rw [WheelSystemBasics.mem_wheelSystemX] at hy
     obtain ⟨j, hj, rfl⟩ := hy
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
     intro hmem
     rcases List.mem_append.mp hmem with h | h
     · rcases hQmem _ h with e | e | e
@@ -437,12 +437,12 @@ private theorem square_core {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Se
     intro y hy
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
     refine ⟨?_, ?_⟩
-    · simp only [Set.mem_setOf_eq, List.mem_cons]
+    · simp only [Set.mem_ofPred_eq, List.mem_cons]
       rcases hy with rfl | rfl | rfl
       · exact Or.inr (PathBasics.head_mem hP.2.1)
       · exact Or.inr (PathBasics.getLast_mem hP.2.2)
       · exact Or.inl rfl
-    · simp only [Set.mem_setOf_eq, List.mem_cons]
+    · simp only [Set.mem_ofPred_eq, List.mem_cons]
       rcases hy with rfl | rfl | rfl
       · exact Or.inr (Or.inr (PathBasics.interior_subset hx0mem))
       · exact Or.inr (Or.inr (PathBasics.interior_subset hx1mem))
@@ -531,7 +531,7 @@ theorem thm_20_2 (G : SimpleGraph V) (hG : InF7 G)
     have hanti : AnticonnectedSet G (Y ∪ {x 3}) := by
       obtain ⟨y, hyY, hnadj⟩ : ∃ y ∈ Y, ¬ G.Adj (x 3) y := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hnVC (fun y hy => hcon y hy)
       refine ConnectedSetUnionAttach.connectedSet_union_singleton (G := Gᶜ) hYanti' ?_
       refine ⟨y, hyY, ?_⟩

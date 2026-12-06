@@ -397,7 +397,7 @@ private theorem branch_berge {G : SimpleGraph V} (hG : Berge G) {X : Set V}
         · rw [← List.drop_one]
           exact PathBasics.isPathList_drop hp (by omega)
         · rw [← List.drop_one, List.head?_drop, List.getElem?_eq_getElem (by omega)]
-        · rw [← List.drop_one, List.getLast?_drop, if_neg (by omega)]
+        · rw [← List.drop_one, List.getLast?_drop, ite_eq_right (by omega)]
           exact hlast
       have hx₁tail : x₁ ∉ p.tail := fun h => hpX x₁ (htailsub x₁ h) hx₁
       have hx₂tail : x₂ ∉ p.tail := fun h => hpX x₂ (htailsub x₂ h) hx₂

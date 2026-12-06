@@ -401,7 +401,7 @@ private theorem leftStar_of_ACompleteMinor {V : Type*} [Fintype V] [DecidableEq 
     have hmemK : ∀ y : V, y ∈ K ↔ (y ∈ R₁ ∨ y ∈ R₂ ∨ y ∈ R₀) := by
       intro y
       rw [hK, hRR0, hRR1, hRR2]
-      simp only [Set.mem_union, Set.mem_setOf_eq]
+      simp only [Set.mem_union, Set.mem_ofPred_eq]
       tauto
     -- `v` is not on the prism
     have hvK : v ∉ K := by
@@ -523,7 +523,7 @@ theorem thm121Case4 {V : Type*} [Fintype V] [DecidableEq V]
         exact Or.inr (Or.inr (Or.inl ⟨hls, x, hxR₀, hxa, hvx⟩))
     · -- PAPER: *"Thus we may assume that `v` has no neighbour in `V(R₀)`, and therefore `v` is
       -- minor.  We claim that statement 1 holds …"*
-      push_neg at hR0
+      push Not at hR0
       have hswap : MaximalStaircase G B C A b₀ R₀.reverse a₀ :=
         Thm121Symmetry.thm121SwapStaircase G A C B a₀ b₀ R₀ hK
       refine Or.inl ⟨⟨hv, Or.inl ?_⟩, ?_, ?_⟩
@@ -547,7 +547,7 @@ theorem thm121Case4 {V : Type*} [Fintype V] [DecidableEq V]
           exact ⟨by rw [← hUC]; exact this.1, this.2.1, this.2.2⟩
         · exact Or.inr hBc
   · -- PAPER: *"we may assume that `v` has a neighbour in `V(S)`, since otherwise it is minor"*
-    push_neg at hVS
+    push Not at hVS
     exact Or.inl (Thm121MinorCriteria.thm121AltOneOfNoStripNeighbour G A C B a₀ b₀ R₀ hS v hv
       hVS)
 

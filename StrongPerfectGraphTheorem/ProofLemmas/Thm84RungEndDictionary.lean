@@ -72,14 +72,14 @@ variable {α : Type*} [Finite α]
 
 theorem exists_two_mem {s : Set α} (hs : 2 ≤ s.ncard) : ∃ a b, a ∈ s ∧ b ∈ s ∧ a ≠ b := by
   obtain ⟨a, ha⟩ : s.Nonempty := by rw [← Set.ncard_pos (Set.toFinite _)]; omega
-  have hc : (s \ {a}).ncard = s.ncard - 1 := Set.ncard_diff_singleton_of_mem ha
+  have hc : (s \ {a}).ncard = s.ncard - 1 := Set.ncard_sdiff_singleton_of_mem ha
   obtain ⟨b, hb⟩ : (s \ {a}).Nonempty := by rw [← Set.ncard_pos (Set.toFinite _)]; omega
   exact ⟨a, b, ha, hb.1, fun h => hb.2 (by rw [← h]; rfl)⟩
 
 theorem two_le_ncard_diff {s : Set α} {a : α} (hs : 3 ≤ s.ncard) : 2 ≤ (s \ {a}).ncard := by
   by_cases h : a ∈ s
-  · rw [Set.ncard_diff_singleton_of_mem h]; omega
-  · rw [Set.diff_singleton_eq_self h]; omega
+  · rw [Set.ncard_sdiff_singleton_of_mem h]; omega
+  · rw [Set.sdiff_singleton_eq_self h]; omega
 
 end Counting
 
@@ -315,7 +315,7 @@ theorem rungEndDictionary {U W : Type*} [Fintype U] [Fintype W]
   have hsK : ∀ u v : U, J.Adj u v → sfun u v ∈ K := by
     intro u v huv
     rw [hK]
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hsMem u v huv⟩
   -- ## The edge of `H` indexed by an edge of `J`
   obtain ⟨u₀⟩ := hUne
@@ -324,7 +324,7 @@ theorem rungEndDictionary {U W : Type*} [Fintype U] [Fintype W]
       else s(ι₀ u₀, ι₀ u₀) with hEmapDef
   have hEmap : ∀ (u v : U) (h : J.Adj u v),
       Emap u v = (↑(φ.symm ⟨sfun u v, hsK u v h⟩) : Sym2 W) := by
-    intro u v h; rw [hEmapDef]; exact dif_pos h
+    intro u v h; rw [hEmapDef]; exact dite_eq_left h
   have hEedge : ∀ u v : U, J.Adj u v → Emap u v ∈ H.edgeSet := by
     intro u v h; rw [hEmap u v h]; exact (φ.symm ⟨sfun u v, hsK u v h⟩).2
   have hEφ : ∀ (u v : U) (h : J.Adj u v) (he : Emap u v ∈ H.edgeSet),
@@ -375,11 +375,11 @@ theorem rungEndDictionary {U W : Type*} [Fintype U] [Fintype W]
     obtain ⟨v₁, hv₁⟩ : (J.neighborSet u).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     have hc1 : (J.neighborSet u \ {v₁}).ncard = (J.neighborSet u).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hv₁
+      Set.ncard_sdiff_singleton_of_mem hv₁
     obtain ⟨v₂, hv₂⟩ : (J.neighborSet u \ {v₁}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     have hc2 : ((J.neighborSet u \ {v₁}) \ {v₂}).ncard = (J.neighborSet u \ {v₁}).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hv₂
+      Set.ncard_sdiff_singleton_of_mem hv₂
     obtain ⟨v₃, hv₃⟩ : ((J.neighborSet u \ {v₁}) \ {v₂}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     exact ⟨v₁, v₂, v₃, hv₁, hv₂.1, hv₃.1.1,

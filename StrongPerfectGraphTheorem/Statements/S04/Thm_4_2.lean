@@ -211,12 +211,12 @@ theorem key {G : SimpleGraph V} (hG : Berge G)
   have htwoA : ∀ A' : Set V, IsComponent G A A' → ∀ x ∈ A', ∃ y ∈ A', y ≠ x := by
     intro A' hA' x hx
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact hsA ⟨A', hA', x, Set.eq_singleton_iff_unique_mem.mpr ⟨hx, fun y hy => hc y hy⟩⟩
   have htwoB : ∀ B' : Set V, IsAnticomponent G B B' → ∀ x ∈ B', ∃ y ∈ B', y ≠ x := by
     intro B' hB' x hx
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact hsB ⟨B', hB', x, Set.eq_singleton_iff_unique_mem.mpr ⟨hx, fun y hy => hc y hy⟩⟩
   -- basic bookkeeping about the chosen partition
   have hAne : A.Nonempty := nonempty_of_not_connected hAB.2.2.1
@@ -241,7 +241,7 @@ theorem key {G : SimpleGraph V} (hG : Berge G)
   have claim1b : ∀ v : V, v ∈ B → v ∉ B₁ → ∃ a ∈ A₁, G.Adj v a := by
     intro v hvB hvB₁
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     -- *"assume that some vertex `v ∈ B₂` say has no neighbour in `A₁`"*
     obtain ⟨B₂, hB₂, hvB₂⟩ := ComponentsOfSetBasics.exists_isComponent_mem Gᶜ B hvB
     have hB₂ne₁ : B₂ ≠ B₁ := fun he => hvB₁ (he ▸ hvB₂)
@@ -320,7 +320,7 @@ theorem key {G : SimpleGraph V} (hG : Berge G)
       exact ⟨fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩, fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩⟩
     have hvmem : v ∈ B \ B₁ := ⟨hvB, hvB₁⟩
     have hcard : ((B \ {v}) \ B₁).ncard = (B \ B₁).ncard - 1 := by
-      rw [hdiff]; exact Set.ncard_diff_singleton_of_mem hvmem
+      rw [hdiff]; exact Set.ncard_sdiff_singleton_of_mem hvmem
     have hpos : 1 ≤ (B \ B₁).ncard := by
       have h := (Set.ncard_pos (s := B \ B₁) (Set.toFinite _)).mpr ⟨v, hvmem⟩
       omega
@@ -337,7 +337,7 @@ theorem key {G : SimpleGraph V} (hG : Berge G)
     -- *"since `v` is not `B₁`-complete, there is an anticomponent of `B'` including
     --  `B₁ ∪ {v}`"*
     rw [VertexComplete] at hncomp
-    push_neg at hncomp
+    push Not at hncomp
     obtain ⟨c, hc, hvc⟩ := hncomp
     have hvB : v ∉ B := hnotB v hvA
     have hB₂ne : B₂.Nonempty := ComponentsOfSetBasics.nonempty_of_isComponent Gᶜ hBne hB₂

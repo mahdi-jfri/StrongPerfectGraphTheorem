@@ -187,7 +187,7 @@ theorem right_case
       exact (hstep.2.2.2 x (List.mem_reverse.mp hx) z (List.mem_reverse.mp hz)).trans or_comm
   have hsets : staircaseVertices B C A R₀.reverse = staircaseVertices A C B R₀ := by
     ext z
-    simp only [staircaseVertices, Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+    simp only [staircaseVertices, Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
     tauto
   apply left_case (StaircaseLeftRightSymmetry.maximalStaircase_swap.mp hMax) hrev hq
     (by simpa only [hsets] using hqout) hpb₀ hpb₂

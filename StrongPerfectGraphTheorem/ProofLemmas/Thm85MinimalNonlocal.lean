@@ -60,7 +60,7 @@ theorem thm85MinimalNonlocal {V U : Type*} [Fintype V] [DecidableEq V] [Fintype 
       have hU : Nonempty U := Fintype.card_pos_iff.mp (by omega)
       refine Or.inl ⟨Classical.arbitrary U, ?_⟩
       intro x hx
-      simp only [h, attachments, IsAttachment, Set.mem_setOf_eq, Set.mem_empty_iff_false,
+      simp only [h, attachments, IsAttachment, Set.mem_ofPred_eq, Set.mem_empty_iff_false,
         false_and, exists_false, and_false] at hx
     · exact h
   · intro F₁ h1 h2 h3

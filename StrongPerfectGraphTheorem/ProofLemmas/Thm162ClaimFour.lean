@@ -277,7 +277,7 @@ theorem claim_four (G : SimpleGraph V) : OddWheelAttachmentMain.Claim4 G := by
         {x : V | x ∈ ([a, b] : List V) ∧ VertexComplete G x Y} = {a, b} := by
       intro a b hE
       ext x
-      simp only [Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil, or_false,
+      simp only [Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false,
         Set.mem_insert_iff, Set.mem_singleton_iff]
       constructor
       · exact fun h => h.1

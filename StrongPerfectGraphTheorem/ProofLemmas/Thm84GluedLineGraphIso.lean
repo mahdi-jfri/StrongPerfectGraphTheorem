@@ -202,7 +202,7 @@ theorem glued_edge_dictionary_bijOn {U Wt : Type*} [Fintype U]
     rw [hD.edges] at he
     simp only [Set.mem_iUnion] at he
     obtain ⟨u, v, huv, hev⟩ := he
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, rho_mem_rung hD huv hev⟩
   · -- InjOn
     intro e he f hf hef
@@ -235,7 +235,7 @@ theorem glued_edge_dictionary_bijOn {U Wt : Type*} [Fintype U]
     rfl
   · -- SurjOn
     intro x hx
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hx
     obtain ⟨u, v, huv, hxR⟩ := hx
     obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hxR
     have hlen := hD.length u v huv

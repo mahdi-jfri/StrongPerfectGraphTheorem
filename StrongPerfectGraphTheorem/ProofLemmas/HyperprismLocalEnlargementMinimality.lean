@@ -72,7 +72,7 @@ theorem localAfterFirst
     have heq : F \ {f₁} = {z : V | z ∈ f.tail} := by
       ext z
       rw [hFeq]
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact (StrongPerfectGraphTheorem.ProofLemmas.HyperprismRungStructure.mem_tail_iff_of_pathFrom hf).symm
     rwa [heq]
   exact hF.local_of_ssubset (fun _ hz => hz.1) hproper hconn
@@ -96,7 +96,7 @@ theorem localBeforeLast
     have heq : F \ {fn} = {z : V | z ∈ f.dropLast} := by
       ext z
       rw [hFeq]
-      simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact (StrongPerfectGraphTheorem.ProofLemmas.HyperprismRungStructure.mem_dropLast_iff_of_pathFrom hf).symm
     rwa [heq]
   exact hF.local_of_ssubset (fun _ hz => hz.1) hproper hconn

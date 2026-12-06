@@ -221,7 +221,7 @@ theorem yEdges_parity
         exact hc0 ⟨h0lt, hcon⟩
       · -- the second `Y`-complete vertex lies beyond `pⱼ`
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         refine second_witness h2' (m := j) ?_
         intro k hk hck
         by_contra hkj
@@ -241,7 +241,7 @@ theorem yEdges_parity
         exact hcN ⟨hLlt, hcon⟩
       · -- the second `Y`-complete vertex lies before `pᵢ`
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         refine second_witness h2' (m := i) ?_
         intro k hk hck
         by_contra hki
@@ -258,8 +258,8 @@ theorem yEdges_parity
       = ↑((Finset.range (p.length - 1)).filter
           (fun k => YIdx G Y p k ∧ YIdx G Y p (k + 1))) := by
     ext k
-    simp only [Thm183EdgeCount.YEdgeIdx, Set.mem_setOf_eq, Finset.coe_filter,
-      Finset.mem_range, Set.mem_setOf_eq]
+    simp only [Thm183EdgeCount.YEdgeIdx, Set.mem_ofPred_eq, Finset.coe_filter,
+      Finset.mem_range, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hk, hk1, hk2⟩
       exact ⟨by omega, ⟨by omega, hk1⟩, ⟨hk, hk2⟩⟩

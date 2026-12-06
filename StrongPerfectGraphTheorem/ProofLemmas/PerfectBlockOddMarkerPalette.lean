@@ -57,7 +57,7 @@ theorem chain_engine
   set idx : V → ℕ := fun v => if h : ∃ i, i < M ∧ v = x i then h.choose else 0 with hidxdef
   have hidxspec : ∀ v : V, (∃ i, i < M ∧ v = x i) → (idx v < M ∧ v = x (idx v)) := by
     intro v h
-    simp only [hidxdef, dif_pos h]
+    simp only [hidxdef, dite_eq_left h]
     exact h.choose_spec
   have hidxx : ∀ i, i < M → idx (x i) = i := by
     intro i hi
@@ -553,7 +553,7 @@ theorem PerfectBlockOddMarkerPalette
     refine ⟨fun i => if h : i < M then ⟨P[i]'h, hmemP i h⟩ else ⟨P[0]'hplen, hmemP 0 hplen⟩, ?_⟩
     intro i hi
     dsimp only
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
   set T' : Set ↥Y := {v : ↥Y | (v : W) ∈ T} with hT'def
   set AA : Set ↥Y := {v : ↥Y | (v : W) ∈ A ∩ T} with hAAdef
   set BB : Set ↥Y := {v : ↥Y | (v : W) ∈ B ∩ T} with hBBdef
@@ -714,8 +714,8 @@ theorem PerfectBlockOddMarkerPalette
     obtain ⟨y, hy1, hy2⟩ : ∃ y : ℕ → (↥Y ⊕ Unit),
         (∀ i, i < M → y i = Sum.inl (x i)) ∧ y M = Sum.inr () := by
       refine ⟨fun i => if i < M then Sum.inl (x i) else Sum.inr (), fun i hi => ?_, ?_⟩
-      · dsimp only; rw [if_pos hi]
-      · dsimp only; rw [if_neg (by omega)]
+      · dsimp only; rw [ite_eq_left hi]
+      · dsimp only; rw [ite_eq_right (by omega)]
     obtain ⟨T2, hT2inl, hT2inr⟩ : ∃ S : Set (↥Y ⊕ Unit),
         (∀ w : ↥Y, (Sum.inl w ∈ S) ↔ w ∈ T') ∧ (Sum.inr () : ↥Y ⊕ Unit) ∉ S :=
       ⟨{z | Sum.elim (fun w : ↥Y => w ∈ T') (fun _ => False) z}, fun _ => Iff.rfl, fun h => h⟩
@@ -881,22 +881,22 @@ theorem PerfectBlockOddMarkerPalette
     -- the multiplicity schedule of 8.1.a
     obtain ⟨g, hgeq⟩ : ∃ g : ℕ → ℕ, ∀ i,
         g i = (if i = M then n - a - b else if i % 2 = 0 then n - a else a) := ⟨_, fun _ => rfl⟩
-    have hg0 : g 0 = n - a := by rw [hgeq, if_neg (by omega), if_pos (by norm_num)]
-    have hgM : g M = n - a - b := by rw [hgeq, if_pos rfl]
-    have hgM1 : g (M - 1) = a := by rw [hgeq, if_neg (by omega), if_neg (by omega)]
+    have hg0 : g 0 = n - a := by rw [hgeq, ite_eq_right (by omega), ite_eq_left (by norm_num)]
+    have hgM : g M = n - a - b := by rw [hgeq, ite_eq_left rfl]
+    have hgM1 : g (M - 1) = a := by rw [hgeq, ite_eq_right (by omega), ite_eq_right (by omega)]
     have hgeven : ∀ i, i ≠ M → i % 2 = 0 → g i = n - a := by
-      intro i h1 h2; rw [hgeq, if_neg h1, if_pos h2]
+      intro i h1 h2; rw [hgeq, ite_eq_right h1, ite_eq_left h2]
     have hgodd : ∀ i, i ≠ M → i % 2 ≠ 0 → g i = a := by
-      intro i h1 h2; rw [hgeq, if_neg h1, if_neg h2]
+      intro i h1 h2; rw [hgeq, ite_eq_right h1, ite_eq_right h2]
     have hgle : ∀ i, i < M + 1 → g i ≤ n := by
       intro i _
       rw [hgeq]
       by_cases h1 : i = M
-      · rw [if_pos h1]; omega
-      · rw [if_neg h1]
+      · rw [ite_eq_left h1]; omega
+      · rw [ite_eq_right h1]
         by_cases h2 : i % 2 = 0
-        · rw [if_pos h2]; omega
-        · rw [if_neg h2]; omega
+        · rw [ite_eq_left h2]; omega
+        · rw [ite_eq_right h2]; omega
     have hgpairEq : ∀ i, i + 1 ≤ M - 1 → g i + g (i + 1) = n := by
       intro i hi
       have h1 : i ≠ M := by omega
@@ -1024,21 +1024,21 @@ theorem PerfectBlockOddMarkerPalette
   · -- ## Case 8.1.b : `n ≤ a + b` — no edge deletion
     obtain ⟨f, hfeq⟩ : ∃ f : ℕ → ℕ, ∀ i,
         f i = (if i = M - 1 then n - b else if i % 2 = 0 then n - a else a) := ⟨_, fun _ => rfl⟩
-    have hf0 : f 0 = n - a := by rw [hfeq, if_neg (by omega), if_pos (by norm_num)]
-    have hflast : f (M - 1) = n - b := by rw [hfeq, if_pos rfl]
+    have hf0 : f 0 = n - a := by rw [hfeq, ite_eq_right (by omega), ite_eq_left (by norm_num)]
+    have hflast : f (M - 1) = n - b := by rw [hfeq, ite_eq_left rfl]
     have hfle : ∀ i, i < M → f i ≤ n := by
       intro i _
       rw [hfeq]
       by_cases h1 : i = M - 1
-      · rw [if_pos h1]; omega
-      · rw [if_neg h1]
+      · rw [ite_eq_left h1]; omega
+      · rw [ite_eq_right h1]
         by_cases h2 : i % 2 = 0
-        · rw [if_pos h2]; omega
-        · rw [if_neg h2]; omega
+        · rw [ite_eq_left h2]; omega
+        · rw [ite_eq_right h2]; omega
     have hfeven : ∀ i, i ≠ M - 1 → i % 2 = 0 → f i = n - a := by
-      intro i h1 h2; rw [hfeq, if_neg h1, if_pos h2]
+      intro i h1 h2; rw [hfeq, ite_eq_right h1, ite_eq_left h2]
     have hfodd : ∀ i, i ≠ M - 1 → i % 2 ≠ 0 → f i = a := by
-      intro i h1 h2; rw [hfeq, if_neg h1, if_neg h2]
+      intro i h1 h2; rw [hfeq, ite_eq_right h1, ite_eq_right h2]
     have hfpairEq : ∀ i, i + 1 ≤ M - 2 → f i + f (i + 1) = n := by
       intro i hi
       have h1 : i ≠ M - 1 := by omega
@@ -1145,8 +1145,8 @@ theorem PerfectBlockOddMarkerPalette
     refine ⟨colT, hAcard, hBcard, ?_⟩
     have hinter : (colT '' {v : T | (v : W) ∈ A}) ∩ (colT '' {v : T | (v : W) ∈ B})
         = (colT '' {v : T | (v : W) ∈ A}) \ Pal (M - 1) := by
-      rw [hBeq, Set.diff_eq]
-    rw [hinter, Set.ncard_diff hsubBA (Set.toFinite _), hAcard, hPalL]
+      rw [hBeq, Set.sdiff_eq]
+    rw [hinter, Set.ncard_sdiff hsubBA (Set.toFinite _), hAcard, hPalL]
     omega
 
 end StrongPerfectGraphTheorem.ProofLemmas

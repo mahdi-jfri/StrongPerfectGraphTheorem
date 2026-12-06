@@ -333,7 +333,7 @@ theorem claim11 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       ConnectedSetUnionAttach.connectedSet_union_singleton hA.2.1 ⟨f, hfA, hfadj⟩
     have hFdiff : (A ∪ ({x 2} : Set V)) \ {x 2} = A := by
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨h | h, hne⟩
         · exact h

@@ -192,7 +192,7 @@ private theorem core {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
   have hstripB : ∀ u v : U, J.Adj u v → s(u, v) ≠ s(b₁, b₂) → S u v ⊆ B := by
     intro u v huv hne x hx
     rw [hmemB, hmemA]
-    push_neg
+    push Not
     refine ⟨fun hc => ?_, fun F hF hxF => ?_⟩
     · exact (Set.disjoint_left.mp (StripSystemBasics.strip_disjoint hS huv hb₁b₂ hne) hx) hc
     · exact hZW x (StripSystemBasics.strip_subset_vertices huv hx) (hF.1.1 hxF)
@@ -383,7 +383,7 @@ private theorem core {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
       have hFB : F ⊆ B := by
         intro f hf
         rw [hmemB, hmemA]
-        push_neg
+        push Not
         refine ⟨fun hcc => ?_, fun F' hF' hfF' => ?_⟩
         · exact hZW f (StripSystemBasics.strip_subset_vertices hb₁b₂ hcc) (hF.1 hf)
         · have hFF' : F' = F := by

@@ -229,16 +229,16 @@ theorem Qcomplete_adj_u_or_v {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V}
     (w : V) (hw : VertexComplete G w Q) : G.Adj w u ∨ G.Adj w v := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hwu, hwv⟩ := hcon
   -- the antipath of the printed proof
   have hunQ : ∃ x ∈ Q, ¬ G.Adj u x := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     exact hunc hno
   have hvnQ : ∃ x ∈ Q, ¬ G.Adj v x := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     exact hvnc hno
   obtain ⟨q, hq, hqint⟩ := exists_antipath_through h.anticonnQ hunQ hvnQ
   have hodd : Odd (pathLength q) := antipath_odd h huv hu hv hq hqint
@@ -294,11 +294,11 @@ theorem rung_len_one {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V} {R₀ :
     rintro ⟨x, hx, y, hy, hadj, hxc, hyc⟩
     have hx' : x = a₁ ∨ x = b₁ := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hncint x hx hc.1 hc.2 hxc
     have hy' : y = a₁ ∨ y = b₁ := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hncint y hy hc.1 hc.2 hyc
     have hab : G.Adj a₁ b₁ := by
       rcases hx' with rfl | rfl <;> rcases hy' with rfl | rfl
@@ -442,7 +442,7 @@ theorem left_star_has_neighbour_in_interior {G : SimpleGraph V} {A C B : Set V} 
     ∃ z ∈ SPGT.interior R₀, G.Adj u z := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hCempty : C = ∅ := claim4_C_empty h huv hu hv hunc hvnc
   have hABd : Disjoint A B := h.stepConnected.1.1
   have hlen := h.lengthGe
@@ -532,7 +532,7 @@ theorem left_star_has_neighbour_in_interior {G : SimpleGraph V} {A C B : Set V} 
   -- the set `Q ∪ {v}`
   have hvnQex : ∃ x ∈ Q, ¬ G.Adj v x := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     exact hvnc hno
   have hQ₀ : AnticonnectedSet G (Q ∪ {v}) := anticonn_union_singleton h.anticonnQ hvnQex
   have hcompl : ∀ w : V, VertexComplete G w Q → G.Adj w v → VertexComplete G w (Q ∪ {v}) := by
@@ -639,9 +639,9 @@ theorem odd_antipath_for_leap {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V
   have hABd : Disjoint A B := h.stepConnected.1.1
   -- the antipath `u-q₁-⋯-q_k-v` and its (odd) length
   have hunQ : ∃ x ∈ Q, ¬ G.Adj u x := by
-    by_contra hno; push_neg at hno; exact hunc hno
+    by_contra hno; push Not at hno; exact hunc hno
   have hvnQ : ∃ x ∈ Q, ¬ G.Adj v x := by
-    by_contra hno; push_neg at hno; exact hvnc hno
+    by_contra hno; push Not at hno; exact hvnc hno
   obtain ⟨q, hq, hqint⟩ := exists_antipath_through h.anticonnQ hunQ hvnQ
   have hqodd : Odd (pathLength q) := antipath_odd h huv hu hv hq hqint
   -- an arbitrary rung, a single edge because `C = ∅`

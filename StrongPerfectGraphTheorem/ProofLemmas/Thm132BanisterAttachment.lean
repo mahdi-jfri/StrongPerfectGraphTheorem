@@ -109,7 +109,7 @@ theorem left_end_sees_exactly_left_end
   -- an odd hole.
   have hsome : ∃ z ∈ Q, G.Adj a z := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have haQnone : ∀ z ∈ Q, ¬ G.Adj a z := hn
     have ha₁Q : a₁ ∉ Q := by
       intro haQ

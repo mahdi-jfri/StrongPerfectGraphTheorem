@@ -34,7 +34,7 @@ open StrongPerfectGraphTheorem.ProofLemmas.Thm85EndgameNotions
 private theorem exists_mem_ne_pair {α : Type*} {t : Set α} (ht : 3 ≤ t.ncard) (a b : α) :
     ∃ x ∈ t, x ≠ a ∧ x ≠ b := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hsub : t ⊆ ({a, b} : Set α) := by
     intro x hx
     by_cases hxa : x = a
@@ -191,11 +191,11 @@ theorem every_choice_broad {V U : Type*} [Fintype U]
     · intro u v huv
       have hswap : s(v, u) = s(u, v) := Sym2.eq_swap
       by_cases hmem : s(u, v) ∈ A
-      · simp only [mix, hmem, if_true]
-        rw [hswap, if_pos hmem]
+      · simp only [mix, hmem, ite_true]
+        rw [hswap, ite_eq_left hmem]
         exact hR₁.2 u v huv
-      · simp only [mix, hmem, if_false]
-        rw [hswap, if_neg hmem]
+      · simp only [mix, hmem, ite_false]
+        rw [hswap, ite_eq_right hmem]
         exact hR₀Broad.1.2 u v huv
   have hmixBroad : ∀ A : Finset (Sym2 U),
       BroadChoice G J S N (attachments G F (stripSystemVertices J S)) (mix A) := by

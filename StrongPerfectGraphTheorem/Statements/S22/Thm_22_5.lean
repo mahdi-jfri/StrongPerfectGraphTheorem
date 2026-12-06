@@ -157,11 +157,11 @@ theorem thm_22_5 (G : SimpleGraph V) (hG : InF8 G)
     intro j hj
     rw [hw]
     show (if j ≤ r then x' j else x' (n + 1)) = x' j
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
   have hwr1 : w (r + 1) = x' (n + 1) := by
     rw [hw]
     show (if r + 1 ≤ r then x' (r + 1) else x' (n + 1)) = x' (n + 1)
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   have hw0 : w 0 = x₀ := by rw [hwj 0 (by omega), hx'eq 0 (by omega), hx0]
   have hw1 : w 1 = x₁ := by rw [hwj 1 hr1, hx'eq 1 (by omega), hx1]
   -- `A_r` agrees between the truncated and the given system.

@@ -306,9 +306,9 @@ theorem case_no_nbr {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
   have hqYC : VertexComplete G q Y := by
     by_contra hqnc
     obtain ⟨y1, hy1, hqy1⟩ : ∃ y ∈ Y, ¬ G.Adj q y := by
-      by_contra hc; push_neg at hc; exact hqnc fun y hy => hc y hy
+      by_contra hc; push Not at hc; exact hqnc fun y hy => hc y hy
     obtain ⟨y2, hy2, hty2⟩ : ∃ y ∈ Y, ¬ G.Adj (x t) y := by
-      by_contra hc; push_neg at hc; exact hnVC fun y hy => hc y hy
+      by_contra hc; push Not at hc; exact hnVC fun y hy => hc y hy
     obtain ⟨D, hD, hDint⟩ :=
       InducedPathExtraction.exists_antipath_interior_in hYanti hqY (hxY t le_rfl)
         ⟨y1, hy1, hqy1⟩ ⟨y2, hy2, hty2⟩
@@ -381,9 +381,9 @@ theorem case_no_nbr {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
   have hzYC : VertexComplete G z Y := by
     by_contra hznc
     obtain ⟨y1, hy1, hzy1⟩ : ∃ y ∈ Y, ¬ G.Adj z y := by
-      by_contra hc; push_neg at hc; exact hznc fun y hy => hc y hy
+      by_contra hc; push Not at hc; exact hznc fun y hy => hc y hy
     obtain ⟨y2, hy2, hty2⟩ : ∃ y ∈ Y, ¬ G.Adj (x t) y := by
-      by_contra hc; push_neg at hc; exact hnVC fun y hy => hc y hy
+      by_contra hc; push Not at hc; exact hnVC fun y hy => hc y hy
     obtain ⟨D, hD, hDint⟩ :=
       InducedPathExtraction.exists_antipath_interior_in hYanti hzY (hxY t le_rfl)
         ⟨y1, hy1, hzy1⟩ ⟨y2, hy2, hty2⟩

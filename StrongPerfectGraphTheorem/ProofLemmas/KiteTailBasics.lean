@@ -137,7 +137,7 @@ theorem connectedSet_of_consecutive_adj : ∀ (l : List V),
         simpa using h (i + 1) hi'
       have hset : {v : V | v ∈ a :: b :: l'} = {v : V | v ∈ b :: l'} ∪ {a} := by
         ext v
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff, List.mem_cons]
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff, List.mem_cons]
         tauto
       rw [hset]
       refine ConnectedSetUnionAttach.connectedSet_union_singleton hrest ⟨b, by simp, ?_⟩
@@ -337,7 +337,7 @@ theorem rim_minus_eq_arc {a c : V} {r : List V} {k : ℕ}
     rw [← List.mem_rotate (l := C) (a := v) (n := k), hrot]
     simp only [List.mem_cons]
   ext v
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+  simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
   rw [hmem v]
   constructor
   · rintro ⟨hv, hvz, hva, hvc⟩
@@ -381,7 +381,7 @@ theorem exists_other_rim_nbr (hC : IsHoleList G C) {u : V} (hu : u ∈ C)
 /-- Membership test for the paper's `A₀`. -/
 theorem mem_rim_minus {v : V} :
     v ∈ ({v : V | v ∈ C} \ ({z, x₀, x₁} : Set V)) ↔ (v ∈ C ∧ v ≠ z ∧ v ≠ x₀ ∧ v ≠ x₁) := by
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+  simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
 
 /-- `V(C) \ {z, x₀, x₁}` is connected. -/
 theorem connectedSet_rim_minus (hC : IsHoleList G C) (hz : z ∈ C)

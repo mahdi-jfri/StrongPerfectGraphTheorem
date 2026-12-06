@@ -296,9 +296,9 @@ theorem endgame (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
     Thm192Claim9.claim9 G hG z A₀ hframe x hws Y hHyp ih y hyY hyz hY0 A hA hAmin hcex
       {w : V | w ∈ SPGT.interior Q} hIQsub
       (MinimalConnectedIsPath.connectedSet_interior hQ)
-      ⟨f, by rw [Set.mem_setOf_eq, ← hq1f]; exact hq1int, h0f⟩
+      ⟨f, by rw [Set.mem_ofPred_eq, ← hq1f]; exact hq1int, h0f⟩
       ⟨_, hqkint, hqkadj⟩
-      ⟨f, by rw [Set.mem_setOf_eq, ← hq1f]; exact hq1int, hfadj⟩
+      ⟨f, by rw [Set.mem_ofPred_eq, ← hq1f]; exact hq1int, hfadj⟩
   -- `q_k` is the **unique** neighbour of `x₁` in `A`
   have hqkuniq : ∀ a ∈ A, G.Adj (x 1) a → a = Q[Q.length - 2]'(by omega) := by
     intro a haA h1a

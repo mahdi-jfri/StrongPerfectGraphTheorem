@@ -48,7 +48,7 @@ theorem ncard_neighborSet_induce_compl_singleton_of_adj (G : SimpleGraph U) (u :
       exact ⟨⟨z, hzu'⟩, hz, rfl⟩
   change S.ncard = _
   rw [← Set.ncard_image_of_injective S Subtype.val_injective, himage]
-  exact Set.ncard_diff_singleton_of_mem hxu
+  exact Set.ncard_sdiff_singleton_of_mem hxu
 
 theorem ncard_neighborSet_induce_compl_singleton_of_not_adj (G : SimpleGraph U) (u : U)
     (x : Without u) (hxu : ¬ G.Adj x u) :
@@ -150,7 +150,7 @@ theorem ncard_neighborSet_deleteEdge_left (G : SimpleGraph U) {a b : U}
   have hs : (deleteEdge G a b).neighborSet a = G.neighborSet a \ {b} := by
     ext z
     simp [deleteEdge, hab.ne]
-  rw [hs, Set.ncard_diff_singleton_of_mem]
+  rw [hs, Set.ncard_sdiff_singleton_of_mem]
   exact hab
 
 theorem ncard_neighborSet_deleteEdge_right (G : SimpleGraph U) {a b : U}

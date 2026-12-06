@@ -110,12 +110,12 @@ theorem thm_1_5 (G : SimpleGraph V) (hG : SPGT.MinimumImperfect G) :
   have hmemC : ∀ x : V, x ∈ CC ↔ (x ∈ B₁ ∨ ∃ P, SPGT.IsComponent G A P ∧ x ∈ f P) := by
     intro x
     rw [hCC]
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
   have hmemD : ∀ x : V,
       x ∈ DD ↔ (x ∈ B \ B₁ ∨ ∃ P, SPGT.IsComponent G A P ∧ x ∈ P \ f P) := by
     intro x
     rw [hDD]
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
   -- "Since there are no edges between different `A_i`'s, it follows from (2) that ω(C) = s"
   have hCle : (G.induce CC).cliqueNum ≤ (G.induce B₁).cliqueNum := by
     rw [hCC]
@@ -134,7 +134,7 @@ theorem thm_1_5 (G : SimpleGraph V) (hG : SPGT.MinimumImperfect G) :
     refine CliqueNumUnionOverComponents.cliqueNum_union_iUnion_le
       (R := B \ B₁) (f := fun P => P \ f P)
       (k := (G.induce (A ∪ B)).cliqueNum - (G.induce B₁).cliqueNum) G hAne
-      (fun P _ => Set.diff_subset) (fun P hP => ?_)
+      (fun P _ => Set.sdiff_subset) (fun P hP => ?_)
     rw [Set.union_comm (B \ B₁) (P \ f P)]
     exact hfD P hP
   -- `(C, D)` really is a partition of `V(G)`.

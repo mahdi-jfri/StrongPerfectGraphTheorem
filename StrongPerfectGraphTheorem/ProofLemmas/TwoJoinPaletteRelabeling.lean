@@ -20,7 +20,7 @@ def IV (n l r : ℕ) : Set (Fin n) := {i : Fin n | l ≤ i.val ∧ i.val < r}
 theorem IV_inter (n l₁ r₁ l₂ r₂ : ℕ) :
     IV n l₁ r₁ ∩ IV n l₂ r₂ = IV n (max l₁ l₂) (min r₁ r₂) := by
   ext i
-  simp only [IV, Set.mem_inter_iff, Set.mem_setOf_eq, max_le_iff, lt_min_iff]
+  simp only [IV, Set.mem_inter_iff, Set.mem_ofPred_eq, max_le_iff, lt_min_iff]
   omega
 
 theorem IV_ncard (n l r : ℕ) (hr : r ≤ n) : (IV n l r).ncard = r - l := by
@@ -47,7 +47,7 @@ theorem IV_disj (n l₁ r₁ l₂ r₂ : ℕ) (h : r₁ ≤ l₂ ∨ r₂ ≤ l�
     Disjoint (IV n l₁ r₁) (IV n l₂ r₂) := by
   rw [Set.disjoint_left]
   intro i hi hj
-  simp only [IV, Set.mem_setOf_eq] at hi hj
+  simp only [IV, Set.mem_ofPred_eq] at hi hj
   omega
 
 /-- If two pairs of colour sets have matching sizes and matching overlap, one
@@ -73,9 +73,9 @@ theorem exists_perm_pair {n : ℕ} (A B A' B' : Set (Fin n))
           = n - (S.ncard + T.ncard - (S ∩ T).ncard) := by
     intro S T
     have e1 : (S ∩ T).ncard + (S \ T).ncard = S.ncard :=
-      Set.ncard_inter_add_ncard_diff_eq_ncard S T (Set.toFinite _)
+      Set.ncard_inter_add_ncard_sdiff_eq_ncard S T (Set.toFinite _)
     have e2 : (T ∩ S).ncard + (T \ S).ncard = T.ncard :=
-      Set.ncard_inter_add_ncard_diff_eq_ncard T S (Set.toFinite _)
+      Set.ncard_inter_add_ncard_sdiff_eq_ncard T S (Set.toFinite _)
     have e2' : (T ∩ S).ncard = (S ∩ T).ncard := by rw [Set.inter_comm]
     have e3 : (S ∪ T).ncard + (S ∩ T).ncard = S.ncard + T.ncard :=
       Set.ncard_union_add_ncard_inter S T (Set.toFinite _) (Set.toFinite _)

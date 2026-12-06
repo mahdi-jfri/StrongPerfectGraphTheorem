@@ -174,7 +174,7 @@ theorem resolves_or_nonneighbour
         rw [hE22 u hu y₂ (by simp)]
         exact ⟨fun hh => hh.elim (fun t => t.1) (fun t => absurd t.2.symm hxy₂),
           fun hh => Or.inl ⟨hh, rfl⟩⟩
-  · push_neg at hc
+  · push Not at hc
     obtain ⟨w, hw, hwx, hwadj⟩ := hc
     exact Or.inr ⟨w, hw, hwx, hwadj⟩
 

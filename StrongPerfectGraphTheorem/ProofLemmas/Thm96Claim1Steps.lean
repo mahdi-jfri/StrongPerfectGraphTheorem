@@ -91,7 +91,7 @@ theorem completeSet_resolves
     · rintro ⟨hvL, hvX⟩
       have hncomp : ¬ VertexComplete G v N₁ := hvX
       simp only [VertexComplete] at hncomp
-      push_neg at hncomp
+      push Not at hncomp
       obtain ⟨f, hf, hvf⟩ := hncomp
       have hvfne : v ≠ f := by
         intro h
@@ -233,7 +233,7 @@ private theorem connected_crossing_edge {G : SimpleGraph V} {P A : Set V}
     (hvP : v ∈ P) (hvA : v ∉ A) :
     ∃ x ∈ P, x ∈ A ∧ ∃ y ∈ P, y ∉ A ∧ G.Adj x y := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have preserve : ∀ {x y : ↥P}, (G.induce P).Reachable x y → x.1 ∈ A → y.1 ∈ A := by
     intro x y hr hxA
     obtain ⟨w⟩ := hr

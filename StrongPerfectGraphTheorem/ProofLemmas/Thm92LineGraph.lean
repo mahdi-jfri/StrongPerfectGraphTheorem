@@ -188,7 +188,7 @@ theorem flatAdj_closed_track (hbip : H.IsBipartite) {u v : Fin 4}
     have heI : (e : Sym2 W) ∈ incidentEdges H w := ⟨e.2, hwe⟩
     have hfI : (f : Sym2 W) ∈ incidentEdges H w := ⟨f.2, hwf⟩
     have hdiffcard : (incidentEdges H w \ {(e : Sym2 W)}).ncard =
-        (incidentEdges H w).ncard - 1 := Set.ncard_diff_singleton_of_mem heI
+        (incidentEdges H w).ncard - 1 := Set.ncard_sdiff_singleton_of_mem heI
     have hdiffgt : 1 < (incidentEdges H w \ {(e : Sym2 W)}).ncard := by omega
     obtain ⟨g, hg, hgf⟩ :=
       Set.exists_ne_of_one_lt_ncard hdiffgt (f : Sym2 W)

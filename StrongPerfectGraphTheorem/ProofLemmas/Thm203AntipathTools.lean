@@ -115,7 +115,7 @@ theorem exists_end_nbr_of_odd_antipath {G : SimpleGraph V} (hBerge : Berge G)
     (hintz : ∀ w ∈ SPGT.interior Q, G.Adj z w) :
     (∃ a ∈ T, G.Adj u a) ∨ (∃ a ∈ T, G.Adj v a) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hu, hv⟩ := hcon
   have hQp : IsPathFrom Gᶜ Q u v := hQ
   obtain ⟨humem, hvmem⟩ := PathBasics.isPathFrom_ends_mem hQp

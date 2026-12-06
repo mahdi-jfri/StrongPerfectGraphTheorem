@@ -119,7 +119,7 @@ private theorem rchIn_of_chain_head :
     rcases List.mem_cons.mp hb with hbx | hb'
     · rw [hbx]
       exact RchIn.refl hxX
-    · exact (RchIn.of_adj hxX hyX hch.rel_head).trans
+    · exact (RchIn.of_adj hxX hyX hch.rel).trans
         (ih y hch.tail (fun z hz => hX z (List.mem_cons_of_mem _ hz)) b hb')
 
 /-- Any two vertices of a chain contained in `X` are `RchIn`-connected. -/

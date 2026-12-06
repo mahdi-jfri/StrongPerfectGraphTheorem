@@ -277,7 +277,7 @@ theorem claim2 {Gx : SimpleGraph V} {m n : ℕ}
     -- `N₁`."*  If `M₁` is complete to `N₁` in `G`, then in `Ḡ` — where the strips and the
     -- antistrips, hence `M` and `N`, are exchanged — `N₁` is a component of the `M`-side and
     -- `M₁` an anticomponent of the `N`-side, and every `N₁`-`M₁` pair is a nonedge.
-    push_neg at hne
+    push Not at hne
     refine Thm96Assembly.concl_compl ?_
     have hb' : Balanced Gxᶜ T S N M := balanced_compl hs hb
     obtain ⟨hB, henl, hov, hovc, -, hmax, hpart, hdisj, hMloc, hNres⟩ := setup_compl hs
@@ -374,17 +374,17 @@ theorem claim3 {Gx : SimpleGraph V} {m n : ℕ}
       · exact Or.inl
           (DegenerateStriationIsDoubleSplit.isDoubleSplitGraph_of_striation_two_vertices
             hL hcover hS2 hT2)
-      · push_neg at hT2
+      · push Not at hT2
         obtain ⟨j, hj⟩ := hT2
         have htwo := Thm96StriationTools.two_le_strip_ncard (hL.2.1 j)
         exact properGc hmidS j (by omega)
-    · push_neg at hS2
+    · push Not at hS2
       obtain ⟨i, hi⟩ := hS2
       have htwo := Thm96StriationTools.two_le_strip_ncard (hL.1 i)
       exact properG hmidT i (by omega)
   · have hlong : ∃ j : Fin n, ∃ Q : List V,
         IsSRung Gxᶜ (T j) Q ∧ pathLength Q ≠ 1 := by
-      push_neg at hTedge
+      push Not at hTedge
       obtain ⟨j, Q, hQ, hQlong⟩ := hTedge
       exact ⟨j, Q, hQ, hQlong⟩
     obtain ⟨j₀, Q, hQ, hQlong⟩ := hlong
@@ -395,7 +395,7 @@ theorem claim3 {Gx : SimpleGraph V} {m n : ℕ}
       intro hT2
       exact hQlong (Thm96StriationTools.rung_one_of_strip_ncard_two
         (hL.2.1 j₀) (hT2 j₀) (hL.2.2.2.2.2.2.1 j₀) hQ)
-    push_neg at hT2false
+    push Not at hT2false
     obtain ⟨j, hj⟩ := hT2false
     have htwo := Thm96StriationTools.two_le_strip_ncard (hL.2.1 j)
     exact properGc hmidS j (by omega)
@@ -469,7 +469,7 @@ theorem closing {Gx : SimpleGraph V} {m n : ℕ}
       have h2 := Thm96TwoJoin.proper2Join_of_side Gx S T hL M hpartM
         hassign hne hmid i (Or.inr ⟨u, huSide, huNotStrip⟩)
       exact Or.inr (Or.inr (Or.inl (Or.inl h2)))
-    · push_neg at hmid
+    · push Not at hmid
       obtain ⟨j, hj⟩ := hmid
       obtain ⟨z, hz⟩ := hj
       have hbsp := Thm96ClosingSteps.balancedSkewPartition_of_middle_vertex

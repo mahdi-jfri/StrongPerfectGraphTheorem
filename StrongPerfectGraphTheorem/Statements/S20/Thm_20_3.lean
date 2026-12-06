@@ -1650,7 +1650,7 @@ theorem step2 {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
             wheelSystemA G z A₀ x (t - 3) := by
           rintro v (hv | hv)
           · exact hv
-          · simp only [List.tail_cons, Set.mem_setOf_eq, List.not_mem_nil] at hv
+          · simp only [List.tail_cons, Set.mem_ofPred_eq, List.not_mem_nil] at hv
         rintro ⟨⟨s, hs, hsa⟩, ⟨s', hs', hs'a⟩⟩
         exact hstep1 ⟨⟨s, hsub hs, hsa⟩, ⟨s', hsub hs', hs'a⟩⟩
     · -- otherwise take for `R` the initial segment of a path of `F` reaching `A_{t−3}`
@@ -1742,12 +1742,12 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
   · obtain ⟨s, hs, hsadj⟩ := hx1SR
     rcases hs with hs | hs
     · exact hno1 s hs hsadj
-    · simp only [List.tail_cons, Set.mem_setOf_eq, List.not_mem_nil] at hs
+    · simp only [List.tail_cons, Set.mem_ofPred_eq, List.not_mem_nil] at hs
   · have hc1 : c1 = rn := by simpa using hR.2.2
     obtain ⟨s, hs, hsadj⟩ := hx1SR
     rcases hs with hs | hs
     · exact hno1 s hs hsadj
-    · simp only [List.tail_cons, Set.mem_setOf_eq, List.mem_singleton] at hs
+    · simp only [List.tail_cons, Set.mem_ofPred_eq, List.mem_singleton] at hs
       exact hno1 s (by rw [hs, hc1]; exact hrnA3) hsadj
   -- ### the main case: `R = q-r₂-r₃-⋯-r_n`
   have hc0 : c0 = q := by simpa using hR.2.1
@@ -1776,13 +1776,13 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
     rintro v (hv | hv)
     · exact Or.inl hv
     · refine Or.inr ?_
-      simp only [List.tail_cons, Set.mem_setOf_eq] at hv ⊢
+      simp only [List.tail_cons, Set.mem_ofPred_eq] at hv ⊢
       exact List.mem_cons_of_mem _ hv
   have hS'A2 : SRset (wheelSystemA G z A₀ x (t - 3)) (c1 :: c2 :: rest) ⊆
       wheelSystemA G z A₀ x (t - 2) := by
     rintro v (hv | hv)
     · exact hA3A2 hv
-    · simp only [List.tail_cons, Set.mem_setOf_eq] at hv
+    · simp only [List.tail_cons, Set.mem_ofPred_eq] at hv
       exact hRsub v (by simp [hv])
   have hzS'nadj : ∀ a ∈ SRset (wheelSystemA G z A₀ x (t - 3)) (c1 :: c2 :: rest),
       ¬ G.Adj z a := fun a ha => WheelSystemBasics.wheelSystemA_no_nbr (hS'A2 ha)
@@ -1827,7 +1827,7 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
       ¬ G.Adj c0 a := by
     rintro a (ha | ha)
     · exact hqnoA3 a ha
-    · simp only [List.tail_cons, Set.mem_setOf_eq] at ha
+    · simp only [List.tail_cons, Set.mem_ofPred_eq] at ha
       exact hqnadj a ha
   -- PAPER: "The antipath `x_t-x_{t−1}-Q-q` is odd"
   have hQp : IsPathFrom Gᶜ Q (x (t - 1)) c0 := hQ
@@ -1874,7 +1874,7 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
         · exact hxA2 (t - 1) (by omega) (by rw [← h']; exact hS'A2 hwS')
         · rcases hwS' with hv | hv
           · exact hqA3 (by rw [← h']; exact hv)
-          · simp only [List.tail_cons, Set.mem_setOf_eq] at hv
+          · simp only [List.tail_cons, Set.mem_ofPred_eq] at hv
             exact (List.nodup_cons.mp hnd).1
               (by rw [← h']; exact List.mem_cons_of_mem _ hv)
         · obtain ⟨j, hj, hje⟩ := h'
@@ -1911,7 +1911,7 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
     obtain ⟨s, hs, hsadj⟩ := hx1SR
     rcases hs with hs | hs
     · exact absurd hsadj (hno1 s hs)
-    · simp only [List.tail_cons, Set.mem_setOf_eq] at hs
+    · simp only [List.tail_cons, Set.mem_ofPred_eq] at hs
       rcases List.mem_cons.mp hs with h | h
       · rw [← h]; exact hsadj
       · exact absurd hsadj (hx1noS' s (Or.inr h))
@@ -1965,7 +1965,7 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
       · exact hxA2 (t - 1) (by omega) (by rw [← h']; exact hS'A2 hwS')
       · rcases hwS' with hv | hv
         · exact hc1A3 (by rw [← h']; exact hv)
-        · simp only [List.tail_cons, Set.mem_setOf_eq] at hv
+        · simp only [List.tail_cons, Set.mem_ofPred_eq] at hv
           exact (List.nodup_cons.mp (List.nodup_cons.mp hnd).2).1 (by rw [← h']; exact hv)
       · obtain ⟨j, hj, hje⟩ := h'
         exact hxA2 j (by omega) (by rw [← hje]; exact hS'A2 hwS')
@@ -2060,12 +2060,12 @@ theorem caseA {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
       · intro h; rw [h] at hf
         rcases hf with hv | hv
         · exact hqA3 hv
-        · simp only [List.tail_cons, Set.mem_setOf_eq] at hv
+        · simp only [List.tail_cons, Set.mem_ofPred_eq] at hv
           exact (List.nodup_cons.mp hnd).1 (List.mem_cons_of_mem _ hv)
       · intro h; rw [h] at hf
         rcases hf with hv | hv
         · exact hc1A3 hv
-        · simp only [List.tail_cons, Set.mem_setOf_eq] at hv
+        · simp only [List.tail_cons, Set.mem_ofPred_eq] at hv
           exact (List.nodup_cons.mp (List.nodup_cons.mp hnd).2).1 hv
       · intro h; rw [h] at hf
         exact hxA2 (t - 1) (by omega) (hS'A2 hf)
@@ -2251,7 +2251,7 @@ theorem assembly {G : SimpleGraph V} (hG : InF7 G) {z : V} {A₀ : Set V}
             wheelSystemA G z A₀ x (t - 3) := by
           rintro v (hv | hv)
           · exact hv
-          · simp only [List.tail_cons, Set.mem_setOf_eq, List.mem_singleton] at hv
+          · simp only [List.tail_cons, Set.mem_ofPred_eq, List.mem_singleton] at hv
             exact hv ▸ ha
         rintro ⟨⟨s, hs, hsa⟩, ⟨s', hs', hs'a⟩⟩
         exact step1 ⟨⟨s, hsub hs, hsa⟩, ⟨s', hsub hs', hs'a⟩⟩

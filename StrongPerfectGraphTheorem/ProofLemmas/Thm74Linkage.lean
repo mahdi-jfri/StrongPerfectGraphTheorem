@@ -62,7 +62,7 @@ theorem link_extended {G : SimpleGraph V} {a b : Fin 3 → V} {R : Fin 3 → Lis
     rw [List.dropLast_eq_take]
     exact PathBasics.isPathList_take (hp 0).1 (by omega)
   have hhead0 : (R 0).dropLast.head? = some (a 0) := by
-    rw [List.head?_dropLast, if_pos (by omega)]
+    rw [List.head?_dropLast, ite_eq_left (by omega)]
     exact (hp 0).2.1
   have hpath2 : IsPathFrom G (R 2 ++ [b 1]) (a 2) (b 1) := by
     refine PathAttach.isPathFrom_concat (hp 2) (hB 1 2 (by decide)) ?_ ?_

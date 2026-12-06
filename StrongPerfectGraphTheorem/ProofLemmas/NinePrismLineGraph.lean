@@ -343,9 +343,9 @@ theorem ninePrism_isLineGraphOfBipartite {V : Type*} [Fintype V] [DecidableEq V]
     unfold prismAdj
     by_cases hij : i = j
     · subst hij
-      simp only [if_pos rfl]
+      simp only [ite_eq_left rfl]
       exact PathBasics.path_adj_iff (hpath i).1 _ _
-    · rw [if_neg hij]
+    · rw [ite_eq_right hij]
       rw [hcross i j hij _ (List.getElem_mem _) _ (List.getElem_mem _)]
       have hA : ∀ (m : Fin 3) (n : Fin 3),
           ((R m)[(n : ℕ)]'(by rw [hlen3]; exact n.isLt) = a m) ↔ (n : ℕ) = 0 := by

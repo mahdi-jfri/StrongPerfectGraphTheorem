@@ -127,7 +127,7 @@ theorem TwoJoinMarkerPathsHaveSameParity
   -- the hole lives inside the first marker block
   have hsub : (↑c.toFinset : Set V) ⊆ X₁ ∪ {v : V | v ∈ Q₂} := by
     intro x hx
-    simp only [Finset.coe_sort_coe, Set.mem_setOf_eq, Finset.mem_coe,
+    simp only [Finset.coe_sort_coe, Set.mem_ofPred_eq, Finset.mem_coe,
       List.mem_toFinset] at hx
     rw [hc, List.mem_append, List.mem_reverse] at hx
     rcases hx with hx | hx

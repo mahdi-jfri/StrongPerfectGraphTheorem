@@ -327,8 +327,8 @@ theorem bipartite_of_replacement [Fintype U] [Fintype W]
   have halt_step : ∀ (x : Fin 2) (j : ℕ), swap (alt x j) = alt x (j + 1) := by
     intro x j
     rcases Nat.mod_two_eq_zero_or_one j with h | h
-    · simp only [alt, if_pos h, if_neg (by omega : ¬ (j + 1) % 2 = 0)]
-    · simp only [alt, if_neg (by omega : ¬ j % 2 = 0), if_pos (by omega : (j + 1) % 2 = 0)]
+    · simp only [alt, ite_eq_left h, ite_eq_right (by omega : ¬ (j + 1) % 2 = 0)]
+    · simp only [alt, ite_eq_right (by omega : ¬ j % 2 = 0), ite_eq_left (by omega : (j + 1) % 2 = 0)]
       exact hswap_swap x
   have halt_ne : ∀ (x : Fin 2) (j : ℕ), alt x j ≠ alt x (j + 1) := by
     intro x j
@@ -378,7 +378,7 @@ theorem bipartite_of_replacement [Fintype U] [Fintype W]
     have h : ∃ w' : resVerts q, rho w' = rho w := ⟨w, rfl⟩
     show (if h' : ∃ w' : resVerts q, rho w' = rho w then C (Classical.choose h').val
       else alt (C b₁) (q'.idxOf (rho w))) = C w.val
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact congrArg C (congrArg Subtype.val (hext.inj (Classical.choose_spec h)))
   have hq'0 : q'[0]'(by omega) = rho ⟨b₁, hb₁⟩ :=
     StrongPerfectGraphTheorem.ProofLemmas.SubdivisionCounting.track_head hext.track (by omega)
@@ -399,7 +399,7 @@ theorem bipartite_of_replacement [Fintype U] [Fintype W]
           exact hext.newInterior _ hint ⟨w, hw⟩
         show (if h' : ∃ w : resVerts q, rho w = q'[k + 1]'hj then C (Classical.choose h').val
           else alt (C b₁) (q'.idxOf (q'[k + 1]'hj))) = alt (C b₁) (k + 1)
-        rw [dif_neg hnr, hnd'.idxOf_getElem (k + 1) hj]
+        rw [dite_eq_right hnr, hnd'.idxOf_getElem (k + 1) hj]
       · have hjeq : j = q'.length - 1 := by omega
         subst hjeq
         rw [hq'L, hcol_rho]
@@ -563,7 +563,7 @@ theorem branchVertex_map [Fintype U] [Fintype W] [Finite Z]
         (fun h => hw₁ (Subtype.ext_iff.mp h)) (fun h => hw₂ (Subtype.ext_iff.mp h))
       have hcard := StrongPerfectGraphTheorem.ProofLemmas.RungReplacementDegrees.ncard_neighborSet_of_notMem
         hext hclosed hwq hw hnq'
-      simp only [branchVertices, Set.mem_setOf_eq] at hwb ⊢
+      simp only [branchVertices, Set.mem_ofPred_eq] at hwb ⊢
       omega
 
 /-- A vertex of `H` off the deleted branch that was not a branch-vertex does not become one. -/
@@ -586,7 +586,7 @@ theorem not_branchVertex_map [Fintype U] [Fintype W] [Finite Z]
     (fun h => hwq (by rw [show w = b₂ from Subtype.ext_iff.mp h]; exact hb₂q))
   have hcard := StrongPerfectGraphTheorem.ProofLemmas.RungReplacementDegrees.ncard_neighborSet_of_notMem
     hext hclosed hwq hw hnq'
-  simp only [branchVertices, Set.mem_setOf_eq] at hwb ⊢
+  simp only [branchVertices, Set.mem_ofPred_eq] at hwb ⊢
   omega
 
 /-- **Step left implicit in the paper (7.5, printed p. 37).**  PAPER: *"some new branch `B′`"* — the new track really

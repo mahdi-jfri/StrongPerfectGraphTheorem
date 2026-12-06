@@ -86,7 +86,7 @@ theorem not_branchVertex_new_interior
     refine le_trans (Set.ncard_le_ncard (neighborSet_new_interior hext j hj)
       (Set.toFinite _)) ?_
     exact le_trans (Set.ncard_insert_le _ _) (by simp)
-  exact absurd hcon (by simp only [branchVertices, Set.mem_setOf_eq]; omega)
+  exact absurd hcon (by simp only [branchVertices, Set.mem_ofPred_eq]; omega)
 
 /-! ### Vertices away from the old branch keep their neighbours -/
 
@@ -180,20 +180,20 @@ theorem branchVertex_end [Finite Z]
   have hmaps : ∀ y ∈ H.neighborSet c, f y ∈ D.neighborSet (rho ⟨c, hc⟩) := by
     intro y hy
     by_cases hyd : y = d
-    · simp only [hf, if_pos hyd]; exact hzadj
-    · simp only [hf, if_neg hyd]
+    · simp only [hf, ite_eq_left hyd]; exact hzadj
+    · simp only [hf, ite_eq_right hyd]
       exact hext.oldAdj _ _ (hres y hy hyd)
   have hinj : Set.InjOn f (H.neighborSet c) := by
     intro y₁ hy₁ y₂ hy₂ hEq
     by_cases h₁ : y₁ = d <;> by_cases h₂ : y₂ = d
     · rw [h₁, h₂]
     · exact absurd (by
-        simp only [hf, if_pos h₁, if_neg h₂] at hEq
+        simp only [hf, ite_eq_left h₁, ite_eq_right h₂] at hEq
         exact hznot _ (hres y₂ hy₂ h₂) hEq.symm) (fun h => h)
     · exact absurd (by
-        simp only [hf, if_neg h₁, if_pos h₂] at hEq
+        simp only [hf, ite_eq_right h₁, ite_eq_left h₂] at hEq
         exact hznot _ (hres y₁ hy₁ h₁) hEq) (fun h => h)
-    · simp only [hf, if_neg h₁, if_neg h₂] at hEq
+    · simp only [hf, ite_eq_right h₁, ite_eq_right h₂] at hEq
       have := hext.inj hEq
       rw [resEmb_of_notMem q c hc (hclosed _ hy₁ (fun hcon => h₁ (huniq y₁ hy₁ hcon)) y₁ (by simp)),
         resEmb_of_notMem q c hc

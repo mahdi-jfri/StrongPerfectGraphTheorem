@@ -316,7 +316,7 @@ theorem Thm224OddQForcesKite
       intro hunC
       have hunA₀ : un ∈ A₀ := by
         rw [hA₀]
-        simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_insert_iff,
+        simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_insert_iff,
           Set.mem_singleton_iff, not_or]
         exact ⟨hunC, hunz, hun0avoid, hun1avoid⟩
       exact hAnoX un (hA₀sub hunA₀) hunX

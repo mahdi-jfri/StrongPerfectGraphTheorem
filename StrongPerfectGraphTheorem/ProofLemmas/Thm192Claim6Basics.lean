@@ -124,7 +124,7 @@ theorem z_complete_of_noncomplete {G : SimpleGraph V} {z : V} {A₀ : Set V}
     · exact (hx2nc (by rw [h]; intro v hv; exact (Set.notMem_empty v hv).elim)).elim
     · exact h
   have hcard : (Y \ {y}).ncard < Y.ncard := by
-    rw [Set.ncard_diff_singleton_of_mem hyY]
+    rw [Set.ncard_sdiff_singleton_of_mem hyY]
     have hpos := (Set.ncard_pos (Set.toFinite Y)).mpr ⟨y, hyY⟩
     omega
   have hH0 : Hyp192 G z A₀ x (Y \ {y}) :=

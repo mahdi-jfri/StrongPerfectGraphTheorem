@@ -80,7 +80,7 @@ theorem exists_square_cross_left {G : SimpleGraph V} {S T : Set V}
     ∃ a₁ b₁ b₂ a₂, IsSquare G S T a₁ b₁ b₂ a₂ ∧ a₁ ∈ P ∧ a₂ ∉ P := by
   obtain ⟨a₁, b₁, b₂, a₂, hsq, h1, h2⟩ :=
     h.2.1 (S ∩ P) (S \ P)
-      (by ext u; simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_diff]; tauto)
+      (by ext u; simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]; tauto)
       (by rw [Set.disjoint_left]; rintro u ⟨-, hu⟩ ⟨-, hu'⟩; exact hu' hu)
       hP hQ
   exact ⟨a₁, b₁, b₂, a₂, hsq, h1.2, h2.2⟩
@@ -91,7 +91,7 @@ theorem exists_square_cross_right {G : SimpleGraph V} {S T : Set V}
     ∃ a₁ b₁ b₂ a₂, IsSquare G S T a₁ b₁ b₂ a₂ ∧ b₁ ∈ P ∧ b₂ ∉ P := by
   obtain ⟨a₁, b₁, b₂, a₂, hsq, h1, h2⟩ :=
     h.2.2 (T ∩ P) (T \ P)
-      (by ext u; simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_diff]; tauto)
+      (by ext u; simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]; tauto)
       (by rw [Set.disjoint_left]; rintro u ⟨-, hu⟩ ⟨-, hu'⟩; exact hu' hu)
       hP hQ
   exact ⟨a₁, b₁, b₂, a₂, hsq, h1.2, h2.2⟩
@@ -1513,7 +1513,7 @@ theorem claim_one_odd_Acomp [Fintype V] [DecidableEq V]
         rw [hCeq]
         exact hf0C'
       exact hfout _ (List.getElem_mem hfpos) (hmC hf0C)
-    · push_neg at hBcomp
+    · push Not at hBcomp
       obtain ⟨b', hb'B, hb'⟩ := hBcomp
       exact claim_one_odd_Acomp_link hG hcube.1 hcfg_saved hAcomp i₀ hi₀ hi₀pos
         ⟨b₀, hb₀B, hb₀⟩ ⟨b', hb'B, hb'⟩ hminB
@@ -1547,7 +1547,7 @@ theorem claim_one_odd_notAcomp [Fintype V] [DecidableEq V]
   have hfne : ∀ z ∈ f, ∀ w, w ∈ A ∪ B ∪ C ∪ D → z ≠ w := by
     rintro z hz w hw rfl
     exact hfout z hz hw
-  push_neg at hnotAcomp
+  push Not at hnotAcomp
   obtain ⟨a', ha'A, h0, ha'non⟩ := hnotAcomp
   obtain ⟨a₁, b₁, b₂, a₂, hsq, ha₁P, ha₂P⟩ :=
     exists_square_cross_left sAB {x : V | G.Adj (f[0]'hfpos) x}
@@ -1573,7 +1573,7 @@ theorem claim_one_odd_notAcomp [Fintype V] [DecidableEq V]
     · rfl
   have hb₂F : ∃ (i : ℕ) (hi : i < f.length), G.Adj b₂ (f[i]'hi) := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hhole : IsHoleList G ([a₁] ++ f ++ [d, b₂, a₂]) := by
       refine isHoleList_three_blocks
         (P₀ := [a₁]) (P₁ := f) (P₂ := [d, b₂, a₂])
@@ -3286,7 +3286,7 @@ theorem claim_four [Fintype V] [DecidableEq V]
       have hf0A' : f[0]'hfpos ∈ A ∪ {f[0]'hfpos} := Or.inr (by simp)
       have hf0A : f[0]'hfpos ∈ A := by rw [hAeq]; exact hf0A'
       exact hfout _ (List.getElem_mem hfpos) (show f[0]'hfpos ∈ K from hmA hf0A)
-    · push_neg at hCcomp
+    · push Not at hCcomp
       obtain ⟨c', hc'C, hc'f0⟩ := hCcomp
       have hc'out : c' ∈ C \ X1 := ⟨hc'C, fun hc'X => hc'f0 (hX1adj0 c' hc'X).symm⟩
       obtain ⟨c₁, d₁, d₂, c₂, hcdsq, hc₁X1, hc₂notX1⟩ :=
@@ -3432,7 +3432,7 @@ theorem claim_four [Fintype V] [DecidableEq V]
         have hf0C' : f[0]'hfpos ∈ C ∪ {f[0]'hfpos} := Or.inr (by simp)
         have hf0C : f[0]'hfpos ∈ C := by rw [hCeq]; exact hf0C'
         exact hfout _ (List.getElem_mem hfpos) (show f[0]'hfpos ∈ K from hmC hf0C)
-      · push_neg at hAcomp
+      · push Not at hAcomp
         obtain ⟨a', ha'A, ha'f0⟩ := hAcomp
         have ha'out : a' ∈ A \ X1 :=
           ⟨ha'A, fun ha'X => ha'f0 (hX1adj0 a' ha'X).symm⟩

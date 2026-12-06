@@ -79,7 +79,7 @@ theorem exists_adj_ne_two [Fintype U] {J : SimpleGraph U} (hJ : IsKConnected J 3
     ∃ w : U, J.Adj a w ∧ w ≠ b ∧ w ≠ c := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   refine not_two_neighbours hJ a b c ?_
   intro w hw
   by_cases hb : w = b

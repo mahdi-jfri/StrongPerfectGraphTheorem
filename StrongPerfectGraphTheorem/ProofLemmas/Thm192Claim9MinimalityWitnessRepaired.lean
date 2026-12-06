@@ -67,7 +67,7 @@ theorem minimalityWitness (G : SimpleGraph V) (z : V) (A₀ : Set V) (x : ℕ �
     Thm192Infra.exists_noncut_outside hA.2.1 hFconn hFA hFne ⟨a₀, ha₀F⟩
   refine ⟨f, hf, hconn, ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hFsub : F ⊆ A \ {f} := fun w hw => ⟨hFA hw, fun he => hf.2 (he ▸ hw)⟩
   have hgood : GoodA G z A₀ x Y y (A \ {f}) := by
     refine ⟨fun w hw => hA.1 hw.1, hconn, ?_, ?_, ?_, ?_, ?_⟩
@@ -79,13 +79,13 @@ theorem minimalityWitness (G : SimpleGraph V) (z : V) (A₀ : Set V) (x : ℕ �
       exact ⟨b, hFsub hb, hadj⟩
     · intro w hwY hw2
       by_contra hcc
-      push_neg at hcc
+      push Not at hcc
       exact hcon.1 w hwY hw2 hcc
     · by_contra hcc
-      push_neg at hcc
+      push Not at hcc
       exact hcon.2 hcc
   have hle := hAmin _ hgood
-  have hss : A \ {f} ⊂ A := ⟨Set.diff_subset, fun hsub => (hsub hf.1).2 rfl⟩
+  have hss : A \ {f} ⊂ A := ⟨Set.sdiff_subset, fun hsub => (hsub hf.1).2 rfl⟩
   have hlt : (A \ {f}).ncard < A.ncard := Set.ncard_lt_ncard hss (Set.toFinite A)
   omega
 

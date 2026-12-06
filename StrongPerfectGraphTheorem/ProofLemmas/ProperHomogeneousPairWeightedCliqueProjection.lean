@@ -342,34 +342,34 @@ theorem ProperHomogeneousPairWeightedCliqueProjection
       have h2 : Sum.inr (2 : Fin 4) ∉ Q := fun h2 ↦ h02 ⟨h0, h2⟩
       by_cases h3 : Sum.inr (3 : Fin 4) ∈ Q
       · have hb := hboundAB (Or.inl h0) (Or.inr h3)
-        rw [hsum, if_pos h0, if_neg h1, if_neg h2, if_pos h3]
+        rw [hsum, ite_eq_left h0, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3]
         omega
       · have hb := hboundA (Or.inl h0)
-        rw [hsum, if_pos h0, if_neg h1, if_neg h2, if_neg h3]
+        rw [hsum, ite_eq_left h0, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
         omega
     · by_cases h1 : Sum.inr (1 : Fin 4) ∈ Q
       · by_cases h2 : Sum.inr (2 : Fin 4) ∈ Q
         · have h3 : Sum.inr (3 : Fin 4) ∉ Q := fun h3 ↦ h23 ⟨h2, h3⟩
           have hb := hboundAB (Or.inr h1) (Or.inl h2)
-          rw [hsum, if_neg h0, if_pos h1, if_pos h2, if_neg h3]
+          rw [hsum, ite_eq_right h0, ite_eq_left h1, ite_eq_left h2, ite_eq_right h3]
           omega
         · by_cases h3 : Sum.inr (3 : Fin 4) ∈ Q
           · have hb := hboundAB (Or.inr h1) (Or.inr h3)
-            rw [hsum, if_neg h0, if_pos h1, if_neg h2, if_pos h3]
+            rw [hsum, ite_eq_right h0, ite_eq_left h1, ite_eq_right h2, ite_eq_left h3]
             omega
           · have hb := hboundA (Or.inr h1)
-            rw [hsum, if_neg h0, if_pos h1, if_neg h2, if_neg h3]
+            rw [hsum, ite_eq_right h0, ite_eq_left h1, ite_eq_right h2, ite_eq_right h3]
             omega
       · by_cases h2 : Sum.inr (2 : Fin 4) ∈ Q
         · have h3 : Sum.inr (3 : Fin 4) ∉ Q := fun h3 ↦ h23 ⟨h2, h3⟩
           have hb := hboundB (Or.inl h2)
-          rw [hsum, if_neg h0, if_neg h1, if_pos h2, if_neg h3]
+          rw [hsum, ite_eq_right h0, ite_eq_right h1, ite_eq_left h2, ite_eq_right h3]
           omega
         · by_cases h3 : Sum.inr (3 : Fin 4) ∈ Q
           · have hb := hboundB (Or.inr h3)
-            rw [hsum, if_neg h0, if_neg h1, if_neg h2, if_pos h3]
+            rw [hsum, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_left h3]
             omega
-          · rw [hsum, if_neg h0, if_neg h1, if_neg h2, if_neg h3]
+          · rw [hsum, ite_eq_right h0, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3]
             simpa using hboundOld
   obtain ⟨Qmax, hQmaxClique, hQmaxWeight⟩ := hmax_exists
   have hk_le : k ≤ G.cliqueNum := by

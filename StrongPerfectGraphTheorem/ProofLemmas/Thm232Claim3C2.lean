@@ -48,7 +48,7 @@ has residue `0`. -/
 theorem mod_le_self {n m : ℕ} (hn : 0 < n) (h : m ≤ n) : m % n = if m = n then 0 else m := by
   by_cases he : m = n
   · simp [he]
-  · rw [if_neg he, Nat.mod_eq_of_lt (by omega)]
+  · rw [ite_eq_right he, Nat.mod_eq_of_lt (by omega)]
 
 /-- The vertices of the cyclic arc of `C` that starts at position `m` and has `L` vertices. -/
 theorem mem_rotate_take {C : List V} (hn : 0 < C.length) {m L : ℕ} (hL : L ≤ C.length)

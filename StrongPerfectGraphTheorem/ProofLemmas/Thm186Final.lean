@@ -177,7 +177,7 @@ theorem final_contradiction (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hexc : ∃ t : ℕ, ∃ h : b + t < P.length,
       (P[b + t]'h) ∈ attachments G F {w : V | w ∈ P} := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine hmin.2.1 ⟨[p₁], PathBasics.isPathList_singleton G p₁, ?_, ?_, ?_, ?_⟩
     · obtain ⟨s, t, hst⟩ := List.append_of_mem (PathBasics.head_mem hhead)
       exact ⟨s, t, by rw [hst]; simp⟩

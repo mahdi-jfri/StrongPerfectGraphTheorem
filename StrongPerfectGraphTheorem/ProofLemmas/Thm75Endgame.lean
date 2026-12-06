@@ -52,7 +52,7 @@ theorem sep_split {V : Type*} (Γ : SimpleGraph V) (P Q D : Set V)
   classical
   by_cases hall : ∀ x ∈ D, x ∈ P
   · exact Or.inl hall
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨d, hdD, hdP⟩ := hall
     have hdQ : d ∈ Q := (hD hdD).resolve_left hdP
     right
@@ -110,7 +110,7 @@ theorem nset_two [Finite W] (G : SimpleGraph V) (H : SimpleGraph W) (K : Set V)
   obtain ⟨w₁, hw₁⟩ : (H.neighborSet c).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hdiff : (H.neighborSet c \ {w₁}).ncard = (H.neighborSet c).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hw₁
+    Set.ncard_sdiff_singleton_of_mem hw₁
   obtain ⟨w₂, hw₂⟩ : (H.neighborSet c \ {w₁}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hne : w₁ ≠ w₂ := fun h => hw₂.2 (by rw [← h]; rfl)
@@ -432,7 +432,7 @@ theorem exists_far_edge {U : Type*} [Fintype U] [Finite W] {J : SimpleGraph U}
   obtain ⟨d, hd⟩ : ((({a, b} : Set U))ᶜ).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hdiff : (((({a, b} : Set U))ᶜ) \ {d}).ncard = ((({a, b} : Set U))ᶜ).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hd
+    Set.ncard_sdiff_singleton_of_mem hd
   obtain ⟨d', hd'⟩ : (((({a, b} : Set U))ᶜ) \ {d}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hdd' : d ≠ d' := fun h => hd'.2 (by rw [← h]; rfl)
@@ -1177,7 +1177,7 @@ theorem nset_ne [Finite W] (G : SimpleGraph V) (H : SimpleGraph W) (K : Set V)
   obtain ⟨w₁, hw₁⟩ : (H.neighborSet c).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hd1 : (H.neighborSet c \ {w₁}).ncard = (H.neighborSet c).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem hw₁
+    Set.ncard_sdiff_singleton_of_mem hw₁
   obtain ⟨w₂, hw₂⟩ : (H.neighborSet c \ {w₁}).Nonempty := by
     rw [← Set.ncard_pos (Set.toFinite _)]; omega
   have hne12 : w₁ ≠ w₂ := fun h => hw₂.2 (by rw [← h]; rfl)

@@ -147,7 +147,7 @@ theorem case1_refute (G : SimpleGraph V) (hG : InF11 G)
     (hshape : Spider G F (fun l => {w : V | VertexComplete G w (X l)}) v u P) :
     False := by
   obtain ⟨hv, huniq, hune, hpath, hsub, hcr⟩ := hshape
-  simp only [Set.mem_setOf_eq] at hv huniq
+  simp only [Set.mem_ofPred_eq] at hv huniq
   -- every leg has at least two vertices, since `u ≠ vᵢ`
   have hlen : ∀ l : Fin 3, 2 ≤ (P l).length := by
     intro l

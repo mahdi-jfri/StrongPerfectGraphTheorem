@@ -63,7 +63,7 @@ theorem exists_two_mem_sdiff {V : Type*} [Fintype V] [DecidableEq V]
   obtain ⟨a, ha⟩ : (A \ P).Nonempty := by
     rw [Set.nonempty_iff_ne_empty]
     intro h
-    rw [Set.diff_eq_empty] at h
+    rw [Set.sdiff_eq_empty] at h
     exact hskew.2.2.1 (Set.Subset.antisymm h hP.1 ▸ hP.2.1)
   refine ⟨a, ha, ?_⟩
   by_contra hno

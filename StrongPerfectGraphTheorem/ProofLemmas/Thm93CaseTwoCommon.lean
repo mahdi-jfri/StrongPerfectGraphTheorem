@@ -45,7 +45,7 @@ theorem mem_common_iff {G : SimpleGraph V} {K F : Set V} (hF : F ⊆ Kᶜ) {v : 
 theorem diff_common_eq_attachments {G : SimpleGraph V} {K F : Set V} (hF : F ⊆ Kᶜ) :
     K \ common G K F = attachments G F K := by
   ext v
-  rw [Set.mem_diff, mem_common_iff hF]
+  rw [Set.mem_sdiff, mem_common_iff hF]
   change (v ∈ K ∧ ¬ (v ∈ K ∧ ∀ f ∈ F, ¬ G.Adj v f)) ↔
     (v ∈ K ∧ ∃ f ∈ F, G.Adj v f)
   simp only [not_and, not_forall, not_not]

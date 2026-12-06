@@ -63,7 +63,7 @@ private theorem exists_adj_outside {U : Type*} [Fintype U] {J : SimpleGraph U}
   obtain ⟨hcard, hconn⟩ := hJ
   have hb : ∃ b, b ∉ T ∧ b ≠ a := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : (Set.univ : Set U) ⊆ insert a T := by
       intro z _
       rcases Classical.em (z ∈ T) with hz | hz
@@ -108,7 +108,7 @@ theorem exists_cycle_through_edge {U : Type*} [Fintype U]
   obtain ⟨w₀, huw, hw₀⟩ :=
     exists_adj_outside hJ' (T := ({v, x} : Set U)) hTcard (a := u)
       (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-          push_neg
+          push Not
           exact ⟨huvne, fun h => hxu' h.symm⟩)
   have hw₀v : w₀ ≠ v := by
     intro h; exact hw₀ (by simp [h])
@@ -121,9 +121,9 @@ theorem exists_cycle_through_edge {U : Type*} [Fintype U]
     rw [Set.ncard_singleton] at h1
     omega
   have hxT : x ∉ ({u, v} : Set U) := by
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; push_neg; exact ⟨hxu', hxv⟩
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; push Not; exact ⟨hxu', hxv⟩
   have hwT : w₀ ∉ ({u, v} : Set U) := by
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; push_neg
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; push Not
     exact ⟨hw₀u, hw₀v⟩
   have hconnT := hconn ({u, v} : Set U) hTc
   have hreach : (J.induce ({u, v} : Set U)ᶜ).Reachable ⟨x, hxT⟩ ⟨w₀, hwT⟩ :=
@@ -148,7 +148,7 @@ theorem exists_cycle_through_edge {U : Type*} [Fintype U]
     obtain ⟨a, -, rfl⟩ := hz
     have ha2 : (a : U) ∈ (({u, v} : Set U))ᶜ := a.2
     simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff] at ha2
-    push_neg at ha2
+    push Not at ha2
     exact ha2
   have hLnodup : L.Nodup := by
     rw [hL]
@@ -159,7 +159,7 @@ theorem exists_cycle_through_edge {U : Type*} [Fintype U]
     have h2 : ¬ Q.Nil := SimpleGraph.Walk.not_nil_of_ne hQne
     have h3 : Q.length ≠ 0 := by
       intro h
-      exact h2 (SimpleGraph.Walk.nil_iff_length_eq.mpr h)
+      exact h2 (SimpleGraph.Walk.length_eq_zero_iff.mp h)
     omega
   -- the closed walk `u → v → x → … → w₀ → u`
   have hcycle : List.IsChain J.Adj (u :: (v :: L) ++ [u]) := by
@@ -178,7 +178,7 @@ theorem exists_cycle_through_edge {U : Type*} [Fintype U]
   · rw [List.nodup_cons, List.nodup_cons]
     refine ⟨?_, ?_, hLnodup⟩
     · simp only [List.mem_cons]
-      push_neg
+      push Not
       refine ⟨huvne, ?_⟩
       intro hu
       exact (hLmem u hu).1 rfl

@@ -72,7 +72,7 @@ theorem a0_connected {C : List V} (hC : IsHoleList G C) (hn6 : 6 ≤ C.length)
   have hset : {v : V | v ∈ (C.rotate (k + 3)).take (C.length - 3)}
       = {v : V | v ∈ C} \ ({z, x₀, x₁} : Set V) := by
     ext v
-    simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_insert_iff, Set.mem_singleton_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_insert_iff, Set.mem_singleton_iff,
       not_or]
     constructor
     · intro hv

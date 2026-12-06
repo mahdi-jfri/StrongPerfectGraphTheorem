@@ -270,7 +270,7 @@ theorem ResidualRouteAugmentsLabelledArcIntegralFlow
     have hdiff := hflowDiff z
     have hzs' : s ≠ z := Ne.symm hzs
     have hzt' : t ≠ z := Ne.symm hzt
-    simp only [if_neg hzs', if_neg hzt', sub_zero, add_zero] at hdiff
+    simp only [ite_eq_right hzs', ite_eq_right hzt', sub_zero, add_zero] at hdiff
     omega
   · have hbase :
         (∑ a : A, if tail a = s then f a else 0) =

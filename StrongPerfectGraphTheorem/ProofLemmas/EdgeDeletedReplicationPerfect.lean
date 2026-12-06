@@ -124,7 +124,7 @@ theorem EdgeDeletedReplicationPerfect
         omega
       have hex : ∃ a ∈ C, ∃ b ∈ C, a ≠ b ∧ ¬ (L.induce X).Adj a b := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hCnotL fun a ha b hb hab =>
           hcon a (by simpa using ha) b (by simpa using hb) hab
       obtain ⟨a, haC, b, hbC, hab, hnadj⟩ := hex
@@ -199,7 +199,7 @@ theorem EdgeDeletedReplicationPerfect
       -- the third vertex of the new clique is `v`
       have hthird : ∃ z ∈ C, z ≠ u'' ∧ z ≠ w'' := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         have hsub : C ⊆ ({u'', w''} : Finset ↥X) := by
           intro z hz
           rcases eq_or_ne z u'' with h | h
@@ -267,7 +267,7 @@ theorem EdgeDeletedReplicationPerfect
         rw [hX'eq]; exact hRperf _
       have hX'w : (L.induce (X \ {(Sum.inr () : W ⊕ Unit)})).cliqueNum ≤ 2 := by
         have h := CliqueNumOfInducedSet.cliqueNum_induce_mono L
-          (X := X \ {(Sum.inr () : W ⊕ Unit)}) (Y := X) Set.diff_subset
+          (X := X \ {(Sum.inr () : W ⊕ Unit)}) (Y := X) Set.sdiff_subset
         omega
       have hX'col : (L.induce (X \ {(Sum.inr () : W ⊕ Unit)})).Colorable 2 := by
         apply SimpleGraph.chromaticNumber_le_iff_colorable.mp
@@ -296,7 +296,7 @@ theorem EdgeDeletedReplicationPerfect
                 have hyX : (Sum.inl y : W ⊕ Unit) ∈ X := by rw [← hqc]; exact q.2
                 rw [honly y hyX hqadj]
               · cases t; exact absurd hqc hq
-            simp only [dif_pos hp, dif_neg hq]
+            simp only [dite_eq_left hp, dite_eq_right hq]
             have : (⟨(q : W ⊕ Unit), ⟨q.2, hq⟩⟩ :
                 ↥(X \ {(Sum.inr () : W ⊕ Unit)})) = vv := Subtype.ext hqv
             rw [this]
@@ -310,12 +310,12 @@ theorem EdgeDeletedReplicationPerfect
                 have hyX : (Sum.inl y : W ⊕ Unit) ∈ X := by rw [← hpc]; exact p.2
                 rw [honly y hyX hpadj]
               · cases t; exact absurd hpc hp
-            simp only [dif_pos hq, dif_neg hp]
+            simp only [dite_eq_left hq, dite_eq_right hp]
             have : (⟨(p : W ⊕ Unit), ⟨p.2, hp⟩⟩ :
                 ↥(X \ {(Sum.inr () : W ⊕ Unit)})) = vv := Subtype.ext hpv
             rw [this]
             exact fun h => hfin _ h.symm
-          · simp only [dif_neg hp, dif_neg hq]
+          · simp only [dite_eq_right hp, dite_eq_right hq]
             exact c'.valid (by exact hpq')
       have hchi2 : (L.induce X).chromaticNumber ≤ ((2 : ℕ) : ℕ∞) :=
         SimpleGraph.chromaticNumber_le_iff_colorable.mpr hcolor

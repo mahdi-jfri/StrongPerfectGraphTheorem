@@ -81,7 +81,7 @@ variable {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
 theorem exists_mem_ne_two {α : Type*} [Finite α] {s : Set α} (hs : 3 ≤ s.ncard) (a b : α) :
     ∃ x ∈ s, x ≠ a ∧ x ≠ b := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : s ⊆ ({a, b} : Set α) := by
     intro x hx
     rcases eq_or_ne x a with rfl | hxa
@@ -340,7 +340,7 @@ theorem admitsBalancedSkewPartition_of_attachments_in_N
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ⟨n₂, hn₂X⟩ ⟨y₀, hy₀Y⟩ hFne ⟨z₀, hz₀⟩ hFsep hXY (Or.inr (Or.inr hbalF))
   · -- cover
     ext z
-    simp only [Set.mem_union, Set.mem_diff, Set.mem_compl_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_union, Set.mem_sdiff, Set.mem_compl_iff, Set.mem_univ, iff_true]
     by_cases hz : z ∈ F
     · tauto
     · by_cases hz2 : z ∈ N v

@@ -218,7 +218,7 @@ theorem three_le_yEdgeCount (hC : IsHoleList G C) (hw : IsWheel G C Y)
   -- one of `m₁, m₂` differs from both `p₁, p₂`
   have hkey : m₁ ∉ ({p₁, p₂} : Finset ℕ) ∨ m₂ ∉ ({p₁, p₂} : Finset ℕ) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨h1, h2⟩ := hcon
     simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h2
     -- then `{m₁, m₂} = {p₁, p₂}`, so `c₂` lies on both of the two disjoint edges
@@ -257,7 +257,7 @@ theorem three_le_yEdgeCount (hC : IsHoleList G C) (hw : IsWheel G C Y)
     rcases hkey with h | h
     · refine ⟨{p₁, p₂, m₁}, ?_, ?_⟩
       · simp only [Finset.mem_insert, Finset.mem_singleton] at h
-        push_neg at h
+        push Not at h
         rw [Finset.card_insert_of_notMem (by simp [hp, Ne.symm h.1]),
           Finset.card_insert_of_notMem (by simp [Ne.symm h.2]), Finset.card_singleton]
       · intro x hx
@@ -266,7 +266,7 @@ theorem three_le_yEdgeCount (hC : IsHoleList G C) (hw : IsWheel G C Y)
           exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by assumption), by assumption⟩
     · refine ⟨{p₁, p₂, m₂}, ?_, ?_⟩
       · simp only [Finset.mem_insert, Finset.mem_singleton] at h
-        push_neg at h
+        push Not at h
         rw [Finset.card_insert_of_notMem (by simp [hp, Ne.symm h.1]),
           Finset.card_insert_of_notMem (by simp [Ne.symm h.2]), Finset.card_singleton]
       · intro x hx

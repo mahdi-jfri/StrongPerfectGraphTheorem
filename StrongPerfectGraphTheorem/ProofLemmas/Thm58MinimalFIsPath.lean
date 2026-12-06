@@ -246,7 +246,7 @@ theorem thm58MinimalFIsPath (G : SimpleGraph V)
   have hFdiff1 : F \ {pn} = {z : V | z ∈ (SPGT.interior p).dropLast} := by
     rw [← hPF]
     ext z
-    simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     rw [PathBasics.mem_dropLast_iff hPnd hPne, hlastEq]
   -- `F \ {p₁}`, via the reversed path
   have hQlist : IsPathList G (SPGT.interior p).reverse := PathBasics.isPathList_reverse hPlist
@@ -260,7 +260,7 @@ theorem thm58MinimalFIsPath (G : SimpleGraph V)
   have hFdiff2 : F \ {p1} = {z : V | z ∈ (SPGT.interior p).reverse.dropLast} := by
     rw [← hPF]
     ext z
-    simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     rw [PathBasics.mem_dropLast_iff hQlist.2.1 hQne, hQlastEq, List.mem_reverse]
   have hlocal1 : LocalForLineGraph H
       {e : Sym2 (Fin n) | ∃ he : e ∈ H.edgeSet,
@@ -268,7 +268,7 @@ theorem thm58MinimalFIsPath (G : SimpleGraph V)
     by_contra hc
     have hconn1 : ConnectedSet G (F \ {pn}) := by
       rw [hFdiff1]; exact hconnDrop _ hPlist
-    have heq := hFmin (F \ {pn}) Set.diff_subset hconn1 hc
+    have heq := hFmin (F \ {pn}) Set.sdiff_subset hconn1 hc
     have hmem : pn ∈ F \ {pn} := by rw [heq]; exact hpnF
     exact hmem.2 rfl
   have hlocal2 : LocalForLineGraph H
@@ -277,7 +277,7 @@ theorem thm58MinimalFIsPath (G : SimpleGraph V)
     by_contra hc
     have hconn2 : ConnectedSet G (F \ {p1}) := by
       rw [hFdiff2]; exact hconnDrop _ hQlist
-    have heq := hFmin (F \ {p1}) Set.diff_subset hconn2 hc
+    have heq := hFmin (F \ {p1}) Set.sdiff_subset hconn2 hc
     have hmem : p1 ∈ F \ {p1} := by rw [heq]; exact hp1F
     exact hmem.2 rfl
   exact ⟨SPGT.interior p, p1, pn, hPfrom, hPF, hthird, hlocal1, hlocal2⟩

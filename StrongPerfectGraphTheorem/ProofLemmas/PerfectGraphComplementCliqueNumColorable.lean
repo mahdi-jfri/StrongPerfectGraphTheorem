@@ -19,7 +19,7 @@ private theorem complementCliqueNumColorable_aux :
         ∀ (H : SimpleGraph W), IsPerfect H → Hᶜ.Colorable Hᶜ.cliqueNum := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro W _ _ hcard H hH
       cases isEmpty_or_nonempty W with
       | inl hEmpty =>

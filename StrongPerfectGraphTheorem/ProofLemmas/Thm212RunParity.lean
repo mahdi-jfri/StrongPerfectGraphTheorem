@@ -74,8 +74,8 @@ theorem curRun_le (n : ℕ) : curRun f n ≤ n + 1 := by
   | zero => by_cases h : f 0 <;> simp [curRun, h]
   | succ m ih =>
     by_cases h : f (m + 1)
-    · simp only [curRun, if_pos h]; omega
-    · simp only [curRun, if_neg h]; omega
+    · simp only [curRun, ite_eq_left h]; omega
+    · simp only [curRun, ite_eq_right h]; omega
 
 /-- Every index of the run ending at `n` satisfies `f`. -/
 theorem curRun_mem {n : ℕ} : ∀ j, n + 1 - curRun f n ≤ j → j ≤ n → f j := by
@@ -85,16 +85,16 @@ theorem curRun_mem {n : ℕ} : ∀ j, n + 1 - curRun f n ≤ j → j ≤ n → f
     interval_cases j
     by_cases h : f 0
     · exact h
-    · simp only [curRun, if_neg h] at h1; omega
+    · simp only [curRun, ite_eq_right h] at h1; omega
   | succ m ih =>
     intro j h1 h2
     by_cases h : f (m + 1)
-    · simp only [curRun, if_pos h] at h1
+    · simp only [curRun, ite_eq_left h] at h1
       rcases Nat.lt_or_ge j (m + 1) with hj | hj
       · exact ih j (by omega) (by omega)
       · have : j = m + 1 := by omega
         exact this ▸ h
-    · simp only [curRun, if_neg h] at h1; omega
+    · simp only [curRun, ite_eq_right h] at h1; omega
 
 /-- The run ending at `n` is maximal on the left. -/
 theorem curRun_bd (n : ℕ) : curRun f n = n + 1 ∨ ¬ f (n - curRun f n) := by
@@ -105,7 +105,7 @@ theorem curRun_bd (n : ℕ) : curRun f n = n + 1 ∨ ¬ f (n - curRun f n) := by
     · exact Or.inr (by simp [curRun, h])
   | succ m ih =>
     by_cases h : f (m + 1)
-    · simp only [curRun, if_pos h]
+    · simp only [curRun, ite_eq_left h]
       rcases ih with hi | hi
       · exact Or.inl (by omega)
       · rcases Nat.eq_or_lt_of_le (curRun_le f m) with he | hlt
@@ -113,7 +113,7 @@ theorem curRun_bd (n : ℕ) : curRun f n = n + 1 ∨ ¬ f (n - curRun f n) := by
         · refine Or.inr ?_
           rw [show m + 1 - (curRun f m + 1) = m - curRun f m by omega]
           exact hi
-    · exact Or.inr (by simp only [curRun, if_neg h, Nat.sub_zero]; exact h)
+    · exact Or.inr (by simp only [curRun, ite_eq_right h, Nat.sub_zero]; exact h)
 
 /-- **Parity bookkeeping.**  If no maximal run below `n` has an even number of members, then
 the number of consecutive `f`-pairs below `n` has the parity of `curRun f n - 1`. -/
@@ -129,21 +129,21 @@ theorem runEdges_mod_two (n : ℕ)
     have ihm := ih (fun l r h1 h2 => hno l r h1 (by omega))
     rw [runEdges_succ]
     by_cases h1 : f (m + 1)
-    · have hcur : curRun f (m + 1) = curRun f m + 1 := by simp only [curRun, if_pos h1]
+    · have hcur : curRun f (m + 1) = curRun f m + 1 := by simp only [curRun, ite_eq_left h1]
       rw [hcur]
       by_cases h0 : f m
-      · rw [if_pos (show f m ∧ f (m + 1) from ⟨h0, h1⟩)]
+      · rw [ite_eq_left (show f m ∧ f (m + 1) from ⟨h0, h1⟩)]
         have hpos : 1 ≤ curRun f m := by
           rcases Nat.eq_zero_or_pos (curRun f m) with he | hp
           · exact absurd ((curRun_eq_zero_iff f m).mp he) (not_not.mpr h0)
           · omega
         omega
-      · rw [if_neg (show ¬ (f m ∧ f (m + 1)) from fun hc => h0 hc.1)]
+      · rw [ite_eq_right (show ¬ (f m ∧ f (m + 1)) from fun hc => h0 hc.1)]
         have he : curRun f m = 0 := (curRun_eq_zero_iff f m).mpr h0
         rw [he] at ihm ⊢
         simpa using ihm
-    · have hcur : curRun f (m + 1) = 0 := by simp only [curRun, if_neg h1]
-      rw [hcur, if_neg (show ¬ (f m ∧ f (m + 1)) from fun hc => h1 hc.2)]
+    · have hcur : curRun f (m + 1) = 0 := by simp only [curRun, ite_eq_right h1]
+      rw [hcur, ite_eq_right (show ¬ (f m ∧ f (m + 1)) from fun hc => h1 hc.2)]
       by_cases h0 : f m
       · have hpos : 1 ≤ curRun f m := by
           rcases Nat.eq_zero_or_pos (curRun f m) with he | hp
@@ -259,7 +259,7 @@ theorem ncard_yEdges_eq_pEdges (hq : IsPathList G q) :
   have hkey : {e : Sym2 V | ∃ u ∈ q, ∃ v ∈ q, e = s(u, v) ∧ EdgeComplete G Y u v}
       = ↑(S.image (fun i => s(q.getD i d, q.getD (i + 1) d))) := by
     ext e
-    simp only [Set.mem_setOf_eq, Finset.coe_image, Set.mem_image, Finset.mem_coe]
+    simp only [Set.mem_ofPred_eq, Finset.coe_image, Set.mem_image, Finset.mem_coe]
     constructor
     · rintro ⟨u, hu, v, hv, rfl, hE⟩
       obtain ⟨a, ha, rfl⟩ := List.getElem_of_mem hu

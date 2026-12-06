@@ -43,7 +43,7 @@ theorem expandTracks_length_ge (hS : SubdivWitness J H ι T) :
     | nil => intro _; simp [expandTracks]
     | cons y rest =>
       intro hch
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have h2 := two_le_track_length hS hxy
       have := ih hch.tail
       rw [expandTracks_cons_cons]
@@ -65,7 +65,7 @@ theorem mem_expandTracks_of_mem (hS : SubdivWitness J H ι T) :
       simp [expandTracks]
     | cons y rest =>
       intro hch x hx
-      have hzy : J.Adj z y := hch.rel_head
+      have hzy : J.Adj z y := hch.rel
       rw [expandTracks_cons_cons]
       rcases List.mem_cons.mp hx with rfl | hx'
       · refine List.mem_append_left _ ?_

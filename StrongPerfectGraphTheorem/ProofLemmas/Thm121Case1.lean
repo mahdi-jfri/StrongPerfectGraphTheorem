@@ -87,11 +87,11 @@ private theorem init_path {p : List V} {u w : V}
   have hpos : 0 < p.length := List.length_pos_of_ne_nil hne
   have hlast : p.getLast hne = w := by
     have h := hp.2.2
-    rw [List.getLast?_eq_getLast hne] at h
+    rw [List.getLast?_eq_some_getLast hne] at h
     exact Option.some.inj h
   have h2 : 2 ≤ p.length := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have h1 : p.length = 1 := by omega
     obtain ⟨a, ha⟩ := List.length_eq_one_iff.mp h1
     subst ha
@@ -242,7 +242,7 @@ private theorem rightDiagonalCase {V : Type*} [Fintype V] [DecidableEq V]
     exact Or.inr (Or.inl ⟨⟨hv, hvA, ⟨b, hbB, hvB b hbB⟩, ⟨a₀, ha₀R₀, hva₀⟩⟩,
       Or.inr (Or.inl hrd)⟩)
   · -- PAPER: *"If it has no neighbours in `A ∪ C` then statement 3 of the theorem holds"*
-    push_neg at hAC
+    push Not at hAC
     exact Or.inr (Or.inr (Or.inr ⟨⟨hvS, hvB, hAC⟩, a₀, ha₀R₀, ha₀b₀, hva₀⟩))
 
 /-- **12.1 (1)**: *"If `v` is left- or right-diagonal then the theorem holds."* -/

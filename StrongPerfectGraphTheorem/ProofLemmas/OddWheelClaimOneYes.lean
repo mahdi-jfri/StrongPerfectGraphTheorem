@@ -231,7 +231,7 @@ theorem branch_yes [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : InF6 G)
   have h136 := StrongPerfectGraphTheorem.Statements.S13.SPGT.thm_13_6 G hG.1 _ (D (s + 1)) (D β) hP3 hP3odd Y'
     (by
       intro y hy
-      simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
       intro hmem
       exact hP3Y y hmem hy)
     hY'anti hcs1 hcβ

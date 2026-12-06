@@ -108,7 +108,7 @@ theorem branch_dictionary [DecidableEq V] (G : SimpleGraph V) (P₁ P₂ Q₁ Q�
   -- membership in `K`
   have memK : ∀ z : V, z ∈ P₁ ∨ z ∈ P₂ ∨ z ∈ Q₁ ∨ z ∈ Q₂ → z ∈ K := by
     intro z hz
-    rw [hK]; simp only [Set.mem_union, Set.mem_setOf_eq]; tauto
+    rw [hK]; simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto
   have ka₁ := memK a₁ (Or.inl ha₁)
   have kb₁ := memK b₁ (Or.inl hb₁)
   have ka₂ := memK a₂ (Or.inr (Or.inl ha₂))
@@ -121,7 +121,7 @@ theorem branch_dictionary [DecidableEq V] (G : SimpleGraph V) (P₁ P₂ Q₁ Q�
   have kind : ∀ t : V, t ∈ K → t ∈ P₁ ∨ t ∈ P₂ ∨ t = x₁ ∨ t = y₁ ∨ t = x₂ ∨ t = y₂ := by
     intro t ht
     rw [hK] at ht
-    simp only [Set.mem_union, Set.mem_setOf_eq] at ht
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at ht
     rcases ht with ((h | h) | h) | h
     · exact Or.inl h
     · exact Or.inr (Or.inl h)

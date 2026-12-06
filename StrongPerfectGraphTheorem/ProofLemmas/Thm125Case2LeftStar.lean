@@ -131,7 +131,7 @@ theorem leftStar
   -- `q₁` has a nonneighbour in `B`, for otherwise it would be right-diagonal.
   have hBmiss : ∃ b ∈ B, ¬ G.Adj q₁ b := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     exact hq₁.2 ⟨hq₁.1.1, by
       rintro x (hxB | rfl)
       · exact hno x hxB

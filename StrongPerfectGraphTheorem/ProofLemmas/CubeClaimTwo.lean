@@ -63,7 +63,7 @@ private theorem exists_adj_left {G : SimpleGraph V} {S T : Set V}
   obtain ⟨htriv, hclause, -⟩ := h
   obtain ⟨a', ha', hne⟩ := htriv.1.exists_ne a
   obtain ⟨a₁, b₁, b₂, a₂, hsq, h1, -⟩ :=
-    hclause {a} (S \ {a}) (Set.union_diff_cancel (Set.singleton_subset_iff.mpr ha))
+    hclause {a} (S \ {a}) (Set.union_sdiff_cancel (Set.singleton_subset_iff.mpr ha))
       (Set.disjoint_left.mpr (fun x hx1 hx2 => hx2.2 hx1)) ⟨a, rfl⟩ ⟨a', ha', hne⟩
   have he : a₁ = a := h1
   exact ⟨b₁, hsq.2.2.2.1, he ▸ (square_edges hsq).1⟩
@@ -74,7 +74,7 @@ private theorem exists_nonadj_left {G : SimpleGraph V} {S T : Set V}
   obtain ⟨htriv, hclause, -⟩ := h
   obtain ⟨a', ha', hne⟩ := htriv.1.exists_ne a
   obtain ⟨a₁, b₁, b₂, a₂, hsq, h1, -⟩ :=
-    hclause {a} (S \ {a}) (Set.union_diff_cancel (Set.singleton_subset_iff.mpr ha))
+    hclause {a} (S \ {a}) (Set.union_sdiff_cancel (Set.singleton_subset_iff.mpr ha))
       (Set.disjoint_left.mpr (fun x hx1 hx2 => hx2.2 hx1)) ⟨a, rfl⟩ ⟨a', ha', hne⟩
   have he : a₁ = a := h1
   exact ⟨b₂, hsq.2.2.2.2, he ▸ (square_edges hsq).2.2.1⟩
@@ -88,7 +88,7 @@ private theorem connectedSet_right_of_squareConnected [Fintype V] {G : SimpleGra
   obtain ⟨P, Q, hP, hQ, hPQ⟩ := ComponentsOfSetBasics.exists_two_isComponent G hT hcon
   obtain ⟨q, hq⟩ := ComponentsOfSetBasics.nonempty_of_isComponent G hT hQ
   obtain ⟨a₁, b₁, b₂, a₂, hsq, h1, h2⟩ :=
-    h.2.2 P (T \ P) (Set.union_diff_cancel hP.1)
+    h.2.2 P (T \ P) (Set.union_sdiff_cancel hP.1)
       (Set.disjoint_left.mpr (fun x hx1 hx2 => hx2.2 hx1))
       (ComponentsOfSetBasics.nonempty_of_isComponent G hT hP)
       ⟨q, hQ.1 hq, fun hqP =>

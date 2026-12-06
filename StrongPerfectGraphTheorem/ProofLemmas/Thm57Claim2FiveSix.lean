@@ -76,7 +76,7 @@ theorem exhaustion_of_connectivity (H : SimpleGraph W) (hbip : H.IsBipartite)
     rw [incident_lift_iff]
     change (((_ ∈ incidentEdges H c.val ∧ _ ∈ X) ∧ _ ∉ trackEdges C) ∨
       ((_ ∈ incidentEdges H c.val ∧ _ ∉ X) ∧ _ ∉ trackEdges C)) ↔ _
-    simp only [Set.mem_diff]
+    simp only [Set.mem_sdiff]
     tauto
   have hdisjoint : ∀ c : Outside C,
       Disjoint (Sym2.map (Subtype.val : Outside C → W) ⁻¹' ASet H X C c.val)

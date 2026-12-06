@@ -54,7 +54,7 @@ theorem case1
       (Or.inr rfl)).symm
   have hmissB : ∃ b ∈ B, ¬ G.Adj q₁ b := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     apply hq₁.2
     refine ⟨hq₁.1.1, ?_⟩
     rintro z (hzB | rfl)
@@ -62,7 +62,7 @@ theorem case1
     · exact hqa₀
   have hmissA : ∃ a ∈ A, ¬ G.Adj qk a := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     apply hqk.2
     refine ⟨hqk.1.1, ?_⟩
     rintro z (hzA | rfl)

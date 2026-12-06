@@ -95,14 +95,14 @@ theorem cycCount_run (hC : IsHoleList G C) {k L : ℕ}
         (if WheelParity.CycEdge G Y C (k + t) then 1 else 0) = 1 := by
       intro t ht
       rw [Finset.mem_range] at ht
-      exact if_pos (YEdgeConfiguration.cycEdge_of_run (L := M + 1) hC hall (by omega))
+      exact ite_eq_left (YEdgeConfiguration.cycEdge_of_run (L := M + 1) hC hall (by omega))
     have h2 : ¬ WheelParity.CycEdge G Y C (k + M) := by
       intro hce
       refine hnext ?_
       have hv := YEdgeConfiguration.cycVert_succ_of_cycEdge hC hce
       rwa [show k + M + 1 = k + (M + 1) by omega] at hv
     rw [Finset.sum_congr rfl h1, Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one,
-      if_neg h2]
+      ite_eq_right h2]
     omega
   rw [WheelParity.cycCount_add, hsum]
   omega
@@ -110,7 +110,7 @@ theorem cycCount_run (hC : IsHoleList G C) {k L : ℕ}
 /-- If every cyclic edge is `Y`-complete then the total count is the length of the cycle. -/
 theorem cycCount_full (hall : ∀ m : ℕ, WheelParity.CycEdge G Y C m) :
     WheelParity.cycCount G Y C C.length = C.length := by
-  rw [WheelParity.cycCount_eq_sum, Finset.sum_congr rfl (fun t _ => if_pos (hall t))]
+  rw [WheelParity.cycCount_eq_sum, Finset.sum_congr rfl (fun t _ => ite_eq_left (hall t))]
   simp
 
 /-! ### The parity function -/
@@ -127,7 +127,7 @@ theorem exists_parity (hC : IsHoleList G C)
     have h : ∃ i : ℕ, ∃ hi : i < C.length, (C[i]'hi) = x := by
       obtain ⟨i, hi, hix⟩ := List.getElem_of_mem hx
       exact ⟨i, hi, hix⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec
   refine ⟨fun x => WheelParity.cycCount G Y C (idx x) % 2, ?_⟩
   intro x y hx hy hxy
@@ -155,7 +155,7 @@ theorem exists_parity' (hC : IsHoleList G C)
     have h : ∃ i : ℕ, ∃ hi : i < C.length, (C[i]'hi) = x := by
       obtain ⟨i, hi, hix⟩ := List.getElem_of_mem hx
       exact ⟨i, hi, hix⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec
   refine ⟨fun x => WheelParity.cycCount G Y C (idx x) % 2, fun x => Nat.mod_lt _ (by norm_num), ?_⟩
   intro x y hx hy hxy
@@ -189,14 +189,14 @@ theorem sameWheelParity_of_adj_of_not_complete (hC : IsHoleList G C)
   have hstep : ∀ m : ℕ, ¬ WheelParity.CycEdge G Y C m →
       WheelParity.cycCount G Y C (m + 1) % 2 = WheelParity.cycCount G Y C m % 2 := by
     intro m hce
-    rw [WheelParity.cycCount_succ, if_neg hce]
+    rw [WheelParity.cycCount_succ, ite_eq_right hce]
     simp
   have hwrap : ¬ WheelParity.CycEdge G Y C (C.length - 1) →
       WheelParity.cycCount G Y C (C.length - 1) % 2 = WheelParity.cycCount G Y C 0 % 2 := by
     intro hce
     have h1 : WheelParity.cycCount G Y C ((C.length - 1) + 1)
         = WheelParity.cycCount G Y C (C.length - 1) + 0 := by
-      rw [WheelParity.cycCount_succ, if_neg hce]
+      rw [WheelParity.cycCount_succ, ite_eq_right hce]
     rw [show (C.length - 1) + 1 = C.length by omega] at h1
     obtain ⟨f, hf⟩ := heven
     rw [WheelParity.cycCount_zero]
@@ -235,14 +235,14 @@ theorem not_sameWheelParity_of_edgeComplete (hC : IsHoleList G C)
   have hstep : ∀ m : ℕ, WheelParity.CycEdge G Y C m →
       WheelParity.cycCount G Y C (m + 1) % 2 ≠ WheelParity.cycCount G Y C m % 2 := by
     intro m hce
-    rw [WheelParity.cycCount_succ, if_pos hce]
+    rw [WheelParity.cycCount_succ, ite_eq_left hce]
     omega
   have hwrap : WheelParity.CycEdge G Y C (C.length - 1) →
       WheelParity.cycCount G Y C (C.length - 1) % 2 ≠ WheelParity.cycCount G Y C 0 % 2 := by
     intro hce
     have h1 : WheelParity.cycCount G Y C ((C.length - 1) + 1)
         = WheelParity.cycCount G Y C (C.length - 1) + 1 := by
-      rw [WheelParity.cycCount_succ, if_pos hce]
+      rw [WheelParity.cycCount_succ, ite_eq_left hce]
     rw [show (C.length - 1) + 1 = C.length by omega] at h1
     obtain ⟨f, hf⟩ := heven
     rw [WheelParity.cycCount_zero]
@@ -330,7 +330,7 @@ theorem exists_two_nonComplete_opposite [Fintype V] [DecidableEq V] {G : SimpleG
       have hcc2 : WheelParity.cycCount G Y C (k + C.length)
           = WheelParity.cycCount G Y C (k + S.length) + 0 := by
         rw [show k + C.length = (k + S.length) + 1 by omega, WheelParity.cycCount_succ,
-          if_neg (YEdgeConfiguration.not_cycEdge_at_run_end hhole hfull)]
+          ite_eq_right (YEdgeConfiguration.not_cycEdge_at_run_end hhole hfull)]
       rw [WheelParity.cycCount_add_length] at hcc2
       obtain ⟨e, he⟩ := hLeven
       obtain ⟨f, hf⟩ := heven
@@ -342,7 +342,7 @@ theorem exists_two_nonComplete_opposite [Fintype V] [DecidableEq V] {G : SimpleG
     have h1 : WheelParity.cycCount G Y C ((k' + (C.length - 1)) + 1)
         = WheelParity.cycCount G Y C (k' + (C.length - 1)) + 0 := by
       rw [WheelParity.cycCount_succ,
-        if_neg (YEdgeConfiguration.not_cycEdge_at_run_end hhole hprev')]
+        ite_eq_right (YEdgeConfiguration.not_cycEdge_at_run_end hhole hprev')]
     rw [show (k' + (C.length - 1)) + 1 = k' + C.length by omega,
       WheelParity.cycCount_add_length] at h1
     omega

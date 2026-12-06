@@ -73,7 +73,7 @@ theorem ProperHomogeneousPairInnerGadgetPerfect
   have hcritical : ∀ n : ℕ, motive n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X hXcard
       by_contra hXnonperfect
       have hXproper : ∀ Y : Set X, Y ≠ Set.univ →

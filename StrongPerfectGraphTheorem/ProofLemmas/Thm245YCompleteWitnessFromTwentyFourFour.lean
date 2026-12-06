@@ -73,7 +73,7 @@ theorem thm245YCompleteWitnessFromTwentyFourFour
           · exact hw
   have hQminus : ({v : V | v ∈ Q} \ {z}) = {v : V | v ∈ Q.tail} := by
     ext w
-    simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
     exact (hQtail w).symm
   have hQconn : ConnectedSet G ({v : V | v ∈ Q} \ {z}) := by
     rw [hQminus]

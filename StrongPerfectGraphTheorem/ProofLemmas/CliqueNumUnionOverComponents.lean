@@ -63,13 +63,13 @@ theorem cliqueNum_union_iUnion_le {V : Type*} [Fintype V] [DecidableEq V]
       obtain ⟨P₀, hP₀, hxP₀⟩ : ∃ P₀ : Set V, IsComponent G A P₀ ∧ x ∈ f P₀ := by
         rcases hKU hxK with h | h
         · exact absurd h hxR
-        · simpa only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] using h
+        · simpa only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop] using h
       refine ⟨P₀, hP₀, ?_⟩
       intro y hyK
       rcases hKU hyK with hyR | hyU
       · exact Set.mem_union_left _ hyR
       · obtain ⟨P₁, hP₁, hyP₁⟩ : ∃ P₁ : Set V, IsComponent G A P₁ ∧ y ∈ f P₁ := by
-          simpa only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] using hyU
+          simpa only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop] using hyU
         rcases eq_or_ne P₀ P₁ with rfl | hne
         · exact Set.mem_union_right _ hyP₁
         · -- there are no edges between distinct components, but `K` is a clique

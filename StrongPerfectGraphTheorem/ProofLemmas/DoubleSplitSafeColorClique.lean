@@ -89,11 +89,11 @@ theorem DoubleSplitSafeColorClique
       dsimp only
       by_cases h : ∃ j, j ∈ J ∧
           ∀ y : W, y ∈ X → (y = c j ∨ y = d j) → ¬ K.Adj z y
-      · rw [dif_pos h]; exact h.choose_spec.1
-      · rw [dif_neg h]; exact hj0
+      · rw [dite_eq_left h]; exact h.choose_spec.1
+      · rw [dite_eq_right h]; exact hj0
     · intro z h
       dsimp only
-      rw [dif_pos h]
+      rw [dite_eq_left h]
       exact h.choose_spec
   have hleft_safe : ∀ z : W, z ∈ X → (∃ i : Fin m, z = a i ∨ z = b i) →
       (sIdx z ∈ J ∧
@@ -203,7 +203,7 @@ theorem DoubleSplitSafeColorClique
     refine ⟨fun j => if h : j ∈ J then ⟨j, h⟩ else ⟨j0, hj0⟩, ?_⟩
     intro j hj
     dsimp only
-    rw [dif_pos hj]
+    rw [dite_eq_left hj]
   have hcolorable : (K.induce X).Colorable q := by
     have hC : (K.induce X).Coloring {j : Fin n // j ∈ J} :=
       SimpleGraph.Coloring.mk (fun x => mk (col x.1)) (by
@@ -223,8 +223,8 @@ theorem DoubleSplitSafeColorClique
     refine ⟨fun j => if c j ∈ X then c j else d j, ?_⟩
     intro j
     by_cases h : c j ∈ X
-    · exact Or.inl ⟨if_pos h, h⟩
-    · exact Or.inr ⟨if_neg h, h⟩
+    · exact Or.inl ⟨ite_eq_left h, h⟩
+    · exact Or.inr ⟨ite_eq_right h, h⟩
   have hrr_mem : ∀ j, j ∈ J → rr j ∈ X := by
     intro j hj
     rcases hrr_form j with ⟨he, hc⟩ | ⟨he, hc⟩

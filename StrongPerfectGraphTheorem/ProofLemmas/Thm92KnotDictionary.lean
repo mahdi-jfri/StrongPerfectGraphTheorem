@@ -93,7 +93,7 @@ lemma knot_triangle_is_corner (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List V)
   have kind : ∀ t : V, t ∈ K → (t ∈ P₁ ∨ t ∈ P₂) ∨ (t = x₁ ∨ t = y₁ ∨ t = x₂ ∨ t = y₂) := by
     intro t ht
     rw [hK] at ht
-    simp only [Set.mem_union, Set.mem_setOf_eq] at ht
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at ht
     rcases ht with ((h | h) | h) | h
     · exact Or.inl (Or.inl h)
     · exact Or.inl (Or.inr h)
@@ -332,7 +332,7 @@ lemma localForKnot_iff_intrinsic (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List
   have eb₂x₂ : G.Adj b₂ x₂ := (hE22 b₂ hb₂ x₂ (by simp)).2 (Or.inr ⟨rfl, rfl⟩)
   have memK : ∀ z : V, z ∈ P₁ ∨ z ∈ P₂ ∨ z ∈ Q₁ ∨ z ∈ Q₂ → z ∈ K := by
     intro z hz
-    rw [hK]; simp only [Set.mem_union, Set.mem_setOf_eq]; tauto
+    rw [hK]; simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto
   have ka₁ := memK a₁ (Or.inl ha₁)
   have kb₁ := memK b₁ (Or.inl hb₁)
   have ka₂ := memK a₂ (Or.inr (Or.inl ha₂))
@@ -349,7 +349,7 @@ lemma localForKnot_iff_intrinsic (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List
   have kind : ∀ t : V, t ∈ K → (t ∈ P₁ ∨ t ∈ P₂) ∨ (t = x₁ ∨ t = y₁ ∨ t = x₂ ∨ t = y₂) := by
     intro t ht
     rw [hK] at ht
-    simp only [Set.mem_union, Set.mem_setOf_eq] at ht
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at ht
     rcases ht with ((h | h) | h) | h
     · exact Or.inl (Or.inl h)
     · exact Or.inl (Or.inr h)
@@ -656,7 +656,7 @@ lemma localForKnot_iff_intrinsic (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List
         rcases Set.eq_empty_or_nonempty X with hXe | ⟨c, hc⟩
         · refine Or.inr (Or.inl ?_)
           ext z
-          simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           rw [hXe]
           exact fun h => h
         · refine Or.inr (Or.inr ⟨⟨c, hX hc⟩, hc, ?_⟩)
@@ -667,7 +667,7 @@ lemma localForKnot_iff_intrinsic (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List
         rcases Set.eq_empty_or_nonempty X with hXe | ⟨c, hc⟩
         · refine Or.inr (Or.inl ?_)
           ext z
-          simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           rw [hXe]
           exact fun h => h
         · refine Or.inr (Or.inr ⟨⟨c, hX hc⟩, hc, ?_⟩)
@@ -896,7 +896,7 @@ lemma resolvesKnot_iff_corner_saturation (G : SimpleGraph V) (P₁ P₂ Q₁ Q�
         · exact h.1
         · exact h.2
     · intro u hu w hw huw
-      simp only [Set.mem_union, Set.mem_setOf_eq] at hu hw
+      simp only [Set.mem_union, Set.mem_ofPred_eq] at hu hw
       rw [hQ₁eq, hQ₂eq] at hw
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
       rcases hu with hu | hu
@@ -992,7 +992,7 @@ lemma resolvesKnot_iff_intrinsic (G : SimpleGraph V) (P₁ P₂ Q₁ Q₂ : List
   have memK : ∀ z : V, z ∈ P₁ ∨ z ∈ P₂ ∨ z ∈ Q₁ ∨ z ∈ Q₂ → z ∈ K := by
     intro z hz
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     tauto
   have ka₁ := memK a₁ (Or.inl ha₁)
   have kb₁ := memK b₁ (Or.inl hb₁)

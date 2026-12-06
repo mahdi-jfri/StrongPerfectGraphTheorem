@@ -150,7 +150,7 @@ private theorem claim_three_core (G : SimpleGraph V) (hG : Berge G)
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hfK : ∀ x ∈ f, ∀ i : Fin 3, x ∉ R i := by
@@ -661,7 +661,7 @@ private theorem claim_three_core (G : SimpleGraph V) (hG : Berge G)
       exact heven ((htotal 2).mp (hdirect 2 ha2 hb2))
     have hsome : G.Adj fn (a 2) ∨ G.Adj f₁ (b 2) := by
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have hh := hnoneThird hnone.1 hnone.2
       have ht2 : Even ((R 2).length + f.length) := by
         rw [Nat.even_add] at hh
@@ -705,7 +705,7 @@ theorem claim_three (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : 
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hmemA : ∀ i : Fin 3, a i ∈ R i :=
@@ -758,7 +758,7 @@ theorem claim_three (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : 
         exact False.elim (hABdisj x hxA hxB)
   have hfnA : ∃ i : Fin 3, G.Adj fn (a i) := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     apply hFloc
     refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
     intro x hx
@@ -767,7 +767,7 @@ theorem claim_three (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : 
     · simpa only [hi] using hBmem i
   have hf₁B : ∃ i : Fin 3, G.Adj f₁ (b i) := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     apply hFloc
     refine Or.inr (Or.inr (Or.inr (Or.inl ?_)))
     intro x hx

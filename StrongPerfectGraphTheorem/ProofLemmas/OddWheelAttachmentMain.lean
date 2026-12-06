@@ -147,7 +147,7 @@ theorem sdiff_last_eq {G : SimpleGraph V} {P : List V} (hP : IsPathList G P)
     {z : V | z ∈ SPGT.interior P} \ {P[P.length - 2]'(by omega)}
       = {z : V | z ∈ SPGT.interior ((P.drop 0).take (P.length - 2 - 0 + 1))} := by
   ext z
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff,
+  simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff,
     PathBasics.mem_interior_slice_iff hP (show (0 : ℕ) < P.length - 2 by omega)
       (show P.length - 2 < P.length by omega)]
   constructor
@@ -169,7 +169,7 @@ theorem sdiff_first_eq {G : SimpleGraph V} {P : List V} (hP : IsPathList G P)
     {z : V | z ∈ SPGT.interior P} \ {P[1]'(by omega)}
       = {z : V | z ∈ SPGT.interior ((P.drop 1).take (P.length - 1 - 1 + 1))} := by
   ext z
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff,
+  simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff,
     PathBasics.mem_interior_slice_iff hP (show (1 : ℕ) < P.length - 1 by omega)
       (show P.length - 1 < P.length by omega)]
   constructor
@@ -382,10 +382,10 @@ theorem exists_config [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : InF6
   refine ⟨hG, hw, hFC, hFY, hFnc, hP, h4, hFP,
     List.getElem?_eq_getElem (by omega), List.getElem?_eq_getElem (by omega),
     ?_, ?_, ?_, hx₁, hx₂, hopp, hnadj⟩
-  · refine dichotomy_of_min hFC hFY hFnc hmin Set.diff_subset ?_ ?_
+  · refine dichotomy_of_min hFC hFY hFnc hmin Set.sdiff_subset ?_ ?_
     · rw [hFP]; exact sdiff_last_ne hP.1 h4
     · rw [hFP]; exact connectedSet_sdiff_last hP.1 h4
-  · refine dichotomy_of_min hFC hFY hFnc hmin Set.diff_subset ?_ ?_
+  · refine dichotomy_of_min hFC hFY hFnc hmin Set.sdiff_subset ?_ ?_
     · rw [hFP]; exact sdiff_first_ne hP.1 h4
     · rw [hFP]; exact connectedSet_sdiff_first hP.1 h4
   · rw [hFP]; exact attachments_union hP.1 h4

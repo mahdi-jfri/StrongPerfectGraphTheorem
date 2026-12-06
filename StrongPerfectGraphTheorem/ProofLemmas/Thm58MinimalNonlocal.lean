@@ -66,7 +66,7 @@ theorem thm58MinimalNonlocal
       let u : Fin m := ⟨0, by omega⟩
       refine Or.inl ⟨ι u, hrange ⟨u, rfl⟩, ?_⟩
       · intro e he
-        simp only [hempty, attachments, IsAttachment, Set.mem_setOf_eq,
+        simp only [hempty, attachments, IsAttachment, Set.mem_ofPred_eq,
           Set.mem_empty_iff_false, false_and, exists_false, and_false] at he
     · exact hne
   · intro F₁ hsub hconn hbad

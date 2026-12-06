@@ -182,13 +182,13 @@ theorem even_length_of_unique_ends [Fintype V] [DecidableEq V]
   have hQ3 : 3 ≤ Q.length := by
     refine MinimalConnectedIsPath.three_le_length_of_not_adj hQ' hnecn ?_
     rw [SimpleGraph.compl_adj]
-    push_neg
+    push Not
     intro _
     exact hadj2
   have hR3 : 3 ≤ R.length := by
     refine MinimalConnectedIsPath.three_le_length_of_not_adj hR' hne₁c ?_
     rw [SimpleGraph.compl_adj]
-    push_neg
+    push Not
     intro _
     exact hadj1
   have hQnd : Q.Nodup := PathBasics.path_nodup hQ'.1
@@ -270,7 +270,7 @@ theorem even_length_of_unique_ends [Fintype V] [DecidableEq V]
           exact ⟨fun h => hne h.symm, fun h => hnadj h.symm⟩
         · refine iff_of_false ?_ (by omega)
           rw [SimpleGraph.compl_adj]
-          push_neg
+          push Not
           intro _
           exact hpnY _ (hRint _ (PathBasics.getElem_mem_interior hR'.1 hk hk0 (by omega)))
       · -- `x` is an interior vertex of `Q`, so `x ∈ X`
@@ -278,7 +278,7 @@ theorem even_length_of_unique_ends [Fintype V] [DecidableEq V]
           hQint _ (PathBasics.getElem_mem_interior hQ'.1 ha ha0 (by omega))
         refine iff_of_false ?_ (by omega)
         rw [SimpleGraph.compl_adj]
-        push_neg
+        push Not
         intro _
         rcases Nat.eq_zero_or_pos k with rfl | hk0
         · rw [hR0]; exact (hp₁X _ hxX).symm

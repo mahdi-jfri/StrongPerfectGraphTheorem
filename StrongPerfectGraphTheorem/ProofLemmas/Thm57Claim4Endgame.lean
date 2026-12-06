@@ -456,7 +456,7 @@ theorem endgame
       (fun h => hvP2 (List.mem_reverse.mp h)) hvS hvak hvbk hvaj
       (fun h => hbkP2 (List.mem_reverse.mp h)) ((hne j k hjk).2.2.1)
       hXj hXk hXsv hadjj hadjk hadjsv
-  · push_neg at hvi
+  · push Not at hvi
     obtain ⟨hvai, hvbi⟩ := hvi
     by_cases hvinP1 : v ∈ P1
     · -- `v` is an internal vertex of `P₁`

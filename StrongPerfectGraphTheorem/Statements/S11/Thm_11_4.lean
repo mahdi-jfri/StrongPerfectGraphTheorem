@@ -178,7 +178,7 @@ theorem thm_11_4 (G : SimpleGraph V) (hG : Berge G)
         a₀ b₀ R₀ hban qn hqnS hqnAC hqnB P hP hPavoid hPintAnti)
   have hBunion : B₁ ∪ B₂ = B := by
     ext b
-    simp only [B₁, B₂, Set.mem_union, Set.mem_setOf_eq]
+    simp only [B₁, B₂, Set.mem_union, Set.mem_ofPred_eq]
     tauto
   have hBdisj : Disjoint B₁ B₂ := by
     rw [Set.disjoint_left]

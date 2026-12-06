@@ -61,7 +61,7 @@ theorem thm104_attachments_subset (G : SimpleGraph V) (hG : Berge G)
   have hb2K : b 2 ∈ K := by rw [hK]; exact Or.inr hb2mem
   -- the attachment set is not contained in `V(R₁)`, nor in `V(R₂)`
   rw [LocalForPrism] at hFloc
-  push_neg at hFloc
+  push Not at hFloc
   obtain ⟨hn0, hn1, -, -, -⟩ := hFloc
   obtain ⟨y0, hy0, hy0R⟩ := Set.not_subset.mp hn0
   obtain ⟨y1, hy1, hy1R⟩ := Set.not_subset.mp hn1
@@ -129,13 +129,13 @@ theorem thm104_attachments_subset (G : SimpleGraph V) (hG : Berge G)
   rcases hxK with (hx0 | hx1) | hx2
   · have := step0 x hx
     rw [PathBasics.mem_interior_iff_of_pathFrom hP0] at this
-    push_neg at this
+    push Not at this
     rcases eq_or_ne x (a 0) with rfl | hne0
     · exact Or.inl rfl
     · exact Or.inr (Or.inl (this hx0 hne0))
   · have := step1 x hx
     rw [PathBasics.mem_interior_iff_of_pathFrom hP1] at this
-    push_neg at this
+    push Not at this
     rcases eq_or_ne x (a 1) with rfl | hne1
     · exact Or.inr (Or.inr (Or.inl rfl))
     · exact Or.inr (Or.inr (Or.inr (this hx1 hne1)))

@@ -33,7 +33,7 @@ private theorem drop_pathFrom {G : SimpleGraph V} {p : List V} {u w : V}
     IsPathFrom G (p.drop k) (p[k]'hk) w :=
   ⟨StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hp.1 hk,
    by rw [List.head?_drop, List.getElem?_eq_getElem hk],
-   by rw [List.getLast?_drop, if_neg (by omega)]; exact hp.2.2⟩
+   by rw [List.getLast?_drop, ite_eq_right (by omega)]; exact hp.2.2⟩
 
 private theorem getElem_mem_drop_take {alpha : Type*} (l : List alpha)
     {d r n : ℕ} (hdr : d ≤ r) (hrn : r - d < n) (hr : r < l.length) :
@@ -278,7 +278,7 @@ theorem geometry
         (Or.inl hstep.1.2.1)).symm
   have htTake : t ∈ p.take (s - 1) := by
     have htakeHead : (p.take (s - 1)).head? = some t := by
-      rw [List.head?_take, if_neg (by simp [s]; omega)]
+      rw [List.head?_take, ite_eq_right (by simp [s]; omega)]
       exact hp.2.1
     exact StrongPerfectGraphTheorem.ProofLemmas.PathBasics.head_mem htakeHead
   have ha₁Drop : a₁ ∈ p.drop (s + 1) := by

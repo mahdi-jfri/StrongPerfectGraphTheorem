@@ -112,9 +112,9 @@ theorem odd_antipath_for_leap_explicit {G : SimpleGraph V} {A C B : Set V} {a₀
   have hABd : Disjoint A B := h.stepConnected.1.1
   -- the antipath `u-q₁-⋯-q_k-v` and its (odd) length
   have hunQ : ∃ x ∈ Q, ¬ G.Adj u x := by
-    by_contra hno; push_neg at hno; exact hunc hno
+    by_contra hno; push Not at hno; exact hunc hno
   have hvnQ : ∃ x ∈ Q, ¬ G.Adj v x := by
-    by_contra hno; push_neg at hno; exact hvnc hno
+    by_contra hno; push Not at hno; exact hvnc hno
   obtain ⟨q, hq, hqint⟩ := Thm124Claim4.exists_antipath_through h.anticonnQ hunQ hvnQ
   have hqodd : Odd (pathLength q) := Thm124Claim4.antipath_odd h huv hu hv hq hqint
   -- `3 ≤ pathLength q`: the ends are `G`-adjacent, so `q` has at least three vertices, and
@@ -323,7 +323,7 @@ theorem leap_of_odd_antipath {G : SimpleGraph V} {A C B : Set V} {a₀ b₀ : V}
     have hne : α ≠ β := hlp.2.2.1
     have hnadj : ¬ Gᶜ.Adj α β := hlp.2.2.2.1
     rw [SimpleGraph.compl_adj] at hnadj
-    push_neg at hnadj
+    push Not at hnadj
     exact (hnadj hne).symm
   · -- `pathLength p = |q| + 1 ≥ 5`, so the third outcome cannot occur
     exfalso

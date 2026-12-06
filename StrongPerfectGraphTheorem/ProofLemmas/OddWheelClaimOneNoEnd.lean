@@ -129,7 +129,7 @@ theorem hat_of_hole [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hBerge : Be
       constructor
       · intro hadj
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hyother (D t) ((hmem _).mpr (Or.inl ⟨t, ht, rfl⟩))
           (fun hh => hcon.1 (rim_inj hC hn hD hnn (by omega) (by omega) hh))
           (fun hh => hcon.2 (rim_inj hC hn hD hnn (by omega) (by omega) hh)) hadj
@@ -145,7 +145,7 @@ theorem hat_of_hole [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hBerge : Be
       StrongPerfectGraphTheorem.Statements.S02.SPGT.thm_2_6 G hBerge {z : V | z ∈ bigHole C k L v} Y'
         (Set.disjoint_left.mpr (fun x hx hx' => hHY' x hx hx')) w
         (by
-          simp only [Set.mem_union, Set.mem_setOf_eq]
+          simp only [Set.mem_union, Set.mem_ofPred_eq]
           rintro (h | h)
           · exact hwnH h
           · exact hwY' h)

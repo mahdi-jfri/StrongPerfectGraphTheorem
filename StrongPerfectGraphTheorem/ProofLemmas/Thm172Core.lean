@@ -1108,7 +1108,7 @@ private theorem minimal_connector_delete
       · exact Or.inl ⟨w, hwD, hyw⟩
       · exact Or.inr ⟨w, hwD, hyw⟩
     have hlt : (F₀ \ {x}).ncard < F₀.ncard :=
-      Set.ncard_diff_singleton_lt_of_mem hxF₀ (Set.toFinite F₀)
+      Set.ncard_sdiff_singleton_lt_of_mem hxF₀ (Set.toFinite F₀)
     exact (not_lt_of_ge (hmin (F₀ \ {x}) hDGood)) hlt
   exact ⟨hDconn', hxD, haD, hbD,
     anti_of y₁ (Or.inl rfl), anti_of y₂ (Or.inr rfl)⟩

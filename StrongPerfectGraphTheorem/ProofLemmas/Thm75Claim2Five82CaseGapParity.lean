@@ -72,12 +72,12 @@ theorem mem_expandTracks_of_mem (hS : SubdivWitness J H ι T) :
       simp
     | cons b rest =>
       intro hch x hx
-      have hab : J.Adj a b := hch.rel_head
+      have hab : J.Adj a b := hch.rel
       rw [expandTracks_cons_cons, List.mem_append]
       rcases List.mem_cons.mp hx with rfl | hx'
       · left
         have hA : ((T x b).dropLast).head? = some (ι x) := by
-          rw [List.head?_dropLast, if_pos (by have := two_le_track_length hS hab; omega)]
+          rw [List.head?_dropLast, ite_eq_left (by have := two_le_track_length hS hab; omega)]
           exact track_head? hS hab
         exact List.mem_of_mem_head? hA
       · exact Or.inr (ih hch.tail x hx')
@@ -123,13 +123,13 @@ theorem exists_return_track [Fintype U] [Fintype W]
   -- two further edges of `J` at `u`
   have hdu : 3 ≤ (J.neighborSet u).ncard := hdeg u
   obtain ⟨x₁, hx₁⟩ : (J.neighborSet u \ ({v} : Set U)).Nonempty := by
-    rw [Set.diff_nonempty]
+    rw [Set.sdiff_nonempty]
     intro hcon
     have hle := Set.ncard_le_ncard hcon (Set.toFinite _)
     rw [Set.ncard_singleton] at hle
     omega
   obtain ⟨x₂, hx₂⟩ : (J.neighborSet u \ ({v, x₁} : Set U)).Nonempty := by
-    rw [Set.diff_nonempty]
+    rw [Set.sdiff_nonempty]
     intro hcon
     have hle := Set.ncard_le_ncard hcon (Set.toFinite _)
     have hpair := Set.ncard_pair (show v ≠ x₁ from fun hc => hx₁.2 (by rw [hc]; rfl))

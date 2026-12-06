@@ -117,12 +117,12 @@ theorem exists_cycle_and_track_aux
   have hq₂ne : q₂ ≠ [] := hq₂.1.1
   have hq₁from : IsTrackFrom H q₁ (q₁[0]'(by omega)) (q₁[q₁.length - 1]'(by omega)) := by
     refine ⟨hq₁.1, ?_, ?_⟩
-    · rw [List.head?_eq_head hq₁ne, List.head_eq_getElem]
-    · rw [List.getLast?_eq_getLast hq₁ne, List.getLast_eq_getElem]
+    · rw [List.head?_eq_some_head hq₁ne, List.head_eq_getElem]
+    · rw [List.getLast?_eq_some_getLast hq₁ne, List.getLast_eq_getElem]
   have hq₂from : IsTrackFrom H q₂ (q₂[0]'(by omega)) (q₂[q₂.length - 1]'(by omega)) := by
     refine ⟨hq₂.1, ?_, ?_⟩
-    · rw [List.head?_eq_head hq₂ne, List.head_eq_getElem]
-    · rw [List.getLast?_eq_getLast hq₂ne, List.getLast_eq_getElem]
+    · rw [List.head?_eq_some_head hq₂ne, List.head_eq_getElem]
+    · rw [List.getLast?_eq_some_getLast hq₂ne, List.getLast_eq_getElem]
   obtain ⟨hbv₁, hbv₂⟩ := Thm75BranchEnds.branchEnds_mem_branchVertices J hJ H hsub q₁ _ _
     hq₁ hq₁from (by simp only [trackLength]; omega)
   obtain ⟨hbc₀, hbc₁⟩ := Thm75BranchEnds.branchEnds_mem_branchVertices J hJ H hsub q₂ _ _
@@ -263,7 +263,7 @@ theorem exists_cycle_and_track_aux
       refine (SubdivisionCounting.mem_trackInterior_iff q₁ _).mpr ⟨s + pw - 1, by omega, ?_⟩
       exact SubdivisionCounting.getElem_eq_of_index_eq q₁ (by omega) _ _
   · -- the cycle is disjoint from the second branch: connect them
-    push_neg at hmeet
+    push Not at hmeet
     have hcypos : 0 < (cycleFrom q₁ D s).length := by omega
     have hcy0q₂ : (cycleFrom q₁ D s)[0]'hcypos ≠ q₂[0]'(by omega) := by
       intro hh; exact hmeet _ (List.getElem_mem _) (by rw [hh]; exact List.getElem_mem _)
@@ -373,12 +373,12 @@ theorem exists_cycle_and_track
     have hq₁ne : q₁ ≠ [] := hq₁.1.1
     have hq₁from : IsTrackFrom H q₁ (q₁[0]'(by omega)) (q₁[q₁.length - 1]'(by omega)) := by
       refine ⟨hq₁.1, ?_, ?_⟩
-      · rw [List.head?_eq_head hq₁ne, List.head_eq_getElem]
-      · rw [List.getLast?_eq_getLast hq₁ne, List.getLast_eq_getElem]
+      · rw [List.head?_eq_some_head hq₁ne, List.head_eq_getElem]
+      · rw [List.getLast?_eq_some_getLast hq₁ne, List.getLast_eq_getElem]
     have hq₂from : IsTrackFrom H q₂ (q₂[0]'(by omega)) (q₂[q₂.length - 1]'(by omega)) := by
       refine ⟨hq₂.1, ?_, ?_⟩
-      · rw [List.head?_eq_head hq₂ne, List.head_eq_getElem]
-      · rw [List.getLast?_eq_getLast hq₂ne, List.getLast_eq_getElem]
+      · rw [List.head?_eq_some_head hq₂ne, List.head_eq_getElem]
+      · rw [List.getLast?_eq_some_getLast hq₂ne, List.getLast_eq_getElem]
     obtain ⟨hbv₁, hbv₂⟩ := Thm75BranchEnds.branchEnds_mem_branchVertices J hJ H hsub q₁ _ _
       hq₁ hq₁from (by simp only [trackLength]; omega)
     obtain ⟨hbc₀, hbc₁⟩ := Thm75BranchEnds.branchEnds_mem_branchVertices J hJ H hsub q₂ _ _

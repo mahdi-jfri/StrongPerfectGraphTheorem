@@ -266,7 +266,7 @@ private theorem exists_MN [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hG : 
       ¬ LocalForStriation G S T (G.neighborSet v ∩ striationVertices S T)},
     ?_, ?_, ?_, ?_⟩
   · ext v
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_compl_iff]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_compl_iff]
     constructor
     · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
     · intro h

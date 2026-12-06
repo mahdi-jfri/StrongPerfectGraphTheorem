@@ -73,7 +73,7 @@ theorem tail_eq {G : SimpleGraph V} {R : List V} {f₁ fk : V}
   have hnd : R.Nodup := hR.1.2.1
   have h0 : R[0]'(by omega) = f₁ := PathBasics.getElem_zero_of_head? hR.2.1 (by omega)
   ext w
-  simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_singleton_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_singleton_iff]
   rw [PathBasics.mem_slice_iff R (by omega) (show R.length - 1 < R.length by omega)]
   constructor
   · rintro ⟨k, hk, h1k, hkj, rfl⟩
@@ -97,7 +97,7 @@ theorem init_eq {G : SimpleGraph V} {R : List V} {f₁ fk : V}
   have hl : R[R.length - 1]'(by omega) = fk :=
     PathBasics.getElem_last_of_getLast? hR.2.2 (by omega)
   ext w
-  simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_singleton_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_singleton_iff]
   rw [PathBasics.mem_slice_iff R (by omega) (show R.length - 2 < R.length by omega)]
   constructor
   · rintro ⟨k, hk, h1k, hkj, rfl⟩
@@ -123,7 +123,7 @@ theorem connected_slice {G : SimpleGraph V} {p : List V} (hp : IsPathList G p) {
       (PathBasics.isPathFrom_slice hp h hj).1
   · have hset : {w : V | w ∈ (p.drop i).take (j - i + 1)} = {p[j]'hj} := by
       ext w
-      rw [Set.mem_setOf_eq, PathBasics.mem_slice_iff p hij hj, Set.mem_singleton_iff]
+      rw [Set.mem_ofPred_eq, PathBasics.mem_slice_iff p hij hj, Set.mem_singleton_iff]
       constructor
       · rintro ⟨k, hk, h1, h2, rfl⟩
         exact HoleArithmetic.getElem_congr_idx p _ _ (by omega)
@@ -207,14 +207,14 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
   have L2 : ¬ ((∃ a ∈ A, a ≠ f₁ ∧ G.Adj (x 2) a) ∧ (∃ a ∈ A, a ≠ f₁ ∧ G.Adj (x 0) a)) := by
     rintro ⟨⟨a2, ha2, hne2, hadj2⟩, ⟨a0, ha0, hne0, hadj0⟩⟩
     have heq := Thm192Claim3.claim3 G hG z A₀ hframe x hws Y hHyp ih y hyY hyz hY0 A hA
-      hAmin (A \ {f₁}) Set.diff_subset hconnTail ⟨a0, ⟨ha0, hne0⟩, hadj0⟩
+      hAmin (A \ {f₁}) Set.sdiff_subset hconnTail ⟨a0, ⟨ha0, hne0⟩, hadj0⟩
       ⟨fk, ⟨hfkA, hfne.symm⟩, h1fk⟩ ⟨a2, ⟨ha2, hne2⟩, hadj2⟩ ⟨fk, ⟨hfkA, hfne.symm⟩, hyfk⟩
     have : f₁ ∈ A \ {f₁} := by rw [heq]; exact hf₁A
     exact this.2 rfl
   have L1 : ¬ ((∃ a ∈ A, a ≠ fk ∧ G.Adj (x 1) a) ∧ (∃ a ∈ A, a ≠ fk ∧ G.Adj y a)) := by
     rintro ⟨⟨a1, ha1, hne1, hadj1⟩, ⟨ay, hay, hney, hadjy⟩⟩
     have heq := Thm192Claim3.claim3 G hG z A₀ hframe x hws Y hHyp ih y hyY hyz hY0 A hA
-      hAmin (A \ {fk}) Set.diff_subset hconnInit ⟨f₁, ⟨hf₁A, hfne⟩, h0f₁⟩
+      hAmin (A \ {fk}) Set.sdiff_subset hconnInit ⟨f₁, ⟨hf₁A, hfne⟩, h0f₁⟩
       ⟨a1, ⟨ha1, hne1⟩, hadj1⟩ ⟨f₁, ⟨hf₁A, hfne⟩, h2f₁⟩ ⟨ay, ⟨hay, hney⟩, hadjy⟩
     have : fk ∈ A \ {fk} := by rw [heq]; exact hfkA
     exact this.2 rfl
@@ -249,7 +249,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
   -- **`f₁` is the unique neighbour of `x₂` in `A`.**
   have hu2 : ∀ a ∈ A, G.Adj (x 2) a → a = f₁ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨a2, ha2, hadj2, hne2⟩ := hcon
     have hu0 : ∀ a ∈ A, G.Adj (x 0) a → a = f₁ := by
       intro a ha hadj
@@ -257,7 +257,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       exact L2 ⟨⟨a2, ha2, hne2, hadj2⟩, ⟨a, ha, hne, hadj⟩⟩
     have hnu1 : ∃ a ∈ A, a ≠ fk ∧ G.Adj (x 1) a := by
       by_contra hcon1
-      push_neg at hcon1
+      push Not at hcon1
       exact L7 ⟨hu0, fun a ha hadj => by
         by_contra hne
         exact hcon1 a ha hne hadj⟩
@@ -271,7 +271,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       ConnectedSetUnionAttach.connectedSet_union_singleton hA.2.1 ⟨fk, hfkA, h1fk⟩
     have hFA : (A ∪ {x 1}) \ {x 1} = A := by
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hw | hw, hne⟩
         · exact hw
@@ -318,7 +318,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
         · exact hyne.2.1 h.symm
     have hzF : {f ∈ (A ∪ {x 1}) | G.Adj z f} = {x 1} := by
       ext f
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hf | hf, hadj⟩
         · exact absurd hadj (hzA f hf)
@@ -327,7 +327,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
         exact ⟨Or.inr rfl, hzx 1 (by omega)⟩
     have hx0F : {f ∈ (A ∪ {x 1}) | G.Adj (x 0) f} = {f₁} := by
       ext f
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hf | hf, hadj⟩
         · exact hu0 f hf hadj
@@ -358,7 +358,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
   -- **`f_k` is not the unique neighbour of `y` in `A`.**
   have hnuy : ∃ a ∈ A, a ≠ fk ∧ G.Adj y a := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have huy : ∀ a ∈ A, G.Adj y a → a = fk := by
       intro a ha hadj
       by_contra hne
@@ -368,7 +368,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       ConnectedSetUnionAttach.connectedSet_union_singleton hA.2.1 ⟨f₁, hf₁A, h2f₁⟩
     have hFA : (A ∪ {x 2}) \ {x 2} = A := by
       ext w
-      simp only [Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hw | hw, hne⟩
         · exact hw
@@ -415,7 +415,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
         · exact hyne.2.2.1 h
     have hzF : {f ∈ (A ∪ {x 2}) | G.Adj z f} = {x 2} := by
       ext f
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hf | hf, hadj⟩
         · exact absurd hadj (hzA f hf)
@@ -424,7 +424,7 @@ theorem unique_nbs (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
         exact ⟨Or.inr rfl, hzx 2 (by omega)⟩
     have hyF : {f ∈ (A ∪ {x 2}) | G.Adj y f} = {fk} := by
       ext f
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hf | hf, hadj⟩
         · exact huy f hf hadj

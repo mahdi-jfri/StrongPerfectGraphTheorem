@@ -365,7 +365,7 @@ theorem separated_contact {G : SimpleGraph V} (hG : InF7 G)
       = {t : ℕ | ∃ h : t + 1 < Q.length,
         EdgeComplete G (Y \ {y}) (Q[t]'(by omega)) (Q[t + 1]'h)} := by
     ext t
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨h, hE⟩
       have ht : t + 1 < Q.length := by
@@ -507,7 +507,7 @@ theorem separated_contact {G : SimpleGraph V} (hG : InF7 G)
   -- PAPER: *"`x₂z`, `zx₁` are both `Y₀`-complete edges and `x₁pₙ` is not"*
   have hcnt1 : WheelParity.cycCount G (Y \ {y}) C₁ 1 = 1 := by
     rw [show (1 : ℕ) = 0 + 1 from rfl, WheelParity.cycCount_succ,
-      WheelParity.cycCount_zero, if_pos hce0]
+      WheelParity.cycCount_zero, ite_eq_left hce0]
   have hpre : Q <+: C₁.rotate 1 := by
     have hr : C₁.rotate 1 = (x 2 :: P.drop i) ++ [z] := by simp [hC₁def]
     rw [hr]
@@ -524,12 +524,12 @@ theorem separated_contact {G : SimpleGraph V} (hG : InF7 G)
   have e1 : WheelParity.cycCount G (Y \ {y}) C₁ (C₁.length - 1)
       = WheelParity.cycCount G (Y \ {y}) C₁ (C₁.length - 2) := by
     have h := WheelParity.cycCount_succ (G := G) (Y := Y \ {y}) (C := C₁) (C₁.length - 2)
-    rw [if_neg hcen2, show C₁.length - 2 + 1 = C₁.length - 1 by omega] at h
+    rw [ite_eq_right hcen2, show C₁.length - 2 + 1 = C₁.length - 1 by omega] at h
     omega
   have e2 : WheelParity.cycCount G (Y \ {y}) C₁ C₁.length
       = WheelParity.cycCount G (Y \ {y}) C₁ (C₁.length - 1) + 1 := by
     have h := WheelParity.cycCount_succ (G := G) (Y := Y \ {y}) (C := C₁) (C₁.length - 1)
-    rw [if_pos hcelast, show C₁.length - 1 + 1 = C₁.length by omega] at h
+    rw [ite_eq_left hcelast, show C₁.length - 1 + 1 = C₁.length by omega] at h
     omega
   have hKodd : WheelParity.cycCount G (Y \ {y}) C₁ (C₁.length - 2) % 2 = 1 := by omega
   have hJeven : WheelParity.cycCount G (Y \ {y}) C₁ (j - i + 2) % 2 = 0 := by

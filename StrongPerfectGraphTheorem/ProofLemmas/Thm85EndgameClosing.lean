@@ -92,7 +92,7 @@ theorem optimal_traversal_meets {G : SimpleGraph V} {J : SimpleGraph U}
     u = h ∨ u = i ∨ v = h ∨ v = i := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨x, hxX, hxR⟩ := hopt.2 u v huv hK
   obtain ⟨-, f, hfF, hadj⟩ := hxX
   have hnd : [u, v, h, i].Nodup := by

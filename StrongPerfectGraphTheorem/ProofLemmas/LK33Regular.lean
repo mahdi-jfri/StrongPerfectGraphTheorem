@@ -121,12 +121,12 @@ theorem neighborSet_mkE (a b : Fin 3) :
     obtain ⟨c, d, rfl⟩ := exists_mkE f
     have hadj : L33.Adj (mkE a b) (mkE c d) := hf
     refine ⟨(c, d), ?_, rfl⟩
-    simp only [nbrIdx, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq]
+    simp only [nbrIdx, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
     rcases (L33_adj_mkE a b c d).mp hadj with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact Or.inl ⟨h1.symm, fun h => h2 h.symm⟩
     · exact Or.inr ⟨fun h => h1 h.symm, h2.symm⟩
   · rintro ⟨⟨c, d⟩, hp, rfl⟩
-    simp only [nbrIdx, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hp
+    simp only [nbrIdx, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hp
     show L33.Adj (mkE a b) (mkE c d)
     refine (L33_adj_mkE a b c d).mpr ?_
     rcases hp with ⟨h1, h2⟩ | ⟨h1, h2⟩

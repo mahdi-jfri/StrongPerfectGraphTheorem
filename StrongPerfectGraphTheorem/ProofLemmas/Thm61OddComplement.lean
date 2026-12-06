@@ -82,19 +82,19 @@ theorem appears_enlarged
     have hi0 := (oldIndex_class ij).1
     have hi1 := (oldIndex_class ij).2
     by_cases h0 : ij.1 = 0
-    · rw [if_pos (hi0.mpr h0)] at hclass
+    · rw [ite_eq_left (hi0.mpr h0)] at hclass
       have h := compl_adj_image_of_extraEdges_iff G H K Y φ (hcross _ _) hclass hx (hYout x hx)
       change Gᶜ.Adj x (φ (oldEdge ij) : V) ↔ _
       rw [h]
       simp [h0]
-    · rw [if_neg (fun h => h0 (hi0.mp h))] at hclass
+    · rw [ite_eq_right (fun h => h0 (hi0.mp h))] at hclass
       by_cases h1 : ij.1 = 1
-      · rw [if_pos (hi1.mpr h1)] at hclass
+      · rw [ite_eq_left (hi1.mpr h1)] at hclass
         have h := compl_adj_image_of_extraEdges_iff G H K Y φ (hcross _ _) hclass hx (hYout x hx)
         change Gᶜ.Adj x (φ (oldEdge ij) : V) ↔ _
         rw [h]
         simp [h0, h1]
-      · rw [if_neg (fun h => h1 (hi1.mp h))] at hclass
+      · rw [ite_eq_right (fun h => h1 (hi1.mp h))] at hclass
         have h := not_compl_adj_image_of_completeEdges G H K Y φ (hcross _ _) hclass hx
         exact iff_of_false h (by simp [h0, h1])
   have hlen : 0 < Q.length := List.length_pos_of_ne_nil hQ.1.1

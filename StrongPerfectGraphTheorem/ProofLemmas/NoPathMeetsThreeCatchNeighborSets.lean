@@ -305,7 +305,7 @@ theorem noPathMeetsThreeCatchNeighborSets
       exact ⟨hadjq i, heq ▸ hadjq j⟩
     have hsub : ({q 0, q 1, q 2} : Set V) ⊆ {z : V | z ∈ Q} := by
       intro z hz
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_setOf_eq] at hz ⊢
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_ofPred_eq] at hz ⊢
       rcases hz with rfl | rfl | rfl
       exacts [hqQ 0, hqQ 1, hqQ 2]
     have hcard : ({q 0, q 1, q 2} : Set V).ncard = 3 := by

@@ -112,7 +112,7 @@ theorem exists_second_configuration
       by_cases hint : r' ∈ interior P
       · exact hr'neR ((hPint r').mp hint |> PathBasics.interior_subset)
       · have hc := (PathBasics.mem_interior_iff_of_pathFrom hP).not.mp hint
-        push_neg at hc
+        push Not at hc
         have hre : r' = d.r ∨ r' = d.last := by
           by_cases hne : r' = d.r
           · exact Or.inl hne
@@ -132,7 +132,7 @@ theorem exists_second_configuration
               ⟨hzdata.1, hzdata.2.1⟩
           exact absurd hzr' (hanti z hztail r' (by simp [hR'shape']))
         · have hc := (PathBasics.mem_interior_iff_of_pathFrom hP).not.mp hint
-          push_neg at hc
+          push Not at hc
           by_cases hzr : z = d.r
           · exact Or.inl hzr
           · exact Or.inr (hc hz hzr)

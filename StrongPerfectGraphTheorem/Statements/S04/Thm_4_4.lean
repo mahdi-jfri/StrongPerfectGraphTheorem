@@ -188,7 +188,7 @@ theorem thm_4_4 (G : SimpleGraph V) (hG : Berge G) (A B : Set V)
       (∀ x ∈ SPGT.interior Q, x ∈ A) ∧ Odd (pathLength Q) := by
     rcases not_and_or.mp hbal with hb | hb
     · -- the path clause of *balanced* fails
-      push_neg at hb
+      push Not at hb
       obtain ⟨u, v, Q, hu, hv, hnadj, hQ, hQint, hQodd⟩ := hb
       have hne : u ≠ v :=
         PathBasics.isPathFrom_ends_ne hQ (by obtain ⟨k, hk⟩ := hQodd; omega)
@@ -198,7 +198,7 @@ theorem thm_4_4 (G : SimpleGraph V) (hG : Berge G) (A B : Set V)
         LooseSkewPartition.same_anticomponent hB₀ hB₀' huB₀ hvB₀' hne hnadj
       exact ⟨B₀, u, v, Q, hB₀, huB₀, heq ▸ hvB₀', hnadj, hQ, hQint, hQodd⟩
     · -- the antipath clause of *balanced* fails
-      push_neg at hb
+      push Not at hb
       obtain ⟨u, v, q, hu, hv, hadj, hq, hqint, hqodd⟩ := hb
       -- the component of `A` containing the two (adjacent) ends
       obtain ⟨A₀, hA₀, huA₀⟩ := ComponentsOfSetBasics.exists_isComponent_mem G A hu

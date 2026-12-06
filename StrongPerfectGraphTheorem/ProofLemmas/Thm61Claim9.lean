@@ -459,8 +459,8 @@ private theorem CE_mono (Z Y : Set V) (hZ : Z ⊆ Y) :
 private theorem CE_diff_eq (Y : Set V) (y : V) :
     completeEdges G H K φ (Y \ {y})
       = completeEdges G H K φ Y ∪ extraEdges G H K φ Y y := by
-  rw [extraEdges, Set.union_diff_self]
-  exact (Set.union_eq_self_of_subset_left (CE_mono (Y \ {y}) Y Set.diff_subset)).symm
+  rw [extraEdges, Set.union_sdiff_self]
+  exact (Set.union_eq_self_of_subset_left (CE_mono (Y \ {y}) Y Set.sdiff_subset)).symm
 
 /-- Deleting an *end* of an antipath leaves an antipath (printed p. 29, *"`Y \ {yᵢ}` is
 anticonnected"*). -/
@@ -475,7 +475,7 @@ private theorem anticonnected_diff_head {Y : Set V} {Q : List V} {u : V}
     have hnd := hp.2.1
     have hut : u ∉ t := by simpa using (List.nodup_cons.mp hnd).1
     ext z
-    simp only [List.drop_succ_cons, List.drop_zero, Set.mem_setOf_eq, Set.mem_diff,
+    simp only [List.drop_succ_cons, List.drop_zero, Set.mem_ofPred_eq, Set.mem_sdiff,
       Set.mem_singleton_iff]
     constructor
     · intro hz
@@ -570,9 +570,9 @@ private theorem endgame_contra (hG : Berge G)
     by_contra hne
     have hc4 : 4 ≤ c := by omega
     refine prefix_sub_contra hG (Y \ {y₁}) hanti₁ hYK₁ P hP c hc4 hceven (by omega)
-      (CE_mono _ _ Set.diff_subset he0) ?_ ?_
+      (CE_mono _ _ Set.sdiff_subset he0) ?_ ?_
       (s(P[P.length - 2]'(by omega), P[P.length - 1]'(by omega)))
-      (CE_mono _ _ Set.diff_subset hel) ?_
+      (CE_mono _ _ Set.sdiff_subset hel) ?_
     · rw [CE_diff_eq]; exact Or.inr hem
     · intro m hm1 hm2
       rw [CE_diff_eq]
@@ -596,8 +596,8 @@ private theorem endgame_contra (hG : Berge G)
     by_contra hne
     have hbig : c + 5 ≤ P.length := by omega
     refine suffix_sub_contra hG (Y \ {y₂}) hanti₂ hYK₂ P hP c hbig (by omega)
-      (CE_mono _ _ Set.diff_subset hel) ?_ ?_
-      (s(P[0]'(by omega), P[1]'(by omega))) (CE_mono _ _ Set.diff_subset he0) ?_
+      (CE_mono _ _ Set.sdiff_subset hel) ?_ ?_
+      (s(P[0]'(by omega), P[1]'(by omega))) (CE_mono _ _ Set.sdiff_subset he0) ?_
     · rw [CE_diff_eq]; exact Or.inr hep
     · intro m hm1 hm2
       rw [CE_diff_eq]
@@ -840,8 +840,8 @@ theorem thm_6_1_claim9
   have hY'sub : Y' ⊆ Y := by
     rcases hY'cases with rfl | rfl | rfl
     · exact subset_rfl
-    · exact Set.diff_subset
-    · exact Set.diff_subset
+    · exact Set.sdiff_subset
+    · exact Set.sdiff_subset
   have hY'anti : AnticonnectedSet G Y' := by
     rcases hY'cases with rfl | rfl | rfl
     · exact hYanti
@@ -979,7 +979,7 @@ theorem thm_6_1_claim9
     have hY'eq : Y' = Y := by
       have hsat : ∀ y : V, y ∈ Y → Y' = Y \ {y} → False := by
         intro y hyY hY'y
-        have hss : Y \ {y} ⊂ Y := Set.diff_singleton_ssubset.mpr hyY
+        have hss : Y \ {y} ⊂ Y := Set.sdiff_singleton_ssubset.mpr hyY
         have hantiy : AnticonnectedSet G (Y \ {y}) := by rw [← hY'y]; exact hY'anti
         have hsatY' : SaturatesLineGraph H (completeEdges G H K φ Y') := by
           rw [hY'y]; exact hmin _ hss hantiy
@@ -994,7 +994,7 @@ theorem thm_6_1_claim9
         s(P[c - 1]'(by omega), P[c]'hclt) ∈ extraEdges G H K φ Y y ∨
         s(P[c]'hclt, P[c + 1]'(by omega)) ∈ extraEdges G H K φ Y y := by
       intro y hyY hantiy
-      have hss : Y \ {y} ⊂ Y := Set.diff_singleton_ssubset.mpr hyY
+      have hss : Y \ {y} ⊂ Y := Set.sdiff_singleton_ssubset.mpr hyY
       by_contra hcon'
       rw [not_or] at hcon'
       obtain ⟨hm', hp'⟩ := hcon'

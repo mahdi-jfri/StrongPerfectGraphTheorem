@@ -123,7 +123,7 @@ theorem ProperHomogeneousPairOuterGadgetPerfect
   have hcritical : ∀ n : ℕ, motive n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X hXcard
       by_contra hXnonperfect
       have hXproper : ∀ Y : Set X, Y ≠ Set.univ →
@@ -264,12 +264,12 @@ theorem ProperHomogeneousPairOuterGadgetPerfect
             rcases htag i with hi | hi <;> rcases htag j with hj | hj
             · exact hfirst_unique i j hi hj hci hdj
             · dsimp only [f] at hfd
-              rw [if_pos hi, if_neg (fun h ↦ htag_disjoint j h hj)] at hfd
+              rw [ite_eq_left hi, ite_eq_right (fun h ↦ htag_disjoint j h hj)] at hfd
               split at hfd
               · exact False.elim (ha₀_ne_bplus hfd)
               · exact False.elim (ha₀_ne_bminus hfd)
             · dsimp only [f] at hfd
-              rw [if_neg (fun h ↦ htag_disjoint i h hi), if_pos hj] at hfd
+              rw [ite_eq_right (fun h ↦ htag_disjoint i h hi), ite_eq_left hj] at hfd
               split at hfd
               · exact False.elim (ha₀_ne_bplus hfd.symm)
               · exact False.elim (ha₀_ne_bminus hfd.symm)
@@ -305,10 +305,10 @@ theorem ProperHomogeneousPairOuterGadgetPerfect
         have hfj : f ⟨Sum.inr j, hjX⟩ =
             if H.Adj (Sum.inr i) (Sum.inr j) then bplus else bminus := by
           dsimp only [f]
-          rw [if_neg hjnot]
+          rw [ite_eq_right hjnot]
           by_cases hij : H.Adj (Sum.inr i) (Sum.inr j)
-          · rw [if_pos hij, if_pos (hchoose.mpr hij)]
-          · rw [if_neg hij, if_neg (fun h ↦ hij (hchoose.mp h))]
+          · rw [ite_eq_left hij, ite_eq_left (hchoose.mpr hij)]
+          · rw [ite_eq_right hij, ite_eq_right (fun h ↦ hij (hchoose.mp h))]
         rw [hfi, hfj]
         by_cases hij : H.Adj (Sum.inr i) (Sum.inr j)
         · simp [hij, ha₀bplus]

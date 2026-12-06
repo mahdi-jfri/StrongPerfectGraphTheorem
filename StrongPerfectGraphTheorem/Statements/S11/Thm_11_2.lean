@@ -193,7 +193,7 @@ theorem thm_11_2 (G : SimpleGraph V) (hG : Berge G)
     hpart {x : V | x ∈ B ∧ G.Adj v x} {x : V | x ∈ B ∧ ¬ G.Adj v x}
       (Or.inr (by
         ext x
-        simp only [Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_union, Set.mem_ofPred_eq]
         constructor
         · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
         · intro hx
@@ -513,7 +513,7 @@ theorem thm_11_2 (G : SimpleGraph V) (hG : Berge G)
       have hp₁path : IsPathList G (Q.drop 1) :=
         StrongPerfectGraphTheorem.ProofLemmas.PathBasics.isPathList_drop hQ.1 (by omega)
       have hp₁last : (Q.drop 1).getLast? = some b₀ := by
-        rw [List.getLast?_drop, if_neg (by omega)]
+        rw [List.getLast?_drop, ite_eq_right (by omega)]
         exact hQ.2.2
       have hp₁sub : ∀ x ∈ Q.drop 1, x ∈ Q := fun x hx => List.mem_of_mem_drop hx
       have hp₁anti : ∀ x ∈ Q.drop 1, ∀ y ∈ A ∪ B ∪ C, x ≠ b₀ → ¬ G.Adj x y := by

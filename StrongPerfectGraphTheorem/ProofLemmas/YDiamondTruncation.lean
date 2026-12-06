@@ -68,7 +68,7 @@ theorem anticonnected_union_singleton {G : SimpleGraph V} {Y : Set V} {w : V}
     AnticonnectedSet G (Y ∪ {w}) := by
   obtain ⟨y, hyY, hnadj⟩ : ∃ y ∈ Y, ¬ G.Adj w y := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hnc (fun y hy => hcon y hy)
   refine ConnectedSetUnionAttach.connectedSet_union_singleton (G := Gᶜ) hY ?_
   refine ⟨y, hyY, ?_⟩

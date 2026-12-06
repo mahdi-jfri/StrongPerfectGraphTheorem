@@ -135,7 +135,7 @@ theorem thm86OldRungExcludesK33
   have hKmem : ∀ x : V, x ∈ Kset ↔ ∃ u v : U, J.Adj u v ∧ x ∈ R₀ u v := by
     intro x
     rw [hKset]
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     tauto
   haveI : Fintype ↥Kset := Fintype.ofFinite _
   haveI : Fintype ↥J.edgeSet := Fintype.ofFinite _

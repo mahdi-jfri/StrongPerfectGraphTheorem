@@ -55,10 +55,10 @@ private theorem isPathFrom_take {V : Type*} {G : SimpleGraph V} {p : List V}
     IsPathFrom G (p.take (k + 1)) (p[0]'(by omega)) (p[k]'hk) := by
   refine ⟨PathBasics.isPathList_take hp (Nat.succ_pos k), ?_, ?_⟩
   · rw [List.head?_take]
-    simp only [Nat.succ_ne_zero, if_false]
+    simp only [Nat.succ_ne_zero, ite_false]
     rw [List.head?_eq_getElem?, List.getElem?_eq_getElem (by omega)]
   · rw [List.getLast?_take]
-    simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
+    simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel]
     rw [List.getElem?_eq_getElem hk]
     rfl
 
@@ -68,7 +68,7 @@ private theorem isPathFrom_drop {V : Type*} {G : SimpleGraph V} {p : List V}
   refine ⟨PathBasics.isPathList_drop hp hk, ?_, ?_⟩
   · rw [List.head?_drop, List.getElem?_eq_getElem hk]
   · rw [List.getLast?_drop]
-    simp only [Nat.not_le.mpr hk, if_false]
+    simp only [Nat.not_le.mpr hk, ite_false]
     rw [List.getLast?_eq_getElem?, List.getElem?_eq_getElem (by omega)]
 
 private theorem isPathFrom_congr {V : Type*} {G : SimpleGraph V} {l : List V}

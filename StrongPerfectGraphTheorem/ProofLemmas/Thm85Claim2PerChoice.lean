@@ -168,7 +168,7 @@ theorem per_choice_attachments_at_v
   · rintro ⟨-, f, hfF, hzf⟩
     have hfP : f ∈ P := by rw [← hFP] at hfF; exact hfF
     have hzK : z ∈ (⋃ (a : U) (b : U) (_ : J.Adj a b), {t : V | t ∈ Rchoice a b}) := by
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨a1, w, hvw, hzR⟩
     rcases hall f hfP z hzK hzne hzf.symm with ⟨-, hz1⟩ | ⟨-, hz2⟩
     · obtain ⟨w2, -, hzN, -⟩ :=

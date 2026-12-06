@@ -92,7 +92,7 @@ theorem second_of_first {G : SimpleGraph V} {X Y : Set V} {p : List V} {p₁ pn 
           ∃ Q R : List V,
             (IsAntipathFrom G Q c pn ∧ ∀ w ∈ SPGT.interior Q, w ∈ X) ∧
             (IsAntipathFrom G R p₁ c ∧ ∀ w ∈ SPGT.interior R, w ∈ Y) ∧
-            Xor' (Odd (pathLength Q)) (Odd (pathLength R))))) :
+            Xor (Odd (pathLength Q)) (Odd (pathLength R))))) :
     (¬ SPGT.Balanced G ({w : V | w ∈ p} \ {p₁}) X ∨
       ¬ SPGT.Balanced G ({w : V | w ∈ p} \ {pn}) Y) := by
   have hplen : p.length = pathLength p + 1 := PathBasics.length_eq_pathLength_add_one hp
@@ -191,7 +191,7 @@ theorem branch_len2 {G : SimpleGraph V} (hG : Berge G) {X Y : Set V}
     ∃ c : V, p = [p₁, c, pn] ∧ ∃ Q R : List V,
       (IsAntipathFrom G Q c pn ∧ ∀ w ∈ SPGT.interior Q, w ∈ X) ∧
       (IsAntipathFrom G R p₁ c ∧ ∀ w ∈ SPGT.interior R, w ∈ Y) ∧
-      Xor' (Odd (pathLength Q)) (Odd (pathLength R)) := by
+      Xor (Odd (pathLength Q)) (Odd (pathLength R)) := by
   classical
   have hpX : ∀ w ∈ p, w ∉ X := fun w hw hc => hpXY w hw (Or.inl hc)
   have hpY : ∀ w ∈ p, w ∉ Y := fun w hw hc => hpXY w hw (Or.inr hc)
@@ -461,7 +461,7 @@ theorem branch_berge {G : SimpleGraph V} (hG : Berge G) {X : Set V}
     · rw [← List.drop_one]
       exact PathBasics.isPathList_drop hp (by omega)
     · rw [← List.drop_one, List.head?_drop, List.getElem?_eq_getElem (by omega)]
-    · rw [← List.drop_one, List.getLast?_drop, if_neg (by omega)]
+    · rw [← List.drop_one, List.getLast?_drop, ite_eq_right (by omega)]
       exact hlast
   -- the path `P' = p₁-⋯-pₙ-y` of `G₀`
   have hp' : IsPathFrom (cG G p X) p p₁ pn :=

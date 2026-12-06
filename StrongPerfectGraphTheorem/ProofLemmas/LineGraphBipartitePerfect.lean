@@ -33,7 +33,7 @@ theorem LineGraphBipartitePerfect
         letI : IsEmpty W := hW
         refine ⟨∅, ?_, ?_⟩
         · simp
-        · rw [Finset.card_empty, K.maxDegree_of_isEmpty]
+        · rw [Finset.card_empty, K.maxDegree_of_subsingleton]
     | inr hW =>
         letI : Nonempty W := hW
         obtain ⟨v, hv⟩ := K.exists_maximal_degree_vertex

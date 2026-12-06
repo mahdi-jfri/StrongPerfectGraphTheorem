@@ -242,7 +242,7 @@ theorem thm_13_7 (G : SimpleGraph V) (hG : InF5 G) (X Y : Set V)
       ∃ Q R : List V,
         (IsAntipathFrom G Q c pn ∧ ∀ u ∈ SPGT.interior Q, u ∈ X) ∧
         (IsAntipathFrom G R p₁ c ∧ ∀ u ∈ SPGT.interior R, u ∈ Y) ∧
-        Xor' (Odd (pathLength Q)) (Odd (pathLength R)) := by
+        Xor (Odd (pathLength Q)) (Odd (pathLength R)) := by
   have hBerge : Berge G := hG.1.1
   -- `P` has even length `> 0`, hence at least three vertices
   have hplen : pathLength p = p.length - 1 := PathBasics.pathLength_eq p

@@ -35,7 +35,7 @@ theorem StableMaximumCliqueTransversalsImplyPerfect
     have hcolor : ∀ n : ℕ, motive n := by
       intro n
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
           intro Y hcard
           by_cases hY : Nonempty Y
           · obtain ⟨S, hS, hhit⟩ := htransversal Y hY

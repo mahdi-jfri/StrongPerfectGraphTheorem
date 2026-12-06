@@ -179,7 +179,7 @@ private theorem no_five_six_track (H : SimpleGraph W) (X : Set (Sym2 W))
     · rw [List.head?_eq_getElem?, List.getElem?_eq_getElem (by
         simp only [List.length_tail]; omega)]
       exact congrArg some (by simpa only [List.getElem_tail] using hq1c)
-    · rw [List.getLast?_tail, if_neg (by omega)]
+    · rw [List.getLast?_tail, ite_eq_right (by omega)]
       exact hlastv
   have hoddTail : Odd (trackLength q.tail) := hdiff q.tail htail
   have heven : Even (trackLength q) := by
@@ -255,11 +255,11 @@ theorem endgame_from_two_centres (H : SimpleGraph W) (hbip : H.IsBipartite)
   have he₂A : e₂ ∈ A₂ := he₂
   have hpart₁ : A₁ ∪ B₁ = incidentEdges H c₁ := by
     ext e
-    simp only [A₁, B₁, Set.mem_union, Set.mem_inter_iff, Set.mem_diff]
+    simp only [A₁, B₁, Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]
     tauto
   have hpart₂ : A₂ ∪ B₂ = incidentEdges H c₂ := by
     ext e
-    simp only [A₂, B₂, Set.mem_union, Set.mem_inter_iff, Set.mem_diff]
+    simp only [A₂, B₂, Set.mem_union, Set.mem_inter_iff, Set.mem_sdiff]
     tauto
   have hpartsDisj₁ : Disjoint A₁ B₁ := by
     refine Set.disjoint_left.mpr ?_

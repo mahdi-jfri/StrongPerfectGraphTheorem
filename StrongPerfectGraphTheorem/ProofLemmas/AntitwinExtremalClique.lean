@@ -22,7 +22,7 @@ theorem AntitwinExtremalClique
     (hKproper : ∀ X : Set W, X ≠ Set.univ → SPGT.IsPerfect (K.induce X))
     (u v : W) (huv : u ≠ v)
     (hanti : ∀ z : W, z ≠ u → z ≠ v →
-      Xor' (K.Adj z u) (K.Adj z v)) :
+      Xor (K.Adj z u) (K.Adj z v)) :
     ∃ D : Set W,
       D ⊆ {z : W | z ≠ u ∧ z ≠ v ∧ K.Adj z v} ∧
       D.Nonempty ∧
@@ -204,7 +204,7 @@ theorem AntitwinExtremalClique
   refine ⟨D, hDsub, hDnonempty, hDclique, ?_⟩
   intro z hz
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   rcases hz.1 with hzP | hzQ
   · have hznotD : z ∉ D := hz.2
     have hznotT : z ∉ T := by

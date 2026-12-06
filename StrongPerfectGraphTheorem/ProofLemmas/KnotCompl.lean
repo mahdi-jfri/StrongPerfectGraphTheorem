@@ -257,7 +257,7 @@ theorem knotInduces_compl {P₁ P₂ Q₁ Q₂ : List V} {K : Set V}
   unfold KnotInduces at hK ⊢
   subst hK
   ext v
-  simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+  simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
   tauto
 
 /-- **"`X` resolves the knot" is the first form of the definition, not just the second.**
@@ -283,7 +283,7 @@ theorem resolvesKnot_iff_localForKnot_compl {G : SimpleGraph V} {P₁ P₂ Q₁ 
       v ∈ ({v : V | v ∈ P₁} ∪ {v : V | v ∈ P₂} ∪ {v : V | v ∈ Q₁} ∪ {v : V | v ∈ Q₂} :
         Set V) := by
     intro v hv
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     tauto
   -- a vertex of a `Q` and a vertex of a `P` are distinct
   have hPQne : ∀ u w : V, (u ∈ P₁ ∨ u ∈ P₂) → (w ∈ Q₁ ∨ w ∈ Q₂) → w ≠ u := by
@@ -305,10 +305,10 @@ theorem resolvesKnot_iff_localForKnot_compl {G : SimpleGraph V} {P₁ P₂ Q₁ 
       obtain ⟨v, hvX, hvP⟩ := h3
       exact (hsub (show v ∈ P₂.reverse from List.mem_reverse.mpr hvP)).2 hvX
     · rintro w ⟨⟨-, hwX⟩, hwQ⟩ u ⟨⟨-, huX⟩, huP⟩
-      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_reverse] at hwQ huP
+      simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse] at hwQ huP
       refine ⟨hPQne u w huP hwQ, fun hadj => ?_⟩
-      rcases h4 u (by simp only [Set.mem_union, Set.mem_setOf_eq]; tauto) w
-        (by simp only [Set.mem_union, Set.mem_setOf_eq]; tauto) hadj.symm with h | h
+      rcases h4 u (by simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto) w
+        (by simp only [Set.mem_union, Set.mem_ofPred_eq]; tauto) hadj.symm with h | h
       · exact huX h
       · exact hwX h
   · rintro ⟨r1, r2, r3, r4⟩
@@ -331,12 +331,12 @@ theorem resolvesKnot_iff_localForKnot_compl {G : SimpleGraph V} {P₁ P₂ Q₁ 
       by_contra hvX
       exact hvY ⟨hinK v (by tauto), hvX⟩
     · intro u hu w hw hadj
-      simp only [Set.mem_union, Set.mem_setOf_eq] at hu hw
+      simp only [Set.mem_union, Set.mem_ofPred_eq] at hu hw
       by_contra hcon
       obtain ⟨huX, hwX⟩ := not_or.mp hcon
       refine (r4 w ⟨⟨hinK w (by tauto), hwX⟩, ?_⟩ u ⟨⟨hinK u (by tauto), huX⟩, ?_⟩).2 hadj.symm
-      · simpa only [Set.mem_union, Set.mem_setOf_eq] using hw
-      · simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_reverse]
+      · simpa only [Set.mem_union, Set.mem_ofPred_eq] using hw
+      · simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_reverse]
         exact hu
 
 end StrongPerfectGraphTheorem.ProofLemmas.KnotCompl

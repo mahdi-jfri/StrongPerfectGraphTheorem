@@ -112,38 +112,38 @@ theorem ends_YComplete_ncard {G : SimpleGraph V} {Y : Set V} {p₁ pₙ : V} (hn
   by_cases h1 : VertexComplete G p₁ Y <;> by_cases h2 : VertexComplete G pₙ Y
   · have hset : {w : V | (w = p₁ ∨ w = pₙ) ∧ VertexComplete G w Y} = {p₁, pₙ} := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
       refine ⟨fun h => h.1, ?_⟩
       rintro (rfl | rfl)
       · exact ⟨Or.inl rfl, h1⟩
       · exact ⟨Or.inr rfl, h2⟩
-    rw [hset, Set.ncard_pair hne, if_pos h1, if_pos h2]
+    rw [hset, Set.ncard_pair hne, ite_eq_left h1, ite_eq_left h2]
   · have hset : {w : V | (w = p₁ ∨ w = pₙ) ∧ VertexComplete G w Y} = {p₁} := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨rfl | rfl, hw⟩
         · rfl
         · exact absurd hw h2
       · rintro rfl
         exact ⟨Or.inl rfl, h1⟩
-    rw [hset, Set.ncard_singleton, if_pos h1, if_neg h2]
+    rw [hset, Set.ncard_singleton, ite_eq_left h1, ite_eq_right h2]
   · have hset : {w : V | (w = p₁ ∨ w = pₙ) ∧ VertexComplete G w Y} = {pₙ} := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       constructor
       · rintro ⟨rfl | rfl, hw⟩
         · exact absurd hw h1
         · rfl
       · rintro rfl
         exact ⟨Or.inr rfl, h2⟩
-    rw [hset, Set.ncard_singleton, if_neg h1, if_pos h2]
+    rw [hset, Set.ncard_singleton, ite_eq_right h1, ite_eq_left h2]
   · have hset : {w : V | (w = p₁ ∨ w = pₙ) ∧ VertexComplete G w Y} = (∅ : Set V) := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       rintro (rfl | rfl)
       · exact h1
       · exact h2
-    rw [hset, Set.ncard_empty, if_neg h1, if_neg h2]
+    rw [hset, Set.ncard_empty, ite_eq_right h1, ite_eq_right h2]
 
 end StrongPerfectGraphTheorem.ProofLemmas.Thm183EdgeCount

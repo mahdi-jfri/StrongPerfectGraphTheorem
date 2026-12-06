@@ -148,7 +148,7 @@ theorem first_case_attachment_identity
     intro a z hva hau hzS
     obtain ⟨b, hbmem, hbu, hba⟩ : ∃ b ∈ J.neighborSet v, b ≠ u0 ∧ b ≠ a := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hsub : J.neighborSet v ⊆ ({u0, a} : Set U) := by
         intro y hy
         by_cases hyu : y = u0
@@ -208,7 +208,7 @@ theorem first_case_attachment_identity
     exact hu1prop a hva hau z hzR'
   -- Assembling the two inclusions.
   ext z
-  simp only [Set.mem_diff]
+  simp only [Set.mem_sdiff]
   constructor
   · rintro ⟨hzX, hzS⟩
     refine ⟨?_, hzS⟩

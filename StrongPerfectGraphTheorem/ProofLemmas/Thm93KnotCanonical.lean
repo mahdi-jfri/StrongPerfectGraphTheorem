@@ -68,27 +68,27 @@ theorem canonical_appearance_gap (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n)
       Subtype.ext (Sym2.eq_swap)
     rw [hswap, phi_edgeOf hm hn (cross 1)]
   · ext u
-    simp only [Set.mem_setOf_eq, mem_incidentEdges_iff hm hn, c1_mem_edgeOf hm hn,
+    simp only [Set.mem_ofPred_eq, mem_incidentEdges_iff hm hn, c1_mem_edgeOf hm hn,
       Set.mem_insert_iff, Set.mem_singleton_iff]
   · ext u
-    simp only [Set.mem_setOf_eq, mem_incidentEdges_iff hm hn, c2_mem_edgeOf hm hn,
+    simp only [Set.mem_ofPred_eq, mem_incidentEdges_iff hm hn, c2_mem_edgeOf hm hn,
       Set.mem_insert_iff, Set.mem_singleton_iff]
   · ext u
-    simp only [Set.mem_setOf_eq, mem_incidentEdges_iff hm hn, c3_mem_edgeOf hm hn,
+    simp only [Set.mem_ofPred_eq, mem_incidentEdges_iff hm hn, c3_mem_edgeOf hm hn,
       Set.mem_insert_iff, Set.mem_singleton_iff]
   · ext u
-    simp only [Set.mem_setOf_eq, mem_incidentEdges_iff hm hn, c4_mem_edgeOf hm hn,
+    simp only [Set.mem_ofPred_eq, mem_incidentEdges_iff hm hn, c4_mem_edgeOf hm hn,
       Set.mem_insert_iff, Set.mem_singleton_iff]
   · refine ⟨chainA m n, chainA_isBranch hm hn, chainA_isTrackFrom, ?_⟩
     rw [phiSet_eq hm hn]
     ext u
-    simp only [Set.mem_setOf_eq, edgeOf_mem_trackEdges_chainA hm hn, leftPath,
+    simp only [Set.mem_ofPred_eq, edgeOf_mem_trackEdges_chainA hm hn, leftPath,
       List.mem_ofFn, Set.mem_range]
     exact ⟨fun ⟨i, hi⟩ => ⟨i, hi.symm⟩, fun ⟨i, hi⟩ => ⟨i, hi.symm⟩⟩
   · refine ⟨chainB m n, chainB_isBranch hm hn, chainB_isTrackFrom, ?_⟩
     rw [phiSet_eq hm hn]
     ext u
-    simp only [Set.mem_setOf_eq, edgeOf_mem_trackEdges_chainB hm hn, rightPath,
+    simp only [Set.mem_ofPred_eq, edgeOf_mem_trackEdges_chainB hm hn, rightPath,
       List.mem_ofFn, Set.mem_range]
     exact ⟨fun ⟨i, hi⟩ => ⟨i, hi.symm⟩, fun ⟨i, hi⟩ => ⟨i, hi.symm⟩⟩
 

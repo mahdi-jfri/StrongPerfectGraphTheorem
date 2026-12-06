@@ -162,7 +162,7 @@ theorem knot_of_index_data {W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {
   obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : W → W → V, ∀ (a b : W) (h : H.Adj a b),
       Ψ a b = ((φ ⟨s(a, b), h⟩ : ↥K) : V) :=
     ⟨fun a b => if h : H.Adj a b then ((φ ⟨s(a, b), h⟩ : ↥K) : V)
-      else ((φ ⟨s(p 0, q 0), c1⟩ : ↥K) : V), fun _ _ h => dif_pos h⟩
+      else ((φ ⟨s(p 0, q 0), c1⟩ : ↥K) : V), fun _ _ h => dite_eq_left h⟩
   -- Adjacency in `G` between two labels is "distinct edges of `H` that meet".
   have key : ∀ a b c d : W, H.Adj a b → H.Adj c d →
       (G.Adj (Ψ a b) (Ψ c d) ↔ (s(a, b) ≠ s(c, d) ∧ (a = c ∨ a = d ∨ b = c ∨ b = d))) := by
@@ -637,7 +637,7 @@ theorem knot_of_index_data {W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {
       exact apq i j hi hj
     · -- (16) `Q₁` is complete to `Q₂`
       intro u hu w hw
-      simp only [Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil, or_false] at hu hw
+      simp only [Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false] at hu hw
       rcases hu with rfl | rfl <;> rcases hw with rfl | rfl
       · exact ax1x2
       · exact ax1y2

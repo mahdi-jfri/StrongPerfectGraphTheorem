@@ -145,7 +145,7 @@ theorem track_cross (m n : ℕ) (u v : Fin 4)
     (h3 : ¬ (u.val = 1 ∧ v.val = 3)) (h4 : ¬ (u.val = 3 ∧ v.val = 1)) :
     track m n u v = [corner m n u, corner m n v] := by
   simp only [track]
-  rw [if_neg h, if_neg h2, if_neg h3, if_neg h4]
+  rw [ite_eq_right h, ite_eq_right h2, ite_eq_right h3, ite_eq_right h4]
 
 
 @[simp] theorem chainA_length (m n : ℕ) : (chainA m n).length = m + 1 := by simp [chainA]

@@ -35,7 +35,7 @@ private theorem pathSet_sdiff_first
         simpa using htpos)
     convert StrongPerfectGraphTheorem.ProofLemmas.InducedPathExtraction.connectedSet_setOf_mem_of_isPathList ht using 1
     ext w
-    simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff, List.mem_cons]
+    simp only [Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_singleton_iff, List.mem_cons]
     constructor
     · rintro ⟨hw, hwa⟩
       rcases hw with hwa' | hw
@@ -161,7 +161,7 @@ theorem shapeFromUniqueAttachment
     have hTcover : F = {w : V | w ∈ R.dropLast ++ Q} := by
       rw [hcover]
       ext w
-      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_append]
+      simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_append]
       constructor
       · rintro (hwQ | hwR)
         · exact Or.inr hwQ
@@ -212,7 +212,7 @@ theorem shapeFromUniqueAttachment
       have hTcover : F = {w : V | w ∈ R.dropLast ++ Q.reverse} := by
         rw [hcover]
         ext w
-        simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_append, List.mem_reverse]
+        simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_append, List.mem_reverse]
         constructor
         · rintro (hwQ | hwR)
           · exact Or.inr hwQ
@@ -288,9 +288,9 @@ theorem shapeFromUniqueAttachment
           (Or.inl ⟨z, ⟨hzQ, hz0⟩, StrongPerfectGraphTheorem.ProofLemmas.PathBasics.getLast_mem hR.2.2⟩)
         convert hU using 1
         ext w
-        simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_union, Set.mem_ofPred_eq]
         rw [hcover]
-        simp only [Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_union, Set.mem_ofPred_eq]
         constructor
         · rintro ⟨hwQ | hwR, hwne⟩
           · exact Or.inl ⟨hwQ, hwne⟩
@@ -304,9 +304,9 @@ theorem shapeFromUniqueAttachment
           (Or.inl ⟨z, ⟨hzQ, hz1⟩, StrongPerfectGraphTheorem.ProofLemmas.PathBasics.getLast_mem hR.2.2⟩)
         convert hU using 1
         ext w
-        simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_union, Set.mem_ofPred_eq]
         rw [hcover]
-        simp only [Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_union, Set.mem_ofPred_eq]
         constructor
         · rintro ⟨hwQ | hwR, hwne⟩
           · exact Or.inl ⟨hwQ, hwne⟩
@@ -320,9 +320,9 @@ theorem shapeFromUniqueAttachment
           (Or.inl ⟨z, hzQ, ⟨StrongPerfectGraphTheorem.ProofLemmas.PathBasics.getLast_mem hR.2.2, hz2⟩⟩)
         convert hU using 1
         ext w
-        simp only [Set.mem_diff, Set.mem_singleton_iff, Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_union, Set.mem_ofPred_eq]
         rw [hcover]
-        simp only [Set.mem_union, Set.mem_setOf_eq]
+        simp only [Set.mem_union, Set.mem_ofPred_eq]
         constructor
         · rintro ⟨hwQ | hwR, hwne⟩
           · exact Or.inl hwQ

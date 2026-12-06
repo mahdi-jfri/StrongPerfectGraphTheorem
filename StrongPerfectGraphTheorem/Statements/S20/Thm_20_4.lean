@@ -118,11 +118,11 @@ private theorem square_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
       ∀ i, x' i = x (if i ≤ t - 3 then i else if i = t - 2 then t - 1 else t) :=
     ⟨_, fun _ => rfl⟩
   have hlo : ∀ i, i ≤ t - 3 → x' i = x i := by
-    intro i hi; rw [hx' i, if_pos hi]
+    intro i hi; rw [hx' i, ite_eq_left hi]
   have hmid : x' (t - 2) = x (t - 1) := by
-    rw [hx' (t - 2), if_neg (by omega), if_pos rfl]
+    rw [hx' (t - 2), ite_eq_right (by omega), ite_eq_left rfl]
   have hhi : x' (t - 1) = x t := by
-    rw [hx' (t - 1), if_neg (by omega), if_neg (by omega)]
+    rw [hx' (t - 1), ite_eq_right (by omega), ite_eq_right (by omega)]
   have hbd : ∀ i, i ≤ t - 1 →
       (if i ≤ t - 3 then i else if i = t - 2 then t - 1 else t) ≤ t := by
     intro i hi; split_ifs <;> omega
@@ -137,7 +137,7 @@ private theorem square_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
   have hXeq : ∀ j, j ≤ t - 3 → wheelSystemX x' j = wheelSystemX x j := by
     intro j hj
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq]
+    simp only [wheelSystemX, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨k, hk, rfl⟩; exact ⟨k, hk, hlo k (by omega)⟩
     · rintro ⟨k, hk, rfl⟩; exact ⟨k, hk, (hlo k (by omega)).symm⟩
@@ -146,7 +146,7 @@ private theorem square_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
     intro j hj; unfold wheelSystemA; rw [hXeq j hj]
   have hX'2 : wheelSystemX x' (t - 2) = wheelSystemX x (t - 3) ∪ {x (t - 1)} := by
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+    simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
     constructor
     · rintro ⟨k, hk, rfl⟩
       rcases Nat.lt_or_ge k (t - 2) with h | h
@@ -259,13 +259,13 @@ private theorem polished_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
         else if i = t - 1 then t - 2 else t) :=
     ⟨_, fun _ => rfl⟩
   have hlo : ∀ i, i ≤ t - 3 → x' i = x i := by
-    intro i hi; rw [hx' i, if_pos hi]
+    intro i hi; rw [hx' i, ite_eq_left hi]
   have hmid : x' (t - 2) = x (t - 1) := by
-    rw [hx' (t - 2), if_neg (by omega), if_pos rfl]
+    rw [hx' (t - 2), ite_eq_right (by omega), ite_eq_left rfl]
   have hmid2 : x' (t - 1) = x (t - 2) := by
-    rw [hx' (t - 1), if_neg (by omega), if_neg (by omega), if_pos rfl]
+    rw [hx' (t - 1), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
   have hhi : x' t = x t := by
-    rw [hx' t, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [hx' t, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   have hbd : ∀ i, i ≤ t →
       (if i ≤ t - 3 then i else if i = t - 2 then t - 1
         else if i = t - 1 then t - 2 else t) ≤ t := by
@@ -286,7 +286,7 @@ private theorem polished_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
   have hXeq : ∀ j, j ≤ t - 3 → wheelSystemX x' j = wheelSystemX x j := by
     intro j hj
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq]
+    simp only [wheelSystemX, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨k, hk, rfl⟩; exact ⟨k, hk, hlo k (by omega)⟩
     · rintro ⟨k, hk, rfl⟩; exact ⟨k, hk, (hlo k (by omega)).symm⟩
@@ -295,7 +295,7 @@ private theorem polished_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
     intro j hj; unfold wheelSystemA; rw [hXeq j hj]
   have hX'2 : wheelSystemX x' (t - 2) = wheelSystemX x (t - 3) ∪ {x (t - 1)} := by
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+    simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
     constructor
     · rintro ⟨k, hk, rfl⟩
       rcases Nat.lt_or_ge k (t - 2) with h | h
@@ -307,7 +307,7 @@ private theorem polished_reindex {G : SimpleGraph V} {z : V} {A₀ : Set V}
       · exact ⟨t - 2, le_rfl, hmid.symm⟩
   have hX'1 : wheelSystemX x' (t - 1) = wheelSystemX x (t - 1) := by
     ext v
-    simp only [wheelSystemX, Set.mem_setOf_eq]
+    simp only [wheelSystemX, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨k, hk, rfl⟩
       rw [hx' k]

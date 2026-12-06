@@ -107,7 +107,7 @@ theorem nbr_in_prev {G : SimpleGraph V} (hG : InF8 G) {z : V} {A₀ : Set V} {x 
     (hno : ¬ ∃ C : List V, IsWheel G C Y) :
     ∃ a ∈ wheelSystemA G z A₀ x (r - 1), G.Adj (x (t + 1)) a := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hAprev : wheelSystemA G z A₀ x' (r - 1) = wheelSystemA G z A₀ x (r - 1) :=
     wheelSystemA_agrees G z A₀ hagree (by omega)
   have hAr : wheelSystemA G z A₀ x' r = wheelSystemA G z A₀ x r :=

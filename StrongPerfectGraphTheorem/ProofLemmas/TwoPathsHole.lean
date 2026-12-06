@@ -93,7 +93,7 @@ theorem odd_hole_of_two_paths {G : SimpleGraph V} {p p' : List V} {u v : V}
     by_cases hxi : x ∈ SPGT.interior p
     · exact hdisj x hxi hxR
     · have hcases := (PathBasics.mem_interior_iff_of_pathFrom hp).not.mp hxi
-      push_neg at hcases
+      push Not at hcases
       rcases eq_or_ne x u with rfl | hxu
       · exact hx'.2.1 rfl
       · exact hx'.2.2 (hcases hx hxu)
@@ -108,7 +108,7 @@ theorem odd_hole_of_two_paths {G : SimpleGraph V} {p p' : List V} {u v : V}
       by_cases hxi : x ∈ SPGT.interior p
       · exact absurd hadj (hanti x hxi y hyR)
       · have hcases := (PathBasics.mem_interior_iff_of_pathFrom hp).not.mp hxi
-        push_neg at hcases
+        push Not at hcases
         rcases eq_or_ne x u with hxu | hxu
         · right
           refine ⟨hxu, ?_⟩
@@ -162,7 +162,7 @@ theorem interiors_linked {G : SimpleGraph V} (hG : Berge G) {p p' : List V} {u v
   by_cases ha : ∃ x ∈ SPGT.interior p, ∃ y ∈ SPGT.interior p', G.Adj x y
   · exact Or.inr ha
   exfalso
-  push_neg at hd ha
+  push Not at hd ha
   obtain ⟨hhole, hlen⟩ := odd_hole_of_two_paths hp hp' h3 h3' hd ha
   have heven := hG.1 _ hhole
   rw [hlen] at heven

@@ -379,7 +379,7 @@ private theorem core
       refine Finset.sum_eq_zero ?_
       intro t ht
       rw [Finset.mem_range] at ht
-      exact if_neg (hnoceE t (by omega))
+      exact ite_eq_right (hnoceE t (by omega))
     rw [hsplit, hz, Nat.add_zero]
   have hCcount : WheelParity.cycCount G Y C (r + (C.length - 2))
       = WheelParity.cycCount G Y C r + WheelParity.cycCount G Y E (C.length - 2) := by
@@ -393,8 +393,8 @@ private theorem core
       intro i hi
       rw [Finset.mem_range] at hi
       by_cases hce : WheelParity.CycEdge G Y E i
-      · rw [if_pos hce, if_pos ((hceE i hi).mp hce)]
-      · rw [if_neg hce, if_neg (fun h => hce ((hceE i hi).mpr h))]
+      · rw [ite_eq_left hce, ite_eq_left ((hceE i hi).mp hce)]
+      · rw [ite_eq_right hce, ite_eq_right (fun h => hce ((hceE i hi).mpr h))]
     rw [h1, h3, ← h2]
   have hedge1 : WheelParity.CycEdge G Y C (r + (C.length - 2)) := by
     refine (YEdgeConfiguration.cycEdge_iff hC).mpr ⟨?_, ?_⟩
@@ -416,10 +416,10 @@ private theorem core
       = WheelParity.cycCount G Y C (r + (C.length - 2)) + 2 := by
     have s1 : WheelParity.cycCount G Y C (r + (C.length - 2) + 1)
         = WheelParity.cycCount G Y C (r + (C.length - 2)) + 1 := by
-      rw [WheelParity.cycCount_succ, if_pos hedge1]
+      rw [WheelParity.cycCount_succ, ite_eq_left hedge1]
     have s2 : WheelParity.cycCount G Y C (r + (C.length - 2) + 1 + 1)
         = WheelParity.cycCount G Y C (r + (C.length - 2) + 1) + 1 := by
-      rw [WheelParity.cycCount_succ, if_pos hedge2]
+      rw [WheelParity.cycCount_succ, ite_eq_left hedge2]
     rw [show r + C.length = r + (C.length - 2) + 1 + 1 from by omega, s2, s1]
   have hkeycount : WheelParity.cycCount G Y C C.length
       = WheelParity.cycCount G Y E E.length + 2 := by omega

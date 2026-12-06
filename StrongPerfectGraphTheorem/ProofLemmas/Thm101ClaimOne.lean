@@ -273,7 +273,7 @@ theorem last_attach {G : SimpleGraph V} {p : List V} {u w v : V}
       exact List.getElem_mem _
   refine ⟨k, hk, ⟨PathBasics.isPathList_drop hp.1 hk, ?_, ?_⟩, hadj, ?_, ?_, ?_, ?_⟩
   · rw [List.head?_drop, List.getElem?_eq_getElem hk]
-  · rw [List.getLast?_drop, if_neg (by omega)]
+  · rw [List.getLast?_drop, ite_eq_right (by omega)]
     exact hp.2.2
   · intro y hy
     exact List.mem_of_mem_drop hy
@@ -356,7 +356,7 @@ theorem drop_pathFrom {G : SimpleGraph V} {p : List V} {u w : V} (hp : IsPathFro
     {k : ℕ} (hk : k < p.length) : IsPathFrom G (p.drop k) (p[k]'hk) w :=
   ⟨PathBasics.isPathList_drop hp.1 hk,
    by rw [List.head?_drop, List.getElem?_eq_getElem hk],
-   by rw [List.getLast?_drop, if_neg (by omega)]; exact hp.2.2⟩
+   by rw [List.getLast?_drop, ite_eq_right (by omega)]; exact hp.2.2⟩
 
 /-- `VertexCanBeLinkedOntoTriangle` assembled from the three paths directly: the cross-edge
 clauses are only needed in the forward direction, the backward direction being the triangle. -/
@@ -1005,13 +1005,13 @@ theorem case_all_three {G : SimpleGraph V} (hG : Berge G) {a b : Fin 3 → V} {R
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hKR : ∀ x : V, x ∈ K → ∃ i : Fin 3, x ∈ R i := by
     intro x hx
     rw [hK] at hx
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hx
     rcases hx with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   choose k hk hCpath hCadj hCsub hCmin hCb hCglob using
@@ -1126,7 +1126,7 @@ theorem two_attachments {G : SimpleGraph V} (hG : Berge G) {a b : Fin 3 → V}
   have hKR : ∀ x : V, x ∈ K → ∃ i : Fin 3, x ∈ R i := by
     intro x hx
     rw [hK] at hx
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hx
     rcases hx with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   have hXR : ∀ x : V, x ∈ X → (x ∈ R 0 ∨ x ∈ R 1) ∧ G.Adj v x := by
@@ -1262,7 +1262,7 @@ theorem case_two_paths {G : SimpleGraph V} (hG : Berge G) {a b : Fin 3 → V}
   have hKR : ∀ x : V, x ∈ K → ∃ i : Fin 3, x ∈ R i := by
     intro x hx
     rw [hK] at hx
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hx
     rcases hx with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   -- "since `f₁` is not major, we may assume it has at most one neighbour in `A`"
@@ -1460,13 +1460,13 @@ theorem claim_one (G : SimpleGraph V) (hG : Berge G) (a b : Fin 3 → V) (R : Fi
   have hRK : ∀ i : Fin 3, ∀ x : V, x ∈ R i → x ∈ K := by
     intro i x hx
     rw [hK]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases fin3_cases i with rfl | rfl | rfl
     exacts [Or.inl (Or.inl hx), Or.inl (Or.inr hx), Or.inr hx]
   have hKR : ∀ x : V, x ∈ K → ∃ i : Fin 3, x ∈ R i := by
     intro x hx
     rw [hK] at hx
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hx
+    simp only [Set.mem_union, Set.mem_ofPred_eq] at hx
     rcases hx with (h | h) | h
     exacts [⟨0, h⟩, ⟨1, h⟩, ⟨2, h⟩]
   have hvK : ∀ i : Fin 3, v ∉ R i := fun i hc => hvnotK (hRK i v hc)

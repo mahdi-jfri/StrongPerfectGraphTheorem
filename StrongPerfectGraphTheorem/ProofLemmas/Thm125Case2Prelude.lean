@@ -89,7 +89,7 @@ theorem case2_prelude
     exact this
   have hmissB : ∃ b ∈ B, ¬ G.Adj q₁ b := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     exact hq₁.2 ⟨hq₁.1.1, fun z hz => hz.elim (hno z) (fun e => e ▸ hqa₀)⟩
   obtain ⟨b, hbB, hq₁b⟩ := hmissB
   have hbout : b ∉ q := by

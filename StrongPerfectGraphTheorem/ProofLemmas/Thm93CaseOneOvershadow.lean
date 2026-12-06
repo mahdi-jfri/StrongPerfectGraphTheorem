@@ -139,7 +139,7 @@ theorem not_complete_of_mem_K {G : SimpleGraph V} {n : ℕ} {H : SimpleGraph (Fi
     have hnt : (H.neighborSet c \ {c'}).Nontrivial := by
       rw [← Set.one_lt_ncard_iff_nontrivial]
       have hmem' : c' ∈ H.neighborSet c := hcc'
-      rw [Set.ncard_diff_singleton_of_mem hmem']
+      rw [Set.ncard_sdiff_singleton_of_mem hmem']
       omega
     obtain ⟨w₁, hw₁, w₂, hw₂, hw12⟩ := hnt
     have key : ∀ w : Fin n, w ∈ H.neighborSet c \ {c'} → w ∈ (f : Sym2 (Fin n)) := by
@@ -176,7 +176,7 @@ theorem two_neighbours_in_K {G : SimpleGraph V} {n : ℕ} {H : SimpleGraph (Fin 
     have hnt : (H.neighborSet w \ {z}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]
       have hmem' : z ∈ H.neighborSet w := hwz
-      rw [Set.ncard_diff_singleton_of_mem hmem']
+      rw [Set.ncard_sdiff_singleton_of_mem hmem']
       have := hdeg2 w; omega
     obtain ⟨t, ht⟩ := hnt
     exact ⟨t, ht.1, ht.2⟩
@@ -248,7 +248,7 @@ theorem path_off_appearance {G : SimpleGraph V} {n : ℕ} {H : SimpleGraph (Fin 
     have hnt : (H.neighborSet c \ {c'}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]
       have hmem' : c' ∈ H.neighborSet c := hcc'
-      rw [Set.ncard_diff_singleton_of_mem hmem']
+      rw [Set.ncard_sdiff_singleton_of_mem hmem']
       omega
     obtain ⟨t, ht⟩ := hnt
     have hgE : s(c, t) ∈ H.edgeSet := ht.1
@@ -507,7 +507,7 @@ theorem short_branch_subData {n : ℕ} {H : SimpleGraph (Fin n)}
   · -- edge set
     ext e
     rw [SimpleGraph.edgeSet_deleteEdges]
-    simp only [Set.mem_diff, Set.mem_iUnion, Set.mem_singleton_iff]
+    simp only [Set.mem_sdiff, Set.mem_iUnion, Set.mem_singleton_iff]
     constructor
     · rintro ⟨he, hne⟩
       rw [hs.edges] at he
@@ -969,7 +969,7 @@ theorem overshadowed (G : SimpleGraph V) {n : ℕ}
   have hqq3 : 3 ≤ qq.length := by omega
   have hns₁ : H₀.neighborSet d₁ = H.neighborSet d₁ \ {d₂} := by
     ext w
-    simp only [SimpleGraph.mem_neighborSet, Set.mem_diff, Set.mem_singleton_iff, hH₀def,
+    simp only [SimpleGraph.mem_neighborSet, Set.mem_sdiff, Set.mem_singleton_iff, hH₀def,
       SimpleGraph.deleteEdges_adj]
     constructor
     · rintro ⟨h1, h2⟩
@@ -980,7 +980,7 @@ theorem overshadowed (G : SimpleGraph V) {n : ℕ}
       exact h2 (Sym2.congr_right.mp (by simpa using hc))
   have hns₂ : H₀.neighborSet d₂ = H.neighborSet d₂ \ {d₁} := by
     ext w
-    simp only [SimpleGraph.mem_neighborSet, Set.mem_diff, Set.mem_singleton_iff, hH₀def,
+    simp only [SimpleGraph.mem_neighborSet, Set.mem_sdiff, Set.mem_singleton_iff, hH₀def,
       SimpleGraph.deleteEdges_adj]
     constructor
     · rintro ⟨h1, h2⟩
@@ -993,10 +993,10 @@ theorem overshadowed (G : SimpleGraph V) {n : ℕ}
         simpa using hc
       exact h2 (Sym2.congr_right.mp hc')
   have hdeg₀₁ : 2 ≤ (H₀.neighborSet d₁).ncard := by
-    rw [hns₁, Set.ncard_diff_singleton_of_mem (show d₂ ∈ H.neighborSet d₁ from hadj)]
+    rw [hns₁, Set.ncard_sdiff_singleton_of_mem (show d₂ ∈ H.neighborSet d₁ from hadj)]
     omega
   have hdeg₀₂ : 2 ≤ (H₀.neighborSet d₂).ncard := by
-    rw [hns₂, Set.ncard_diff_singleton_of_mem (show d₁ ∈ H.neighborSet d₂ from hadj.symm)]
+    rw [hns₂, Set.ncard_sdiff_singleton_of_mem (show d₁ ∈ H.neighborSet d₂ from hadj.symm)]
     omega
   have hbv₁ : Sum.inl d₁ ∈ branchVertices D := ext_end_degree hext hdeg₀₁ hqq3
   have hbv₂ : Sum.inl d₂ ∈ branchVertices D :=

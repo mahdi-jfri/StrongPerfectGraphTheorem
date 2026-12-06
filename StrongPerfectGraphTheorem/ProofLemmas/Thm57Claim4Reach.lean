@@ -58,7 +58,7 @@ private theorem reach_aux (H : SimpleGraph W) (X : Set (Sym2 W)) (A : Set W)
     intro P hlen u v hPt hPA huT hvT
     by_cases hclean : ∀ z ∈ P, z ∈ Terminals x → z = u ∨ z = v
     · exact Relation.ReflTransGen.single ⟨huT, hvT, P, hPt, hPA, hclean⟩
-    · push_neg at hclean
+    · push Not at hclean
       obtain ⟨z, hzP, hzT, hzuv⟩ := hclean
       have hzu : z ≠ u := hzuv.1
       have hzv : z ≠ v := hzuv.2

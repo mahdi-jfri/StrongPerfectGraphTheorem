@@ -123,11 +123,11 @@ private theorem hole_adj_index {G : SimpleGraph V} {cl : List V} (hc : IsHoleLis
   have e1 : (i + 1) % cl.length = if i + 1 = cl.length then 0 else i + 1 := by
     by_cases h' : i + 1 = cl.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   have e2 : (j + 1) % cl.length = if j + 1 = cl.length then 0 else j + 1 := by
     by_cases h' : j + 1 = cl.length
     · simp [h']
-    · rw [if_neg h', Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h', Nat.mod_eq_of_lt (by omega)]
   rw [e1, e2] at hres
   split_ifs at hres <;> omega
 
@@ -258,7 +258,7 @@ private theorem key {G : SimpleGraph V} (hG : Berge G) {X : Set V} (hX : Anticon
       have hq2from : IsPathFrom G (q.drop i) (q[i]'hi) b := by
         refine ⟨hq2l, ?_, ?_⟩
         · rw [List.head?_drop, List.getElem?_eq_getElem hi]
-        · rw [List.getLast?_drop, if_neg (by omega)]
+        · rw [List.getLast?_drop, ite_eq_right (by omega)]
           exact hq.2.2
       -- both halves inherit `hsub` and `hnbr`
       have hsub1 : ∀ z ∈ q.take (i + 1), z ∈ p := fun z hz => hsub z (List.take_subset _ _ hz)
@@ -628,7 +628,7 @@ private theorem part2 {G : SimpleGraph V} (hG : Berge G) {X : Set V}
       refine ⟨p[ia]'hia, p[ib]'hib, ?_, HoleBasics.hole_ne_of_ne_index hphole hia hib (by omega),
         hna ia hia ib hib hlt hca hcb⟩
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
       constructor
       · rintro ⟨hwp, hcw⟩
         by_contra hcon

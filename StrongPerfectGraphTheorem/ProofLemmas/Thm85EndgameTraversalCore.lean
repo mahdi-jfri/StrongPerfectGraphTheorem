@@ -74,7 +74,7 @@ theorem traversal_of_unified
   have hmemK : ∀ (a b : U), J.Adj a b → ∀ z : V, z ∈ R a b →
       z ∈ (⋃ (c : U) (d : U) (_ : J.Adj c d), {y : V | y ∈ R c d}) := by
     intro a b hab z hz
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨a, b, hab, hz⟩
   refine ⟨hij, ?_, ?_, ?_⟩
   · -- first bullet

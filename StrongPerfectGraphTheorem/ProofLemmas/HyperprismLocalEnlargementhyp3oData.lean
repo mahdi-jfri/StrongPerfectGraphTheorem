@@ -82,7 +82,7 @@ theorem packageData
     · simp
     · intro w hw
       rw [PathBasics.mem_interior_iff_of_pathFrom hf] at hw
-      simp only [if_pos rfl, Set.mem_union, Set.mem_setOf_eq]
+      simp only [ite_eq_left rfl, Set.mem_union, Set.mem_ofPred_eq]
       exact Or.inr ⟨hw.1, hw.2.1, hw.2.2⟩
 
 
@@ -204,7 +204,7 @@ theorem oddDataAtZeroOne
       w = f₁ ∨ w' = f₁ := by
     intro w w' hw hwa hw' hw'b
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine HyperprismTwoAttachments.not_local_pair hH (show (1 : Fin 3) ≠ 0 by decide)
       ha₁ hb₀ (local_mono ?_ (localAfterFirst hF hf h2 hFeq))
     rintro y (rfl | rfl)
@@ -216,7 +216,7 @@ theorem oddDataAtZeroOne
       w = fn ∨ w' = fn := by
     intro w w' hw hwa hw' hw'b
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     refine HyperprismTwoAttachments.not_local_pair hH (show (1 : Fin 3) ≠ 0 by decide)
       ha₁ hb₀ (local_mono ?_ (localBeforeLast hF hf h2 hFeq))
     rintro y (rfl | rfl)
@@ -350,7 +350,7 @@ theorem oddDataAtZeroOne
         (fun k x hx => mem_union3_of (σ k) hx)
         z hz k y hy hadj
   · -- the split-and-regroup construction
-    push_neg at hcase
+    push Not at hcase
     have hAsupp : ∀ i : Fin 3, ∃ j : Fin 3, j ≠ i ∧ (A j \ P j).Nonempty := by
       intro i
       obtain ⟨j, hj, hsub⟩ := hcase i

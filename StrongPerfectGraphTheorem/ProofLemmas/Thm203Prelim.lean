@@ -50,7 +50,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 theorem wheelSystemX_succ (x : ℕ → V) (i : ℕ) :
     wheelSystemX x (i + 1) = wheelSystemX x i ∪ {x (i + 1)} := by
   ext v
-  simp only [wheelSystemX, Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+  simp only [wheelSystemX, Set.mem_ofPred_eq, Set.mem_union, Set.mem_singleton_iff]
   constructor
   · rintro ⟨k, hk, rfl⟩
     rcases Nat.lt_or_ge k (i + 1) with h | h
@@ -77,7 +77,7 @@ theorem anticonnected_wheelSystemX {G : SimpleGraph V} {z : V} {A₀ : Set V}
     have hIH := ih (by omega)
     obtain ⟨w, hw, hnadj⟩ : ∃ w ∈ wheelSystemX x n, ¬ G.Adj (x (n + 1)) w := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact hws.2.2.2.2.2.1 (n + 1) (by omega) hn (by
         intro w hw
         have h := hcon w hw

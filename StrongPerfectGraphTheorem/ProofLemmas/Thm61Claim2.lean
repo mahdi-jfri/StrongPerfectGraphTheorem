@@ -133,7 +133,7 @@ theorem thm_6_1_claim2
   have hdeg : 3 ≤ (H.neighborSet v).ncard := hbv
   have hext : ∃ t : Fin n, H.Adj v t ∧ t ≠ u ∧ t ≠ w := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsub : H.neighborSet v ⊆ ({u, w} : Set (Fin n)) := by
       intro z hz
       rcases eq_or_ne z u with rfl | hzu

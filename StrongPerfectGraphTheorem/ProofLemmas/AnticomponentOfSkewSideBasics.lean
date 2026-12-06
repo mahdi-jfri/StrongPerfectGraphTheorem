@@ -68,7 +68,7 @@ theorem sdiff_nonempty {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph 
     (B \ B₁).Nonempty := by
   rw [Set.nonempty_iff_ne_empty]
   intro h
-  rw [Set.diff_eq_empty] at h
+  rw [Set.sdiff_eq_empty] at h
   -- `B ⊆ B₁ ⊆ B` would make `B = B₁` anticonnected
   exact hB (Set.Subset.antisymm h hB₁.1 ▸ hB₁.2.1)
 

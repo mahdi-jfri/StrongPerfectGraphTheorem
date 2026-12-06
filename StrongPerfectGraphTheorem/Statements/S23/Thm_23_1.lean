@@ -97,7 +97,7 @@ theorem thm_23_1 (G : SimpleGraph V) (hG : InF8 G)
     have hQlen : 0 < Q.length := StrongPerfectGraphTheorem.ProofLemmas.PathBasics.path_length_pos hQ.1
     have hlen3 : 3 ≤ Q.length := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have h12 : Q.length = 1 ∨ Q.length = 2 := by omega
       rcases h12 with h1 | h1
       · apply hne13
@@ -130,7 +130,7 @@ theorem thm_23_1 (G : SimpleGraph V) (hG : InF8 G)
       fun w hw x hx => hw x (Set.mem_union_left _ hx)
     have hset : {c : V | c ∈ C ∧ G.Adj v c} = G.neighborSet v ∩ {u : V | u ∈ C} := by
       ext c
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, SimpleGraph.mem_neighborSet]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, SimpleGraph.mem_neighborSet]
       exact and_comm
     refine StrongPerfectGraphTheorem.Statements.S22.SPGT.thm_22_3 G hG hbsp C Y hopt ⟨v, hwheel, hFY v hvF, hFC v hvF, hFnc v hvF, ?_, ?_⟩
     · rw [hset]; exact hv4

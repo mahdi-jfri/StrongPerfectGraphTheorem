@@ -177,7 +177,7 @@ private theorem proper2Join_of_long [Fintype V] [DecidableEq V]
   have hcover2 : ({v : V | v ∈ (P i).take 4}) ∪
       ({v : V | v ∈ (P i).drop 4} ∪ {v : V | v ∈ P j} ∪ {v : V | v ∈ P k}) = Set.univ := by
     ext v
-    simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     obtain ⟨l, hl⟩ := hcov v
     rcases fin3_triple i j k l hij hik hjk with rfl | rfl | rfl
     · rcases (hmemsplit v).mp hl with h | h

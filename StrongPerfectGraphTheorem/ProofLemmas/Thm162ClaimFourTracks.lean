@@ -142,7 +142,7 @@ private theorem pathFrom_tail {G : SimpleGraph V} {P : List V} {a b : V}
     simpa only [List.drop_one] using PathBasics.isPathList_drop hP.1 (show 1 < P.length by omega)
   refine ⟨ht, ?_, ?_⟩
   · exact tail_head?_getElem (by omega)
-  · rw [List.getLast?_tail, if_neg (by omega), List.getLast?_eq_getElem?,
+  · rw [List.getLast?_tail, ite_eq_right (by omega), List.getLast?_eq_getElem?,
       List.getElem?_eq_getElem (show P.length - 1 < P.length by omega)]
     exact congrArg some (PathBasics.getElem_last_of_getLast? hP.2.2 (by omega))
 

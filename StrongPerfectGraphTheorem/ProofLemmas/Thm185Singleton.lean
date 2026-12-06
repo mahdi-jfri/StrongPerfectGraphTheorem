@@ -133,7 +133,7 @@ private theorem exists_y_internal (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V
     rw [← Thm183EdgeCount.yEdges_ncard_eq_index_ncard hP]
     exact h184.1.2
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hsub : Thm183EdgeCount.YEdgeIdx G Y P ⊆ ({j - 1} : Set ℕ) := by
     intro k hk
     obtain ⟨hk1, hkY, hk1Y⟩ := hk
@@ -254,7 +254,7 @@ private theorem first_y_even (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hendempty : {w : V | (w = p₁ ∨ w = P[i]'hi) ∧
       (w = p₁ ∨ w = pₙ) ∧ ¬ VertexComplete G w Y} = ∅ := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨rfl | rfl, -, hw⟩
     · exact hw hp₁Y
     · exact hw hYi
@@ -985,7 +985,7 @@ private theorem nonX_nonadj_absurd (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
     exact Thm185Helpers.subpath_window G X Y P hP p₁ pₙ hhead hlast v h k hhk hk
       (fun t ht hadj => hext t ht (Nat.zero_le _) ⟨ht, hadj⟩)
       hnoGapY (fun hvc => absurd hvc hvX)
-  · push_neg at houterY
+  · push Not at houterY
     have hhi : h < i := by
       by_contra hc
       exact houterY i hi (Or.inl ⟨h1i, by omega⟩) hYi
@@ -1412,7 +1412,7 @@ private theorem nonX_nonadj_absurd (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
         ¬ VertexComplete G z S → ∃ x ∈ S, ¬ G.Adj z x := by
       intro z S hn
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hn hc
     have hvp1 : G.Adj v (P[1]'(by omega)) := by
       simpa [hh1] using hvh
@@ -1449,7 +1449,7 @@ private theorem nonX_nonadj_absurd (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
         G.Adj z v ∨ G.Adj z (P[1]'(by omega)) := by
       intro z hzX
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have hznev : z ≠ v := by
         intro he
         subst z
@@ -1465,7 +1465,7 @@ private theorem nonX_nonadj_absurd (G : SimpleGraph V) (hG : InF7 G) (X Y : Set 
         G.Adj z v ∨ G.Adj z (P[1]'(by omega)) := by
       intro z hzY
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have hznev : z ≠ v := by
         intro he
         subst z
@@ -1945,7 +1945,7 @@ private theorem xcomplete_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
     intro hvi
     obtain ⟨y0, hy0Y, hvy0⟩ : ∃ y ∈ Y, ¬ G.Adj v y := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hvY hc
     let Yv : Set V := Y ∪ {v}
     have hvNotY : v ∉ Y := fun hv => hvXY (Or.inr hv)
@@ -2479,11 +2479,11 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   have hik : i < k := by omega
   obtain ⟨x0, hx0X, hvx0⟩ : ∃ x ∈ X, ¬ G.Adj v x := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact hvX hc
   obtain ⟨y0, hy0Y, hvy0⟩ : ∃ y ∈ Y, ¬ G.Adj v y := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact hvY hc
   let Yv : Set V := Y ∪ {v}
   have hvNotX : v ∉ X := fun hx => hvXY (Or.inl hx)
@@ -2678,7 +2678,7 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
         exact hvNotX (hx0v ▸ hx0X)
     obtain ⟨yn, hynY, hpₙyn⟩ : ∃ y ∈ Y, ¬ G.Adj pₙ y := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hpₙY hc
     have hpₙMissYv : ∃ y ∈ Yv, ¬ G.Adj pₙ y :=
       ⟨yn, Or.inl hynY, hpₙyn⟩
@@ -2723,7 +2723,7 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
   obtain ⟨a, ha, ha2, haOdd, haNe, haY⟩ : ∃ (a : ℕ) (ha : a < P.length),
       2 ≤ a ∧ Odd a ∧ a ≠ P.length - 2 ∧ VertexComplete G (P[a]'ha) Y := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hsub : Thm183EdgeCount.YEdgeIdx G Y P ⊆
         ({P.length - 3, P.length - 2} : Set ℕ) := by
       intro t ht
@@ -2981,7 +2981,7 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
         ¬ VertexComplete G z A → ∃ x ∈ A, ¬ G.Adj z x := by
       intro z A hn
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hn hc
     obtain ⟨SX, hSX, hSXint⟩ :=
       InducedPathExtraction.exists_antipath_interior_in hXanti hvNotX hpmNotX
@@ -3023,7 +3023,7 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
       · subst z
         exact Or.inl hvm.symm
       by_contra hnone
-      push_neg at hnone
+      push Not at hnone
       have heven := AntiholeCompletion.even_pathLength_of_witness hBerge hvm hzY
         hnone.1 hnone.2 hzv hzm hSY hSYint
       exact (Nat.not_even_iff_odd.mpr hSYodd) heven
@@ -3564,11 +3564,11 @@ private theorem nonx_adj_good (G : SimpleGraph V) (hG : InF7 G) (X Y : Set V)
           (fun hy => houtU _ (List.getElem_mem hk) (Or.inr hy))
           (by
             by_contra hc
-            push_neg at hc
+            push Not at hc
             exact hvY hc)
           (by
             by_contra hc
-            push_neg at hc
+            push Not at hc
             exact hPkNotY hc)
       have hpar := AntiholeCompletion.even_add_pathLength_of_two_antipaths
         hBerge hXY hcompl hvk hvNotX (hPoutX _ (List.getElem_mem hk))

@@ -280,23 +280,23 @@ theorem glue_colorings {V : Type*} [Fintype V] [DecidableEq V]
   intro u v huv
   have hadj : F.Adj (u : V) (v : V) := huv
   by_cases hu : (u : V) ∈ X₁ <;> by_cases hv : (v : V) ∈ X₁
-  · simp only [dif_pos hu, dif_pos hv]
+  · simp only [dite_eq_left hu, dite_eq_left hv]
     exact col₁.valid hadj
-  · simp only [dif_pos hu, dif_neg hv]
+  · simp only [dite_eq_left hu, dite_eq_right hv]
     intro hcol
     rcases (hcross _ hu _ (hmem _ hv)).mp hadj with ⟨huA, hvA⟩ | ⟨huB, hvB⟩
     · exact Set.disjoint_left.mp hA ⟨⟨(u : V), ⟨hu, u.2⟩⟩, huA, rfl⟩
         ⟨⟨(v : V), ⟨hmem _ hv, v.2⟩⟩, hvA, hcol.symm⟩
     · exact Set.disjoint_left.mp hB ⟨⟨(u : V), ⟨hu, u.2⟩⟩, huB, rfl⟩
         ⟨⟨(v : V), ⟨hmem _ hv, v.2⟩⟩, hvB, hcol.symm⟩
-  · simp only [dif_neg hu, dif_pos hv]
+  · simp only [dite_eq_right hu, dite_eq_left hv]
     intro hcol
     rcases (hcross _ hv _ (hmem _ hu)).mp hadj.symm with ⟨hvA, huA⟩ | ⟨hvB, huB⟩
     · exact Set.disjoint_left.mp hA ⟨⟨(v : V), ⟨hv, v.2⟩⟩, hvA, rfl⟩
         ⟨⟨(u : V), ⟨hmem _ hu, u.2⟩⟩, huA, hcol⟩
     · exact Set.disjoint_left.mp hB ⟨⟨(v : V), ⟨hv, v.2⟩⟩, hvB, rfl⟩
         ⟨⟨(u : V), ⟨hmem _ hu, u.2⟩⟩, huB, hcol⟩
-  · simp only [dif_neg hu, dif_neg hv]
+  · simp only [dite_eq_right hu, dite_eq_right hv]
     exact col₂.valid hadj
 
 /-- Post-composing a colouring with a permutation of the palette. -/
@@ -540,7 +540,7 @@ theorem ConnectedTwoJoinBlocksPerfectIff
         have hAempty : ¬ (1 ≤ α₁ ∧ 1 ≤ α₂) → (A₁ ∩ S = ∅ ∨ A₂ ∩ S = ∅) := by
           intro h
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           obtain ⟨h1, h2⟩ := hcon
           obtain ⟨x, hx⟩ := h1
           obtain ⟨y, hy⟩ := h2
@@ -548,7 +548,7 @@ theorem ConnectedTwoJoinBlocksPerfectIff
         have hBempty : ¬ (1 ≤ β₁ ∧ 1 ≤ β₂) → (B₁ ∩ S = ∅ ∨ B₂ ∩ S = ∅) := by
           intro h
           by_contra hcon
-          push_neg at hcon
+          push Not at hcon
           obtain ⟨h1, h2⟩ := hcon
           obtain ⟨x, hx⟩ := h1
           obtain ⟨y, hy⟩ := h2

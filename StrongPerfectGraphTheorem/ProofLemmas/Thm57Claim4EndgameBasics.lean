@@ -38,7 +38,7 @@ theorem exists_crossing_edge (G : SimpleGraph W) (U S : Set W)
     (hU : ConnectedSet G U) (hSU : S ⊆ U) {u w : W} (hu : u ∈ S) (hw : w ∈ U) (hwS : w ∉ S) :
     ∃ p ∈ S, ∃ q ∈ U, q ∉ S ∧ G.Adj p q := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hclose : ∀ p, p ∈ S → ∀ q, q ∈ U → G.Adj p q → q ∈ S := by
     intro p hp q hq hadj
     by_contra hqS

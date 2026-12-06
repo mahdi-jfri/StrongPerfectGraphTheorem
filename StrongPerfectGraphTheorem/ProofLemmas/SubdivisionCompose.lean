@@ -177,9 +177,9 @@ theorem expandTracks_head? (hS : SubdivWitness J H ι T) :
     | nil => intro _; rfl
     | cons y rest =>
       intro hch
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have hA : ((T x y).dropLast).head? = some (ι x) := by
-        rw [List.head?_dropLast, if_pos (by have := two_le_track_length hS hxy; omega)]
+        rw [List.head?_dropLast, ite_eq_left (by have := two_le_track_length hS hxy; omega)]
         exact track_head? hS hxy
       rw [expandTracks_cons_cons, List.head?_append, hA]
       rfl
@@ -218,7 +218,7 @@ theorem two_le_expandTracks_length (hS : SubdivWitness J H ι T) {p : List U}
     cases t with
     | nil => simp at hp
     | cons y rest =>
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       have h1 : 1 ≤ ((T x y).dropLast).length := by
         rw [List.length_dropLast]
@@ -239,7 +239,7 @@ theorem expandTracks_isChain (hS : SubdivWitness J H ι T) :
     | nil => intro _; exact List.isChain_singleton _
     | cons y rest =>
       intro hch
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       have hTch : List.IsChain H.Adj (T x y) := track_isChain hS hxy
       rw [expandTracks_cons_cons]
@@ -275,7 +275,7 @@ theorem mem_expandTracks (hS : SubdivWitness J H ι T) :
       exact Or.inl ⟨x, List.mem_singleton_self x, by simpa using hw⟩
     | cons y rest =>
       intro hch w hw
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       rw [expandTracks_cons_cons] at hw
       rcases List.mem_append.mp hw with hw1 | hw2
@@ -303,7 +303,7 @@ theorem expandTracks_nodup (hS : SubdivWitness J H ι T) :
     | nil => intro _ _; rw [expandTracks_singleton]; exact List.nodup_singleton _
     | cons y rest =>
       intro hch hnd
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       have hxnotin : x ∉ y :: rest := (List.nodup_cons.mp hnd).1
       rw [expandTracks_cons_cons]
@@ -354,7 +354,7 @@ theorem expandTracks_append_singleton (hS : SubdivWitness J H ι T) :
         exact (Option.some_injective _ hz).symm
       rw [hza]
       simp only [List.cons_append, List.nil_append] at hch ⊢
-      have hax : J.Adj a x := hch.rel_head
+      have hax : J.Adj a x := hch.rel
       rw [expandTracks_cons_cons, expandTracks_singleton, expandTracks_singleton,
         List.dropLast_append_getLast? (ι x) (track_getLast? hS hax)]
       exact (List.cons_head?_tail (track_head? hS hax)).symm
@@ -380,7 +380,7 @@ theorem expandTracks_reverse (hS : SubdivWitness J H ι T) :
     | nil => intro _; rfl
     | cons y rest =>
       intro hch
-      have hxy : J.Adj x y := hch.rel_head
+      have hxy : J.Adj x y := hch.rel
       have htail : List.IsChain J.Adj (y :: rest) := hch.tail
       have hrevch : List.IsChain J.Adj ((y :: rest).reverse ++ [x]) := by
         have := isChain_reverse_symm (fun a b (h : J.Adj a b) => h.symm) hch

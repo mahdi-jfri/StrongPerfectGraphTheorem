@@ -120,7 +120,7 @@ theorem incident_lift_iff {H : SimpleGraph W} {C : List W} (c : Outside C)
       Sym2.map Subtype.val e ∈ incidentEdges H c.val \ trackEdges C := by
   induction e using Sym2.ind with
   | _ u v =>
-    simp only [incidentEdges, Set.mem_setOf_eq, Set.mem_diff, SimpleGraph.mem_edgeSet,
+    simp only [incidentEdges, Set.mem_ofPred_eq, Set.mem_sdiff, SimpleGraph.mem_edgeSet,
       outsideGraph, SimpleGraph.induce_adj, SimpleGraph.deleteEdges_adj, Sym2.map_mk,
       Sym2.mem_iff, Subtype.ext_iff]
     tauto

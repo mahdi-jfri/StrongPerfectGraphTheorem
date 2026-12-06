@@ -84,7 +84,7 @@ theorem maximalStriationForcesThm96Conclusion
     · -- PAPER: *"From (1) we may assume that `N` is complete to `V(S₁) ∪ ⋯ ∪ V(S_m)`, and by
       -- taking complements, that `M` is anticomplete to `V(T₁) ∪ ⋯ ∪ V(T_n)`."*
       have hbal : Thm96Body.Balanced G S T M N := by
-        push_neg at hc1 hc1'
+        push Not at hc1 hc1'
         refine ⟨hc1, fun f hf u hu hadj => ?_⟩
         exact ((SimpleGraph.compl_adj G f u).mp (hc1' f hf u hu)).2 hadj
       rcases Set.eq_empty_or_nonempty M with hM | hM

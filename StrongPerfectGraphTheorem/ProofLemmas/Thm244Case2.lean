@@ -87,7 +87,7 @@ private theorem connectedSet_leg {G : SimpleGraph V} {p : List V} {x y : V}
     exact Option.some_injective _ h2
   have hset : {w : V | w ∈ p ∧ w ≠ y} = {w : V | w ∈ p.take (p.length - 1)} := by
     ext w
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [← List.dropLast_eq_take, PathBasics.mem_dropLast_iff hnd hne, hlast]
   rw [hset]
   rcases Nat.lt_or_ge p.length 2 with hlt | hge
@@ -150,7 +150,7 @@ private theorem connectedSet_triple {G : SimpleGraph V} {x y z : V}
     · simpa using hxy.symm
     · simpa using hxz
   have hset : ({x, y, z} : Set V) = {w : V | w ∈ [y, x, z]} := by
-    ext w; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_setOf_eq,
+    ext w; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_ofPred_eq,
       List.mem_cons, List.not_mem_nil, or_false]; tauto
   rw [hset]
   exact InducedPathExtraction.connectedSet_setOf_mem_of_isChain hchain
@@ -348,7 +348,7 @@ private theorem degenerate_case (G : SimpleGraph V) (hG : InF11 G) (X : Fin 3 �
   have hnotc : ∀ i j : Fin 3, ∀ w ∈ P i, w ≠ v j → ∃ x ∈ X j, ¬ G.Adj w x := by
     intro i j w hw hwne
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hwne (huniq i j w hw hcon)
   have hQex : ∀ i j k : Fin 3, u j ≠ v i → u k ≠ v i →
       ∃ q : List V, IsAntipathFrom G q (u j) (u k) ∧ ∀ z ∈ SPGT.interior q, z ∈ X i := by
@@ -496,7 +496,7 @@ private theorem core_case (G : SimpleGraph V) (hG : InF11 G) (X : Fin 3 → Set 
   have hnotc : ∀ i j : Fin 3, ∀ w ∈ P i, w ≠ v j → ∃ x ∈ X j, ¬ G.Adj w x := by
     intro i j w hw hwne
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact hwne (huniq i j w hw hcon)
   have hQex : ∀ i j k : Fin 3, u j ≠ v i → u k ≠ v i →
       ∃ q : List V, IsAntipathFrom G q (u j) (u k) ∧ ∀ z ∈ SPGT.interior q, z ∈ X i := by
@@ -584,7 +584,7 @@ private theorem core_case (G : SimpleGraph V) (hG : InF11 G) (X : Fin 3 → Set 
       · intro hne
         exact ⟨xc, by simp, v c, ⟨hvP c, leg_nonempty (hP c) hne⟩, (hvc c xc hxcX).symm⟩
     · intro w
-      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
       tauto
   -- *"… and catches the triangle `{u₁,u₂,u₃}`"*
   have hdisjFA : ∀ w ∈ Fp, w ∉ ({u a, u b, u c} : Set V) := by
@@ -727,7 +727,7 @@ theorem case2_refute (G : SimpleGraph V) (hG : InF11 G)
     fun i w hw l => hFX w (hPF i w hw) l
   by_cases hall : ∀ i : Fin 3, v i = u i
   · exact degenerate_case G hG X hXdisj hXanti hXcomp v u P hP hPX hvc huniq hPne hPadj hall
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨i, hi⟩ := hall
     have hd : ∀ j : Fin 3, j ≠ j + 1 ∧ j ≠ j + 2 ∧ j + 1 ≠ j + 2 := by decide
     exact core_case G hG X hXdisj hXanti hXcomp v u P hP hPX hvc huniq hPne hPadj

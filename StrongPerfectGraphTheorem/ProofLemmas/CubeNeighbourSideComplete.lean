@@ -52,7 +52,7 @@ theorem exists_edge_of_squareConnected {A B : Set V} (h : SquareConnected G A B)
   obtain ⟨a₁, b₁, b₂, a₂, hsq, -, -⟩ :=
     h1 {x} (A \ {x}) (by
         ext u
-        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_diff]
+        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_sdiff]
         constructor
         · rintro (rfl | ⟨hu, -⟩)
           · exact hx
@@ -79,7 +79,7 @@ theorem exists_edge_of_antisquareConnected {C D : Set V} (h : AntisquareConnecte
   obtain ⟨c₁, d₁, d₂, c₂, hsq, -, -⟩ :=
     h1 {x} (C \ {x}) (by
         ext u
-        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_diff]
+        simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_sdiff]
         constructor
         · rintro (rfl | ⟨hu, -⟩)
           · exact hx

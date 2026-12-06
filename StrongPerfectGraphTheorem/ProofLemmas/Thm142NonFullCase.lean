@@ -397,7 +397,7 @@ theorem left_nonfull_case_false (G : SimpleGraph V) (hG : InF5 G)
   -- PAPER 5602--5604: 10.4 forces an attachment on the second short rung.
   have ha₂_or_b₂ : a₂ ∈ attachments G F' K ∨ b₂ ∈ attachments G F' K := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     let σ : Equiv.Perm (Fin 3) := Equiv.swap (1 : Fin 3) 2
     have hs0 : σ 0 = 0 := by decide
     have hs1 : σ 1 = 2 := by decide

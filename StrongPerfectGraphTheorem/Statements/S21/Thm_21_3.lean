@@ -68,9 +68,9 @@ theorem thm_21_3 (G : SimpleGraph V) (hG : InF8 G)
     ⟨Nat.find hex, Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩
   -- `x₀,…,x_r,x_{t+1}` is a wheel system of height `r+1`, with hub `Y`.
   have hagree : ∀ j ≤ r, (fun j => if j ≤ r then x j else x (t + 1)) j = x j :=
-    fun j hj => if_pos hj
+    fun j hj => ite_eq_left hj
   have htop : (fun j => if j ≤ r then x j else x (t + 1)) (r + 1) = x (t + 1) :=
-    if_neg (by omega)
+    ite_eq_right (by omega)
   have hws' : IsWheelSystem G z A₀ (fun j => if j ≤ r then x j else x (t + 1)) (r + 1) :=
     isWheelSystem_of_agrees hhub.1 hr1 hrt hagree htop hnbA hncX
   have hhub' : IsHubForWheelSystem G z A₀ (fun j => if j ≤ r then x j else x (t + 1)) (r + 1) Y :=

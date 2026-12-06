@@ -137,7 +137,7 @@ theorem ConnectedSetHasEndpointCleanTrack
         map_rel' := fun h => h }
     let p : H.Walk a₀ b₀ := w.map f
     have hp : p.IsPath := by
-      exact (w.map_isPath_iff_of_injective Subtype.val_injective).2 hw
+      exact (w.isPath_map_iff_of_injective Subtype.val_injective).2 hw
     let P₀ : List V := p.support
     have hP₀ : IsTrackFrom H P₀ a₀ b₀ := by
       refine ⟨⟨p.support_ne_nil, hp.support_nodup, ?_⟩, ?_, ?_⟩

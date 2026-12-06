@@ -233,7 +233,7 @@ theorem common_end_of_branch_outcome
     · obtain ⟨f, hfF, hzf⟩ := hzX.2
       have hfP : f ∈ P := by rw [← hFP] at hfF; exact hfF
       have hzK : z ∈ (⋃ (a : U) (b : U) (_ : J.Adj a b), {x : V | x ∈ Rchoice a b}) := by
-        simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+        simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
         exact ⟨c, d, hcd, hzR⟩
       rcases hall f hfP z hzK hzr1 hzf.symm with ⟨-, hz1⟩ | ⟨-, hz2⟩
       · obtain ⟨w2, hw2, -, hzS2⟩ :=

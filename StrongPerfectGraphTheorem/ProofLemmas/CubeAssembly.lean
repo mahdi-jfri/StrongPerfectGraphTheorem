@@ -222,7 +222,7 @@ theorem cube_tail [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A B C D F Y :
       have hYdef' : Y = {v : V | MajorForCube G B A D C v} := by
         rw [hYdef]
         ext v
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         exact ⟨fun h => CubeClaimThree.majorForCube_swap h,
           fun h => CubeClaimThree.majorForCube_swap h⟩
       exact CubeClaimTwo.cube_claim_two hG hno (CubeClaimThree.maximalCube_swap hcube) hYdef'
@@ -294,13 +294,13 @@ theorem cube_main [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A B C D : Set
   have hFdef' : Y = {v : V | MinorForCube Gᶜ D C A B v} := by
     rw [hYdef]
     ext v
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact ⟨fun h => CubeClaimThree.minorForCube_compl hcube.1 h,
       fun h => majorForCube_of_compl hcube.1 h⟩
   have hYdef' : F = {v : V | MajorForCube Gᶜ D C A B v} := by
     rw [hFdef]
     ext v
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact ⟨fun h => CubeComplement.majorForCube_compl hcube.1 h,
       fun h => CubeClaimThree.minorForCube_of_compl hcube.1 h⟩
   -- *"Now if `Y = ∅`, then by (3) it follows that `G` admits a proper 2-join, a contradiction.
@@ -329,7 +329,7 @@ theorem cube_main [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A B C D : Set
       have hYdef₂ : Y = {v : V | MajorForCube G B A D C v} := by
         rw [hYdef]
         ext v
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         exact ⟨fun h => CubeClaimThree.majorForCube_swap h,
           fun h => CubeClaimThree.majorForCube_swap h⟩
       exact CubeClaimTwo.cube_claim_two hG hno (CubeClaimThree.maximalCube_swap hcube) hYdef₂

@@ -31,10 +31,10 @@ theorem PathCompleteEdgeIndexEquiv
           (f i).1 =
             s(P[i.1]'(by
               have hi : i.1 + 1 < P.length := by
-                simpa only [Set.mem_setOf_eq] using i.2.1
+                simpa only [Set.mem_ofPred_eq] using i.2.1
               omega),
               P[i.1 + 1]'(by
-                simpa only [Set.mem_setOf_eq] using i.2.1))) ∧
+                simpa only [Set.mem_ofPred_eq] using i.2.1))) ∧
       completeEdgeIndices.ncard = completeEdges.ncard ∧
       (0 < completeEdgeIndices.ncard →
         ∃ u ∈ P, ∃ v ∈ P, EdgeComplete G T u v) := by

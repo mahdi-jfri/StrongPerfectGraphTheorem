@@ -187,13 +187,13 @@ theorem lineGraph_degree_le_four [Fintype W] {a b : W} (hab : s(a, b) ∈ H.edge
     have h1 : ((fun x => s(a, x)) '' (H.neighborSet a \ {b})).ncard
         ≤ (H.neighborSet a \ {b}).ncard := Set.ncard_image_le (Set.toFinite _)
     have h2 : (H.neighborSet a \ {b}).ncard = (H.neighborSet a).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hbmem
+      Set.ncard_sdiff_singleton_of_mem hbmem
     omega
   have hB : ((fun y => s(b, y)) '' (H.neighborSet b \ {a})).ncard ≤ 2 := by
     have h1 : ((fun y => s(b, y)) '' (H.neighborSet b \ {a})).ncard
         ≤ (H.neighborSet b \ {a}).ncard := Set.ncard_image_le (Set.toFinite _)
     have h2 : (H.neighborSet b \ {a}).ncard = (H.neighborSet b).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hamem
+      Set.ncard_sdiff_singleton_of_mem hamem
     omega
   have hsub := lineGraph_neighborSet_val_subset hab
   have hle : (Subtype.val '' (H.lineGraph.neighborSet ⟨s(a, b), hab⟩)).ncard
@@ -404,8 +404,8 @@ theorem lineGraph_degree_eq [Fintype W] {a b : W} (hab : s(a, b) ∈ H.edgeSet) 
     · exact hxb h1.symm
   rw [← Set.ncard_image_of_injective _ Subtype.val_injective, lineGraph_neighborSet_val_eq hab,
     Set.ncard_union_eq hdisj (Set.toFinite _) (Set.toFinite _), Set.InjOn.ncard_image hinjA,
-    Set.InjOn.ncard_image hinjB, Set.ncard_diff_singleton_of_mem hbmem,
-    Set.ncard_diff_singleton_of_mem hamem]
+    Set.InjOn.ncard_image hinjB, Set.ncard_sdiff_singleton_of_mem hbmem,
+    Set.ncard_sdiff_singleton_of_mem hamem]
 
 /-- The edges of `H` at `w` are in bijection with the neighbours of `w`. -/
 theorem ncard_edges_at (H : SimpleGraph W) (w : W) :
@@ -676,7 +676,7 @@ theorem two_mul_deg_four_add_deg_three {n : ℕ} {H : SimpleGraph (Fin n)} {K : 
   obtain ⟨Bv, hBv, hBvcard⟩ :
       ∃ Bv : Finset (Fin n), (∀ w : Fin n, w ∈ Bv ↔ w ∈ branchVertices H) ∧ Bv.card = 4 := by
     refine ⟨Finset.univ.filter (fun w => w ∈ branchVertices H), by simp, ?_⟩
-    rw [← ncard_setOf_eq_card_filter, Set.setOf_mem_eq]
+    rw [← ncard_setOf_eq_card_filter, Set.ofPred_mem_eq]
     exact branchVertices_ncard hH
   have hpt : ∀ e : ↥H.edgeSet, (H.lineGraph.neighborSet e).ncard
       = 2 + (Bv.filter (fun w => w ∈ (↑e : Sym2 (Fin n)))).card :=

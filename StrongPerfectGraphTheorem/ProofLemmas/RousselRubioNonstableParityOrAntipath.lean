@@ -329,10 +329,10 @@ private theorem both_ends_deletion_anticonnected [Fintype V] {G : SimpleGraph V}
     endpoint_deletion_anticonnected hT (reverse_longest hQ')
       (by rw [PathBasics.pathLength_reverse]; omega)
   have hWeqU : (T \ {u}) \ {v} = W := by
-    ext x; simp only [hWdef, Set.mem_diff, Set.mem_singleton_iff, Set.mem_insert_iff]
+    ext x; simp only [hWdef, Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_insert_iff]
     tauto
   have hWeqV : (T \ {v}) \ {u} = W := by
-    ext x; simp only [hWdef, Set.mem_diff, Set.mem_singleton_iff, Set.mem_insert_iff]
+    ext x; simp only [hWdef, Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_insert_iff]
     tauto
   by_contra hcon
   have hex : ∃ a ∈ W, ¬ ReachIn Gᶜ W a q1 := by
@@ -1000,8 +1000,8 @@ private theorem mainAux [Fintype V] [DecidableEq V]
     have hpl := PathBasics.length_eq_pathLength_add_one hp.1
     omega
   have huv : u ≠ v := PathBasics.isPathFrom_ends_ne hQp (by omega)
-  have hTu_ss : T \ {u} ⊂ T := ⟨Set.diff_subset, fun hcon => (hcon huT).2 rfl⟩
-  have hTv_ss : T \ {v} ⊂ T := ⟨Set.diff_subset, fun hcon => (hcon hvT).2 rfl⟩
+  have hTu_ss : T \ {u} ⊂ T := ⟨Set.sdiff_subset, fun hcon => (hcon huT).2 rfl⟩
+  have hTv_ss : T \ {v} ⊂ T := ⟨Set.sdiff_subset, fun hcon => (hcon hvT).2 rfl⟩
   have hTu_anti : AnticonnectedSet G (T \ {u}) :=
     endpoint_deletion_anticonnected hTanti hQlong hk2
   have hTv_anti : AnticonnectedSet G (T \ {v}) :=
@@ -1021,10 +1021,10 @@ private theorem mainAux [Fintype V] [DecidableEq V]
       exact absurd ⟨h1, h2, a, hsub ha, b, hsub hb, hlp⟩ hnoLeap
     · obtain ⟨h1, c, d, hcd, R, hR, hRodd, hRint⟩ := h
       exact Or.inr ⟨h1, c, d, hcd, R, hR, hRodd, fun w hw => hsub (hRint w hw)⟩
-  rcases lift (T \ {u}) Set.diff_subset hTu_ss hTu_anti with hAp | hright
+  rcases lift (T \ {u}) Set.sdiff_subset hTu_ss hTu_anti with hAp | hright
   swap
   · exact Or.inr hright
-  rcases lift (T \ {v}) Set.diff_subset hTv_ss hTv_anti with hBp | hright
+  rcases lift (T \ {v}) Set.sdiff_subset hTv_ss hTv_anti with hBp | hright
   swap
   · exact Or.inr hright
   -- Step 5.2: the two families have disjoint vertex supports
@@ -1075,8 +1075,8 @@ private theorem mainAux [Fintype V] [DecidableEq V]
     rcases hsep i hiA i hiB with h | h <;> omega
   have hTsub : EIdx G T P ⊆ ∅ := by
     intro i hi
-    have h1 : i ∈ EIdx G (T \ {u}) P := EIdx_mono Set.diff_subset hi
-    have h2 : i ∈ EIdx G (T \ {v}) P := EIdx_mono Set.diff_subset hi
+    have h1 : i ∈ EIdx G (T \ {u}) P := EIdx_mono Set.sdiff_subset hi
+    have h2 : i ∈ EIdx G (T \ {v}) P := EIdx_mono Set.sdiff_subset hi
     rcases hsep i h1 i h2 with h | h <;> omega
   have hTempty : (EIdx G T P).ncard = 0 :=
     (Set.ncard_eq_zero EIdx_finite).mpr (Set.subset_empty_iff.mp hTsub)
@@ -1112,8 +1112,8 @@ private theorem mainAux [Fintype V] [DecidableEq V]
   have hS_anti : AnticonnectedSet G (T \ {u, v}) :=
     both_ends_deletion_anticonnected hG hTanti hQlong hkodd hk3
   have hS_ss : T \ {u, v} ⊂ T :=
-    ⟨Set.diff_subset, fun hcon => (hcon huT).2 (Set.mem_insert u {v})⟩
-  rcases lift (T \ {u, v}) Set.diff_subset hS_ss hS_anti with hSp | hright
+    ⟨Set.sdiff_subset, fun hcon => (hcon huT).2 (Set.mem_insert u {v})⟩
+  rcases lift (T \ {u, v}) Set.sdiff_subset hS_ss hS_anti with hSp | hright
   swap
   · exact Or.inr hright
   -- Step 5.6: a third complete edge outside both families

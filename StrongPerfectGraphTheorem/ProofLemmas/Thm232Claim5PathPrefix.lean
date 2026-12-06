@@ -39,7 +39,7 @@ theorem initial_indices {F P : List V} {A : Set V} {z pn : V}
       ∃ hiP : i < P.length, P[i]'hiP = F[i]'hi := by
   intro i
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
       intro hi
       have hPpos := path_length_pos hP.1
       by_cases hi0 : i = 0

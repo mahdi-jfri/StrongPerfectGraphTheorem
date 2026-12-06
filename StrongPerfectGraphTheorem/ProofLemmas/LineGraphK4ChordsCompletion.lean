@@ -280,7 +280,7 @@ theorem exists_iso_lineGraph {V : Type*} [Fintype V] [DecidableEq V] {G : Simple
       (∀ i : Fin (n + 2), i.val = n → φ i = a) ∧
       (∀ i : Fin (n + 2), i.val = n + 1 → φ i = b) := by
     refine ⟨fun i => if i.val < n then D i.val else if i.val = n then a else b, ?_, ?_, ?_⟩
-    · intro i hi; simp only [if_pos hi]
+    · intro i hi; simp only [ite_eq_left hi]
     · intro i hi; simp [hi]
     · intro i hi; simp [hi]
   -- The matching indexing of `E(Hg)` by `Fin (n+2)`.
@@ -290,7 +290,7 @@ theorem exists_iso_lineGraph {V : Type*} [Fintype V] [DecidableEq V] {G : Simple
       (∀ i : Fin (n + 2), i.val = n + 1 → ψ i = s(cyc n R, cyc n Q)) := by
     refine ⟨fun i => if i.val < n then s(cyc n i.val, cyc n (i.val + 1))
       else if i.val = n then s(cyc n 0, cyc n P) else s(cyc n R, cyc n Q), ?_, ?_, ?_⟩
-    · intro i hi; simp only [if_pos hi]
+    · intro i hi; simp only [ite_eq_left hi]
     · intro i hi; simp [hi]
     · intro i hi; simp [hi]
   -- Arithmetic toolbox.

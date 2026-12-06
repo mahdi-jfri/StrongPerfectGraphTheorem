@@ -181,7 +181,7 @@ theorem main (G : SimpleGraph V) (hG : InF7 G)
     · exact hpn1notY hmY
   have hFa_eq : F \ {pn1} = F₀ := by
     ext w
-    simp only [F, Set.mem_diff, Set.mem_union, Set.mem_singleton_iff]
+    simp only [F, Set.mem_sdiff, Set.mem_union, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hw | rfl, hne⟩
       · exact hw

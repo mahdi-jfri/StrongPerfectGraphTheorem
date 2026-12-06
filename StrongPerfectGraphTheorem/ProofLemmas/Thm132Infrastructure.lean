@@ -427,7 +427,7 @@ theorem exists_trajectoryOfIndex {G : SimpleGraph V} {A C B : Set V} {x : List V
           exact ⟨k, hk, by omega, hkz⟩
     · have hnon : ∃ a ∈ A, ¬ G.Adj (x[i]'hi) a := by
         rw [VertexComplete] at hcomp
-        push_neg at hcomp
+        push Not at hcomp
         exact hcomp
       refine ⟨[x[i]'hi], i, hi, ?_,
         ⟨PathBasics.isPathList_singleton Gᶜ _, by simp, by simp⟩, ?_⟩
@@ -458,7 +458,7 @@ theorem exists_trajectoryOfVertex_of_leftStar
     exact ha.2.2 b (Or.inl hb) haB
   have hex : ∃ i : ℕ, ∃ hi : i < x.length, ¬ G.Adj a (x[i]'hi) := by
     rw [VertexComplete] at hanc
-    push_neg at hanc
+    push Not at hanc
     obtain ⟨v, hv, hnav⟩ := hanc
     obtain ⟨i, hi, hiv⟩ := List.mem_iff_getElem.mp hv
     exact ⟨i, hi, by simpa [hiv] using hnav⟩

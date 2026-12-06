@@ -163,13 +163,13 @@ theorem thm_9_1 (G : SimpleGraph V) (hG : Berge G) (P₁ P₂ Q₁ Q₂ : List V
   obtain ⟨hcP, hcQ⟩ := hcon
   have hlongP : 3 ≤ pathLength P₁ ∨ 3 ≤ pathLength P₂ := by
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨k₁, hk₁⟩ := oddP₁
     obtain ⟨k₂, hk₂⟩ := oddP₂
     exact hcP ⟨by omega, by omega⟩
   have hlongQ : 3 ≤ pathLength Q₁ ∨ 3 ≤ pathLength Q₂ := by
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨k₁, hk₁⟩ := oddQ₁
     obtain ⟨k₂, hk₂⟩ := oddQ₂
     exact hcQ ⟨by omega, by omega⟩

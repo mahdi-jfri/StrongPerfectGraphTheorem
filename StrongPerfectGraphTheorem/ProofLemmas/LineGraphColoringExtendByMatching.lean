@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import Mathlib.Combinatorics.SimpleGraph.Matching
@@ -54,11 +54,11 @@ theorem LineGraphColoringExtendByMatching
     obtain ⟨w₁, hw₁, he₁⟩ := matching_edge_at h₁ hv₁
     obtain ⟨w₂, hw₂, he₂⟩ := matching_edge_at h₂ hv₂
     exact hne (Subtype.ext (by rw [he₁, he₂, hM.eq_of_adj_left hw₁ hw₂]))
-  · rw [dif_pos h₁, dif_neg h₂]
+  · rw [dite_eq_left h₁, dite_eq_right h₂]
     exact (Fin.castSucc_lt_last _).ne'
-  · rw [dif_neg h₁, dif_pos h₂]
+  · rw [dite_eq_right h₁, dite_eq_left h₂]
     exact (Fin.castSucc_lt_last _).ne
-  · rw [dif_neg h₁, dif_neg h₂]
+  · rw [dite_eq_right h₁, dite_eq_right h₂]
     have hadj' : (G.deleteEdges M.edgeSet).lineGraph.Adj
         ⟨(e₁ : Sym2 W), hsurv e₁ h₁⟩ ⟨(e₂ : Sym2 W), hsurv e₂ h₂⟩ := by
       refine SimpleGraph.lineGraph_adj_iff_exists.2 ⟨?_, v, hv₁, hv₂⟩

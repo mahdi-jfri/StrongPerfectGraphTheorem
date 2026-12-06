@@ -335,7 +335,7 @@ theorem globalMinimalPrismAntipathContradictionCore
   let Bad : Fin 3 → ℕ → Prop :=
     fun k t => ∃ ht : t < q.length, ¬ G.Adj (beta k) (q[t]'ht)
   have hbad0 : ∃ t : ℕ, Bad 0 t := by
-    simp only [VertexComplete, Set.mem_setOf_eq] at hb0notq
+    simp only [VertexComplete, Set.mem_ofPred_eq] at hb0notq
     push Not at hb0notq
     obtain ⟨x, hxq, hxadj⟩ := hb0notq
     obtain ⟨t, ht, htx⟩ := List.mem_iff_getElem.mp hxq
@@ -343,7 +343,7 @@ theorem globalMinimalPrismAntipathContradictionCore
     rw [htx]
     exact hxadj
   have hbad1 : ∃ t : ℕ, Bad 1 t := by
-    simp only [VertexComplete, Set.mem_setOf_eq] at hb1notq
+    simp only [VertexComplete, Set.mem_ofPred_eq] at hb1notq
     push Not at hb1notq
     obtain ⟨x, hxq, hxadj⟩ := hb1notq
     obtain ⟨t, ht, htx⟩ := List.mem_iff_getElem.mp hxq

@@ -102,7 +102,7 @@ theorem exists_symmetric_rung_family [Fintype U]
     split_ifs with h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 <;>
       simp_all <;> omega
   · dsimp only
-    rw [if_pos (And.intro rfl rfl)]
+    rw [ite_eq_left (And.intro rfl rfl)]
 
 /-- **A symmetric choice of rungs meets each strip in exactly its own rung.**
 
@@ -116,7 +116,7 @@ theorem mem_rung_of_mem_union (h : IsJStripSystem G J S N) {R : U → U → List
     {a b : U} (hab : J.Adj a b) {x : V}
     (hxK : x ∈ ⋃ (c : U) (d : U) (_ : J.Adj c d), {z : V | z ∈ R c d})
     (hxS : x ∈ S a b) : x ∈ R a b := by
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hxK
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hxK
   obtain ⟨c, d, hcd, hxcd⟩ := hxK
   have hxScd : x ∈ S c d := StripSystemBasics.rung_subset_strip (hR c d hcd) x hxcd
   have hsame : s(a, b) = s(c, d) :=

@@ -153,7 +153,7 @@ theorem rungEndDictionaryAt {U W : Type*} [Fintype U] [Fintype W]
   have hsK : ∀ u v : U, J.Adj u v →
       sfun u v ∈ (⋃ (a : U) (b : U) (_ : J.Adj a b), {x : V | x ∈ R a b}) := by
     intro u v huv
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hsMem u v huv⟩
   obtain ⟨u₀⟩ := hUne
   set Emap : U → U → Sym2 W :=
@@ -161,7 +161,7 @@ theorem rungEndDictionaryAt {U W : Type*} [Fintype U] [Fintype W]
       else s(ι₀ u₀, ι₀ u₀) with hEmapDef
   have hEmap : ∀ (u v : U) (h : J.Adj u v),
       Emap u v = (↑(φ.symm ⟨sfun u v, hsK u v h⟩) : Sym2 W) := by
-    intro u v h; rw [hEmapDef]; exact dif_pos h
+    intro u v h; rw [hEmapDef]; exact dite_eq_left h
   have hEedge : ∀ u v : U, J.Adj u v → Emap u v ∈ H.edgeSet := by
     intro u v h; rw [hEmap u v h]; exact (φ.symm ⟨sfun u v, hsK u v h⟩).2
   have hEφ : ∀ (u v : U) (h : J.Adj u v) (he : Emap u v ∈ H.edgeSet),
@@ -210,11 +210,11 @@ theorem rungEndDictionaryAt {U W : Type*} [Fintype U] [Fintype W]
     obtain ⟨v₁, hv₁⟩ : (J.neighborSet u).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     have hc1 : (J.neighborSet u \ {v₁}).ncard = (J.neighborSet u).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hv₁
+      Set.ncard_sdiff_singleton_of_mem hv₁
     obtain ⟨v₂, hv₂⟩ : (J.neighborSet u \ {v₁}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     have hc2 : ((J.neighborSet u \ {v₁}) \ {v₂}).ncard = (J.neighborSet u \ {v₁}).ncard - 1 :=
-      Set.ncard_diff_singleton_of_mem hv₂
+      Set.ncard_sdiff_singleton_of_mem hv₂
     obtain ⟨v₃, hv₃⟩ : ((J.neighborSet u \ {v₁}) \ {v₂}).Nonempty := by
       rw [← Set.ncard_pos (Set.toFinite _)]; omega
     exact ⟨v₁, v₂, v₃, hv₁, hv₂.1, hv₃.1.1,
@@ -454,7 +454,7 @@ theorem branchOfRung {U W : Type*} [Fintype U] [Fintype W]
   have hidxK : ∀ i : ℕ,
       idx i ∈ (⋃ (a : U) (b : U) (_ : J.Adj a b), {x : V | x ∈ R a b}) := by
     intro i
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨u, v, huv, hidxMem i⟩
   have hkeyNu : ∀ i : ℕ, i < (R u v).length → idx i ∈ N u → i = 0 := by
     intro i hi hmem
@@ -536,7 +536,7 @@ theorem branchOfRung {U W : Type*} [Fintype U] [Fintype W]
     intro a m hm hmem
     have hNa := hstepN a m hm hmem
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hempty := StripSystemBasics.strip_inter_N_eq_empty hSN huv hc.1 hc.2
     have : idx m ∈ S u v ∩ N a := ⟨hstrip (idx m) (hidxMem m), hNa⟩
     rw [hempty] at this
@@ -789,7 +789,7 @@ theorem branchOfRung {U W : Type*} [Fintype U] [Fintype W]
   · rw [htrackB]
     exact ⟨0, by omega, hee0.symm⟩
   · ext x
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨e, he, hemem, rfl⟩
       rw [htrackB] at hemem

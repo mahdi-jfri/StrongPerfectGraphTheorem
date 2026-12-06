@@ -240,7 +240,7 @@ theorem claim1 {Gx : SimpleGraph V} {m n : ℕ}
   by_contra hcon
   rw [not_or] at hcon
   obtain ⟨hc1, hc2⟩ := hcon
-  push_neg at hc1 hc2
+  push Not at hc1 hc2
   have hfP : ∀ v ∈ P, ¬ Gx.Adj f v := by
     intro v hv hadj
     exact hc1 v hv ⟨hadj, StriationCompl.mem_striationVertices_of_isSRung (T := T) hP hv⟩
@@ -477,7 +477,7 @@ theorem claim2 {Gx : SimpleGraph V} {m n : ℕ}
     obtain ⟨a, b, P, P', -, R, r₁, r₂, hR, hRF, hodd, -, -, -, -⟩ := h3
     have hlen : R.length ≤ 1 := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       have h0 : R[0]'(by omega) = f :=
         Set.mem_singleton_iff.mp (hRF _ (List.getElem_mem (by omega)))
       have h1 : R[1]'(by omega) = f :=

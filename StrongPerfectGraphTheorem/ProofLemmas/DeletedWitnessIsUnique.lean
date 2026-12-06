@@ -30,9 +30,9 @@ theorem deletedWitnessIsUnique
       exact ⟨w, ⟨hwF, by simpa using hwi⟩, hwN⟩
     · exact ⟨v j, ⟨(hv j).1, by simpa using hpair j i hji⟩, (hv j).2⟩
   have hcard : F.ncard ≤ (F \ {v i}).ncard :=
-    hmin (F \ {v i}) Set.diff_subset hconnected hmeet
+    hmin (F \ {v i}) Set.sdiff_subset hconnected hmeet
   have heq : F \ {v i} = F :=
-    Set.eq_of_subset_of_ncard_le Set.diff_subset hcard
+    Set.eq_of_subset_of_ncard_le Set.sdiff_subset hcard
   have hmem : v i ∈ F \ {v i} := by
     rw [heq]
     exact (hv i).1

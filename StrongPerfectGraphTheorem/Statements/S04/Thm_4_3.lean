@@ -72,7 +72,7 @@ theorem two_le_length {G : SimpleGraph V} {q : List V} {u v : V}
   have h0 : q[0]'hpos = u := PathBasics.getElem_zero_of_head? hq.2.1 hpos
   have hl : q[q.length - 1]'(by omega) = v := PathBasics.getElem_last_of_getLast? hq.2.2 hpos
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact hne (h0.symm.trans ((getElem_eq_of_eq hpos (by omega) (by omega)).trans hl))
 
 /-- A path with at least two vertices has distinct ends. -/
@@ -93,7 +93,7 @@ theorem three_le_length {G : SimpleGraph V} {q : List V} {u v : V}
   have h0 : q[0]'hpos = u := PathBasics.getElem_zero_of_head? hq.2.1 hpos
   have hl : q[q.length - 1]'(by omega) = v := PathBasics.getElem_last_of_getLast? hq.2.2 hpos
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have hadj2 : G.Adj (q[0]'hpos) (q[1]'(by omega)) := PathBasics.path_adj_succ hq.1 (by omega)
   have hone : q[1]'(show 1 < q.length by omega) = v :=
     (getElem_eq_of_eq (by omega) (by omega) (by omega)).trans hl
@@ -130,7 +130,7 @@ theorem odd_hole_of_two_paths {G : SimpleGraph V} {p p' : List V} {u v : V}
     by_cases hxi : x ∈ SPGT.interior p
     · exact hdisj x hxi hxR
     · have hcases := (PathBasics.mem_interior_iff_of_pathFrom hp).not.mp hxi
-      push_neg at hcases
+      push Not at hcases
       rcases eq_or_ne x u with rfl | hxu
       · exact hx'.2.1 rfl
       · exact hx'.2.2 (hcases hx hxu)
@@ -145,7 +145,7 @@ theorem odd_hole_of_two_paths {G : SimpleGraph V} {p p' : List V} {u v : V}
       by_cases hxi : x ∈ SPGT.interior p
       · exact absurd hadj (hanti x hxi y hyR)
       · have hcases := (PathBasics.mem_interior_iff_of_pathFrom hp).not.mp hxi
-        push_neg at hcases
+        push Not at hcases
         rcases eq_or_ne x u with hxu | hxu
         · right
           refine ⟨hxu, ?_⟩
@@ -192,7 +192,7 @@ theorem interiors_linked {G : SimpleGraph V} (hG : Berge G) {p p' : List V} {u v
   by_cases ha : ∃ x ∈ SPGT.interior p, ∃ y ∈ SPGT.interior p', G.Adj x y
   · exact Or.inr ha
   exfalso
-  push_neg at hd ha
+  push Not at hd ha
   obtain ⟨hhole, hlen⟩ := odd_hole_of_two_paths hp hp' h3 h3' hd ha
   have heven := hG.1 _ hhole
   rw [hlen] at heven
@@ -286,7 +286,7 @@ theorem case_one [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : Berge G) 
   --   `P₁`, `P₂` would be an odd hole, a contradiction; so there is no such path."*
   have hkey : (¬ ∃ x ∈ A₂, G.Adj u x) ∨ (¬ ∃ x ∈ A₂, G.Adj v x) := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     obtain ⟨hcu, hcv⟩ := hc
     obtain ⟨q, hq, hqint⟩ :=
       PathInteriorIn.exists_path_interior_in hA₂.2.1 huA₂ hvA₂ hcu hcv
@@ -314,9 +314,9 @@ theorem case_one [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hG : Berge G) 
       · exact hanti12 y (hp'sub y hy1) x (hqint x hx1) hadj.symm
   -- *"Hence one of `u,v` has no neighbours in `A₂`, and hence `(A,B)` is loose."*
   rcases hkey with hk | hk
-  · push_neg at hk
+  · push Not at hk
     exact ⟨hAB, Or.inl ⟨u, hu, A₂, hA₂, hk⟩⟩
-  · push_neg at hk
+  · push Not at hk
     exact ⟨hAB, Or.inl ⟨v, hv, A₂, hA₂, hk⟩⟩
 
 end Helpers43

@@ -207,7 +207,7 @@ private theorem odd_edges_after_delete
     · rfl
     · exact heq
     · have hdiff : (c.X \ {x}).ncard = c.X.ncard - 1 :=
-        Set.ncard_diff_singleton_of_mem hxX
+        Set.ncard_sdiff_singleton_of_mem hxX
       have hpos : 0 < c.X.ncard := (Set.ncard_pos (Set.toFinite c.X)).mpr ⟨x, hxX⟩
       dsimp [d]
       rw [hdiff]

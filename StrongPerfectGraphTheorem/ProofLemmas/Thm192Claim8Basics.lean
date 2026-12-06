@@ -370,7 +370,7 @@ theorem choiceOfPath (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
       z, x 1, u, v, List.mem_cons_self, List.mem_cons_of_mem _ hx1P,
       List.mem_cons_of_mem _ huP, List.mem_cons_of_mem _ hvP,
       hedgeZ (x 1) (Or.inr rfl), hedge, hzu, hzv, h1u, h1v⟩
-  · push_neg at hc0
+  · push Not at hc0
     exact ⟨⟨hhole, hlen6⟩, ⟨hY0ne, hY0anti, hdisj⟩,
       z, x 0, u, v, List.mem_cons_self, List.mem_cons_of_mem _ hx0P,
       List.mem_cons_of_mem _ huP, List.mem_cons_of_mem _ hvP,

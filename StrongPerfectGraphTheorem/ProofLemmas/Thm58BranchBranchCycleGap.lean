@@ -447,7 +447,7 @@ theorem config_of_cycle_and_track
       rw [Set.ncard_insert_of_notMem (by simp [hne12, hne13]) (Set.toFinite _),
         Set.ncard_insert_of_notMem (by simp [hne23]) (Set.toFinite _), Set.ncard_singleton]
     have := Set.ncard_le_ncard hsub (Set.toFinite _)
-    simp only [branchVertices, Set.mem_setOf_eq]
+    simp only [branchVertices, Set.mem_ofPred_eq]
     omega
   · exact hstar _ _ hwα
   · exact hstar _ _ hwβ
@@ -643,8 +643,8 @@ theorem cycle_config_at_interior_edge
   have hq₁ne : q₁ ≠ [] := hq₁.1.1
   have hq₁from : IsTrackFrom H q₁ (q₁[0]'(by omega)) (q₁[q₁.length - 1]'(by omega)) := by
     refine ⟨hq₁.1, ?_, ?_⟩
-    · rw [List.head?_eq_head hq₁ne, List.head_eq_getElem]
-    · rw [List.getLast?_eq_getLast hq₁ne, List.getLast_eq_getElem]
+    · rw [List.head?_eq_some_head hq₁ne, List.head_eq_getElem]
+    · rw [List.getLast?_eq_some_getLast hq₁ne, List.getLast_eq_getElem]
   obtain ⟨hbv₁, hbv₂⟩ := Thm75BranchEnds.branchEnds_mem_branchVertices J hJ H hsub q₁ _ _
     hq₁ hq₁from (by simp only [trackLength]; omega)
   have hs1 : 1 ≤ s := by
@@ -752,7 +752,7 @@ theorem cycle_config_separating
     exact hgg
   have hsep : p + 2 ≤ r ∨ r + 2 ≤ p := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hcases : p = r ∨ r = p + 1 ∨ p = r + 1 := by omega
     rcases hcases with hh | hh | hh
     · subst hh

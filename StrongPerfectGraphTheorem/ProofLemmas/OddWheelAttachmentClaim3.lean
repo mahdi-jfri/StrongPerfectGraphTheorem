@@ -105,7 +105,7 @@ theorem exists_setup3 [Fintype V] [DecidableEq V] {G : SimpleGraph V} {C : List 
   obtain ⟨π, hπ2, hπ⟩ := OddWheelParityFacts.exists_parity' hC heven
   -- *"we may assume its only members are `p₁, p₂`"*
   obtain ⟨u, v, hu, hv, huv, hopuv, hall⟩ :=
-    OddWheelAttachmentClaim2.two_adjacent hC (fun z hz => hz.1) h.dich₁ hopp1
+    OddWheelAttachmentClaim2.two_adjacent (Z := Att G C (F \ {fk})) hC (fun z hz => hz.1) h.dich₁ hopp1
   have huC : u ∈ C := hu.1
   have hvC : v ∈ C := hv.1
   have hπuv : π u ≠ π v := fun he => hopuv.2.2.2 ((hπ u v huC hvC hopuv.1).mpr he)
@@ -138,7 +138,7 @@ theorem exists_setup3 [Fintype V] [DecidableEq V] {G : SimpleGraph V} {C : List 
   -- `x₁, x₂` of `X` would have to be `u, v`.
   obtain ⟨z₀, hz₀⟩ : ∃ z : V, z ∈ Att G C (F \ {f₁}) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hx₁ : x₁ ∈ Att G C (F \ {fk}) := by
       rcases (h.union ▸ h.att₁ : x₁ ∈ Att G C (F \ {fk}) ∪ Att G C (F \ {f₁})) with hm | hm
       · exact hm

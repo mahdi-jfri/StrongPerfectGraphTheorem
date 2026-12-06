@@ -286,7 +286,7 @@ theorem claim_one (hG : InF6 G) (hwheel : IsWheel G C Y) : ClaimOneHolds G C Y :
     intro i hi
     by_cases h : i + 1 = C.length
     · simp [h]
-    · rw [if_neg h, Nat.mod_eq_of_lt (by omega)]
+    · rw [ite_eq_right h, Nat.mod_eq_of_lt (by omega)]
   have hium : G.Adj (C[iu]'hiu) (C[im]'him) := by rw [hiue, hime]; exact hum
   have himw : G.Adj (C[im]'him) (C[iw]'hiw) := by rw [hime, hiwe]; exact hmw
   have hiuw : iu ≠ iw := by

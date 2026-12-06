@@ -58,7 +58,7 @@ theorem saturation_inside_two_ends_forces_degenerate
     have hsNw : s ∈ N w := (hsN s hsR).mpr rfl
     have hsX : s ∈ X := hgood ⟨hsNw, hRsub s hsR⟩
     have hsK : s ∈ K := by
-      simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨w, p, hwp, hsR⟩
     have hsEnds : s ∈ N b₁ ∪ N b₂ := hinside ⟨hsX, by simpa [K] using hsK⟩
     rcases hsEnds with hs₁ | hs₂
@@ -138,7 +138,7 @@ theorem saturation_inside_two_ends_forces_degenerate
     have hsNw : s ∈ N w := (hsN s hsR).mpr rfl
     have hsX : s ∈ X := hgood₁ ⟨hsNw, hRsub s hsR⟩
     have hsK : s ∈ K := by
-      simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨w, b₁, (hends w hwb₁ hwb₂).1, hsR⟩
     have hsNb₁ : s ∈ N b₁ := by
       rcases hinside ⟨hsX, by simpa [K] using hsK⟩ with hs₁ | hs₂
@@ -175,7 +175,7 @@ theorem saturation_inside_two_ends_forces_degenerate
     have hsNw : s ∈ N w := (hsN s hsR).mpr rfl
     have hsX : s ∈ X := hgood₂ ⟨hsNw, hRsub s hsR⟩
     have hsK : s ∈ K := by
-      simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨w, b₂, (hends w hwb₁ hwb₂).2, hsR⟩
     have hsNb₂ : s ∈ N b₂ := by
       rcases hinside ⟨hsX, by simpa [K] using hsK⟩ with hs₁ | hs₂

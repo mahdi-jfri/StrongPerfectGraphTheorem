@@ -50,11 +50,11 @@ theorem exists_odd_antipath (hBerge : Berge G) (Y : Set V) (hYanti : Anticonnect
       ¬ Even (pathLength Q) := by
   have hy' : ∃ x ∈ Y, ¬ G.Adj y x := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hyNC h
   have hv' : ∃ x ∈ Y, ¬ G.Adj v₁ x := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hvNC h
   obtain ⟨Q, hQ, hQint⟩ :=
     InducedPathExtraction.exists_antipath_interior_in hYanti hyY hvY hy' hv'
@@ -136,7 +136,7 @@ theorem every_complete_adj (hBerge : Berge G) (Y : Set V) (hYanti : Anticonnecte
     (t : V) (htC : VertexComplete G t Y) :
     G.Adj t y ∨ G.Adj t v₁ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hty, htv⟩ := hcon
   obtain ⟨Q, hQ, hQint, hodd⟩ :=
     exists_odd_antipath hBerge Y hYanti y v₁ z u hyv hzy hvu hzv hzu huy hzune hzvne

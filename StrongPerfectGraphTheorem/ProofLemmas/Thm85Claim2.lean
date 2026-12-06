@@ -129,10 +129,10 @@ theorem thm85Claim2 {V U : Type*} [Fintype V] [DecidableEq V] [Fintype U]
   obtain ⟨phi⟩ := hForms.2.2
   let K : Set V := ⋃ (a : U) (b : U) (_ : J.Adj a b), {z : V | z ∈ R a b}
   have hxK : x ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨v, u, huv.symm, hxR⟩
   have hx'K : x' ∈ K := by
-    simp only [K, Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [K, Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨v, u', hu'v.symm, hx'R⟩
   have hFormsK : FormsLineGraph G J S N R H := hForms
   have hphiK : H.lineGraph ≃g G.induce K := phi

@@ -95,7 +95,7 @@ theorem staircaseClassesFormProperHomogeneousPair
     obtain ⟨hp, ha', hb', -, -, hC'⟩ := hr
     have hlen2 : p.length ≤ 2 := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hIL := PathBasics.interior_length p
       have hpos : 0 < (interior p).length := by omega
       have hx : (interior p)[0]'hpos ∈ interior p := List.getElem_mem hpos

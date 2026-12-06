@@ -91,18 +91,18 @@ private theorem properHomogeneousPair_compl_aux {W : Type*} {K : SimpleGraph W}
   refine ⟨hdisj, hAne, hBne, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have e1 : {v : W | VertexComplete Kᶜ v A}
         = {v : W | v ∉ A ∧ VertexAnticomplete K v A} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVC A v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVC A v
     have e2 : {v : W | v ∉ A ∧ VertexAnticomplete Kᶜ v A}
         = {v : W | VertexComplete K v A} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVA2 A v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVA2 A v
     rw [e1, e2, Set.union_comm]
     exact hUA
   · have e1 : {v : W | VertexComplete Kᶜ v B}
         = {v : W | v ∉ B ∧ VertexAnticomplete K v B} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVC B v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVC B v
     have e2 : {v : W | v ∉ B ∧ VertexAnticomplete Kᶜ v B}
         = {v : W | VertexComplete K v B} := by
-      ext v; simp only [Set.mem_setOf_eq]; exact hVA2 B v
+      ext v; simp only [Set.mem_ofPred_eq]; exact hVA2 B v
     rw [e1, e2, Set.union_comm]
     exact hUB
   · obtain ⟨w, hwA, hwB⟩ := h22

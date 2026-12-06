@@ -100,7 +100,7 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
     (_root_.StrongPerfectGraphTheorem.Statements.S11.SPGT.thm_11_3 G hG hprism A C B hS a₀ b₀ R₀ hban).2
   have hRstar : ∃ x ∈ SPGT.interior R₀, G.Adj v x := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have heven : Even (R₀.length + 1) :=
       StrongPerfectGraphTheorem.ProofLemmas.PrismBasics.even_of_path_closed_by_vertex hG hR₀ hlen4 hvR₀ ha hb hc
     rw [Nat.even_iff] at heven
@@ -111,7 +111,7 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
   by_cases hVS : ∃ x ∈ A ∪ B ∪ C, G.Adj v x
   swap
   · exact Or.inl (StrongPerfectGraphTheorem.ProofLemmas.Thm121MinorCriteria.thm121AltOneOfNoStripNeighbour
-      G A C B a₀ b₀ R₀ hS v hv (by push_neg at hVS; exact hVS))
+      G A C B a₀ b₀ R₀ hS v hv (by push Not at hVS; exact hVS))
   -- 11.1 is stated with the weaker "no *nondegenerate* appearance of `K₄`" hypothesis.
   have hK4' : ¬ ∃ (n : ℕ) (H : SimpleGraph (Fin n)) (K : Set V),
       IsAppearance G (⊤ : SimpleGraph (Fin 4)) H K ∧
@@ -122,7 +122,7 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
   -- the theorem holds"*
   by_cases hBn : ∃ y ∈ B, G.Adj v y
   swap
-  · push_neg at hBn
+  · push Not at hBn
     have hvAC : ∃ x ∈ A ∪ C, G.Adj v x := by
       obtain ⟨x, hxS, hvx⟩ := hVS
       rcases hxS with hx | hx
@@ -145,13 +145,13 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
             · exact ha₀b₀ (hc : w = a₀).symm
           · exact absurd hw List.not_mem_nil
       · intro w hw
-        simp only [Set.mem_setOf_eq, SPGT.interior] at hw
+        simp only [Set.mem_ofPred_eq, SPGT.interior] at hw
         simp at hw
     exact Or.inr (Or.inr (Or.inl ⟨hls, b₀, hb₀R₀, ha₀b₀.symm, hb⟩))
   -- PAPER: *"so we may assume it has neighbours in `B` and similarly in `A`."*
   by_cases hAn : ∃ y ∈ A, G.Adj v y
   swap
-  · push_neg at hAn
+  · push Not at hAn
     have hKs : MaximalStaircase G B C A b₀ R₀.reverse a₀ :=
       StrongPerfectGraphTheorem.ProofLemmas.Thm121Symmetry.thm121SwapStaircase G A C B a₀ b₀ R₀ hK
     have hS' : StepConnected G B C A := hKs.1.1
@@ -194,7 +194,7 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
             · exact ha₀b₀ (hc : w = b₀)
           · exact absurd hw List.not_mem_nil
       · intro w hw
-        simp only [Set.mem_setOf_eq, SPGT.interior] at hw
+        simp only [Set.mem_ofPred_eq, SPGT.interior] at hw
         simp at hw
     have hrs : IsRightStar G A C B v := ⟨hvS, hls'.2.1, hls'.2.2⟩
     exact Or.inr (Or.inr (Or.inr ⟨hrs, a₀, ha₀R₀, ha₀b₀, ha⟩))
@@ -217,9 +217,9 @@ theorem thm121Case2 {V : Type*} [Fintype V] [DecidableEq V]
   -- both nonneighbour sets are nonempty: `(S, V(R₀*), {v})` is a 1-breaker, contradiction
   exfalso
   have hAnn : ∃ a ∈ A, ¬ G.Adj v a := by
-    by_contra hc; push_neg at hc; exact hAc hc
+    by_contra hc; push Not at hc; exact hAc hc
   have hBnn : ∃ b ∈ B, ¬ G.Adj v b := by
-    by_contra hc; push_neg at hc; exact hBc hc
+    by_contra hc; push Not at hc; exact hBc hc
   refine hbreaker ⟨A, C, B, {w : V | w ∈ SPGT.interior R₀}, {v}, hS, ⟨?_, ?_, ?_, ?_, ?_⟩,
     ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · exact fun w hw => hban.2.1 w (StrongPerfectGraphTheorem.ProofLemmas.PathBasics.interior_subset hw)

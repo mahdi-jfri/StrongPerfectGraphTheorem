@@ -155,7 +155,7 @@ theorem claim3 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
     Set.ncard_lt_ncard (Set.ssubset_iff_subset_ne.mpr ⟨hFA, hFneA⟩) (Set.toFinite A)
   have hbad : ∃ w ∈ Y, ¬ G.Adj w (x 2) ∧ ∀ a ∈ F, ¬ G.Adj w a := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hFgood : GoodA G z A₀ x Y y F :=
       ⟨hFA.trans hA.1, hFconn, hF0, hF1, hF2,
         (fun w hw hw2 => hcon w hw hw2), hFy⟩
@@ -194,7 +194,7 @@ theorem claim3 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
     exact hfF (h ▸ hv)
   -- *"But every vertex in `Y ∪ {x₀,x₁,x₂}` has a neighbour in `A \ {f}`"*
   have hgood : GoodA G z A₀ x Y y (A \ {f}) := by
-    refine ⟨(Set.diff_subset).trans hA.1, hfconn, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨(Set.sdiff_subset).trans hA.1, hfconn, ?_, ?_, ?_, ?_, ?_⟩
     · obtain ⟨a, haF, ha⟩ := hF0; exact ⟨a, hFsub' haF, ha⟩
     · obtain ⟨a, haF, ha⟩ := hF1; exact ⟨a, hFsub' haF, ha⟩
     · obtain ⟨a, haF, ha⟩ := hF2; exact ⟨a, hFsub' haF, ha⟩
@@ -211,7 +211,7 @@ theorem claim3 (G : SimpleGraph V) (hG : InF7 G) (z : V) (A₀ : Set V)
     · exact ⟨by₀, hFsub' hby₀F, hby₀⟩
   -- *"This contradicts the minimality of `A`"*
   have hle := hAmin _ hgood
-  have hdc : (A \ {f}).ncard = A.ncard - 1 := Set.ncard_diff_singleton_of_mem hfA
+  have hdc : (A \ {f}).ncard = A.ncard - 1 := Set.ncard_sdiff_singleton_of_mem hfA
   have hpos : 0 < A.ncard := (Set.ncard_pos (Set.toFinite A)).mpr ⟨f, hfA⟩
   omega
 

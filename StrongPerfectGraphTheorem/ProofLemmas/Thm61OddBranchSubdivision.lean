@@ -91,7 +91,7 @@ theorem subdivision_of_extension {m n : ℕ} (D : SimpleGraph (Fin m))
       by_cases h' : u = z' ∧ v = z
       · exact hneE (by rw [h'.1, h'.2, huz, hvz])
       simp [T, h, h', trackInterior] at hw
-    simp only [T, if_neg h1, if_neg h2, List.mem_cons, List.not_mem_nil, or_false] at hw'
+    simp only [T, ite_eq_right h1, ite_eq_right h2, List.mem_cons, List.not_mem_nil, or_false] at hw'
     rcases hw' with rfl | rfl
     · exact hnot ⟨u', rfl⟩
     · exact hnot ⟨v', rfl⟩

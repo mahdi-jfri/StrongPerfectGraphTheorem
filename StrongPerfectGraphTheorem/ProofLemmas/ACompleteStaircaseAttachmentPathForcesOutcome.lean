@@ -292,7 +292,7 @@ private theorem last_vertex_BComplete [Fintype V] [DecidableEq V]
   let Y : Set V := {z : V | z ∈ B ∧ ¬ G.Adj fk z}
   have hXY : X ∪ Y = B := by
     ext z
-    simp only [X, Y, Set.mem_union, Set.mem_setOf_eq]
+    simp only [X, Y, Set.mem_union, Set.mem_ofPred_eq]
     tauto
   have hdXY : Disjoint X Y := Set.disjoint_left.2 (by
     intro z hzX hzY
@@ -536,7 +536,7 @@ theorem aCompleteStaircaseAttachmentPathForcesOutcome
         let Y : Set V := {z : V | z ∈ B ∧ ¬ G.Adj (f[i]'hi) z}
         have hXY : X ∪ Y = B := by
           ext z
-          simp only [X, Y, Set.mem_union, Set.mem_setOf_eq]
+          simp only [X, Y, Set.mem_union, Set.mem_ofPred_eq]
           tauto
         have hdXY : Disjoint X Y := Set.disjoint_left.2 (by
           intro z hzX hzY

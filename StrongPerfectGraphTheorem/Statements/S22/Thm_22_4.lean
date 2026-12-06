@@ -40,7 +40,7 @@ theorem thm_22_4 (G : SimpleGraph V) (hG : InF8 G)
     ∃ a ∈ (wheelSystemA G z A₀ x t ∪ {x (t + 1)} : Set V), G.Adj y a := by
   -- *"We assume for a contradiction that `y` has no neighbour in `A_t ∪ {x_{t+1}}`."*
   by_contra hcon0
-  push_neg at hcon0
+  push Not at hcon0
   have hcon : VertexAnticomplete G y (wheelSystemA G z A₀ x t ∪ {x (t + 1)}) := hcon0
   -- *"Let `y-u₁-⋯-uₙ` be a minimal subpath of `T \ z` such that `uₙ` has a neighbour in `A_t`."*
   obtain ⟨u, hu⟩ := exists_uPath hG hopt hT hTshape hA₀ hhub hcon

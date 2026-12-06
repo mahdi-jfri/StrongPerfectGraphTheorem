@@ -117,7 +117,7 @@ theorem attachments_in_one_strip {Gx : SimpleGraph V} {m n : ℕ}
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hinS hv)
     have : i = i₀ := hloc.1 i i₀ ⟨v, hv, hi⟩ hi₀
     exact this ▸ hi
-  · push_neg at hex
+  · push Not at hex
     have hm2 : 2 ≤ m := hmax.1.2.2.2.2.2.2.2.1
     refine ⟨⟨0, by omega⟩, fun v hv => ?_⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hinS hv)
@@ -242,7 +242,7 @@ theorem claim2_core {Gx : SimpleGraph V} {m n : ℕ}
         (x ∉ M₁ ∧ VertexComplete Gx x N₁ ∧ ∃ y ∈ M₁, Gx.Adj x y)) := by
     intro x
     rw [hCut]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
   -- every vertex of the cutset outside `N₁` is `N₁`-complete
   have hCutC : ∀ x : V, x ∈ Cut → x ∉ N₁ → VertexComplete Gx x N₁ := by
     intro x hx hxN₁
@@ -251,7 +251,7 @@ theorem claim2_core {Gx : SimpleGraph V} {m n : ℕ}
     · exact hScompl i₀ x h
     · exact h.2.1
   have hN₁sub : N₁ ⊆ Cut := fun x hx => (hmem x).mpr (Or.inl hx)
-  have hCutsplit : Cut = N₁ ∪ (Cut \ N₁) := (Set.union_diff_cancel hN₁sub).symm
+  have hCutsplit : Cut = N₁ ∪ (Cut \ N₁) := (Set.union_sdiff_cancel hN₁sub).symm
   have hCutanti : Anticomplete Gxᶜ N₁ (Cut \ N₁) := by
     intro x hx y hy hadj
     exact ((SimpleGraph.compl_adj Gx x y).mp hadj).2 ((hCutC y hy.1 hy.2) x hx).symm
@@ -279,7 +279,7 @@ theorem claim2_core {Gx : SimpleGraph V} {m n : ℕ}
     · obtain ⟨y, hy, hadj⟩ := h.2.2
       exact hnoattach w hw y hy hadj
   have hwM₁ : w ∉ M₁ := fun h => hMnotL w (hM₁.1 h) (hSsubL i₁ w hw)
-  have hAsplit : Cutᶜ = M₁ ∪ (Cutᶜ \ M₁) := (Set.union_diff_cancel hM₁subA).symm
+  have hAsplit : Cutᶜ = M₁ ∪ (Cutᶜ \ M₁) := (Set.union_sdiff_cancel hM₁subA).symm
   -- `M₁` has all of its neighbours inside the cutset
   have hantiA : Anticomplete Gx M₁ (Cutᶜ \ M₁) := by
     intro x hx y hy hadj

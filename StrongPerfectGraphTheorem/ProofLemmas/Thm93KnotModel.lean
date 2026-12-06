@@ -123,7 +123,7 @@ theorem label_spec {V : Type*} (G : SimpleGraph V)
   · change K = _ at hK
     rw [hK]
     ext v
-    simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil, or_false,
+    simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false,
       Set.mem_range]
     constructor
     · rintro (((h | h) | h) | h)
